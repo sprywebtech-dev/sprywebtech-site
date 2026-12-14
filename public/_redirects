@@ -1,5 +1,6 @@
 # public/_redirects — Cloudflare 301 redirects for old WordPress URLs.
-# (Page redirects such as /support-portal/ are also in astro.config.mjs.)
+# Page redirects (e.g. /support-portal/, old /category/post/ URLs) are added to dist/_redirects at
+# build time from `redirects` in astro.config.mjs; edit them there, not here.
 /wp-content/uploads/2025/02/local_seo_guide_final_20250222.pdf  /downloads/local_seo_guide_final_20250222.pdf  301
 /feed/                   /blog/   301
 /feed                    /blog/   301

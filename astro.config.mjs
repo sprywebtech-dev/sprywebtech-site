@@ -33,6 +33,29 @@ for (const file of fs.readdirSync(blogDir)) {
   for (const c of cats ? JSON.parse(cats[1]) : []) redirects[`/${c.slug}/${slug}/`] = `/${slug}/`;
 }
 
+/**
+ * Writes every entry of `redirects` into dist/_redirects as a real 301 for Cloudflare, after the
+ * hand-written rules copied from public/_redirects. Astro's own redirect pages (meta refresh)
+ * stay as a fallback and keep the redirects working in `astro dev`.
+ */
+function cloudflareRedirects() {
+  return {
+    name: 'cloudflare-redirects',
+    hooks: {
+      'astro:build:done': ({ dir }) => {
+        const file = new URL('_redirects', dir);
+        const existing = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').trimEnd() : '';
+        const lines = ['', '# Generated at build time from `redirects` in astro.config.mjs'];
+        for (const [from, to] of Object.entries(redirects)) {
+          lines.push(`${from}  ${to}  301`);
+          if (from.endsWith('/')) lines.push(`${from.slice(0, -1)}  ${to}  301`);
+        }
+        fs.writeFileSync(file, `${existing}\n${lines.join('\n')}\n`);
+      },
+    },
+  };
+}
+
 // Pages that should stay out of search.
 const NOINDEX = ['/ebook-download/', '/thank-you/', '/404'];
 
@@ -47,6 +70,7 @@ export default defineConfig({
   },
   integrations: [
     mdx(),
+    cloudflareRedirects(),
     sitemap({
       filter: (page) => !NOINDEX.some((p) => page.includes(p)),
     }),
