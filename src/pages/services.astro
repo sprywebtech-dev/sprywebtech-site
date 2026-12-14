@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import managedIcon from '../assets/images/icons/managed-solutions.svg';
+import consultingIcon from '../assets/images/icons/consulting.svg';
+import securityIcon from '../assets/images/icons/website-security.svg';
+import webDevIcon from '../assets/images/icons/web-development.svg';
+import seoIcon from '../assets/images/icons/search-engine-optimization.svg';
+import cloudIcon from '../assets/images/icons/cloud-computing.svg';
+
+const services = [
+  { icon: managedIcon, alt: 'Website managed services - Box with a wrench.', title: 'Managed Services', text: 'Free up your internal resources to focus on your business by letting us handle your website tasks and upkeep', href: '/managed-services/' },
+  { icon: consultingIcon, alt: 'Consulting Services', title: 'Website Marketing', text: 'Driving traffic to your website is paramount for success. We can help get the qualified traffic you need.', href: '/website-marketing/' },
+  { icon: securityIcon, alt: 'Website and Cyber Security Services', title: 'Website Design', text: "Professional and comprehensive web design solutions. Enterprise solutions at affordable rates. Let's get started today.", href: '/quad-cities-web-design/' },
+  { icon: webDevIcon, alt: 'Website Development', title: 'Application Development', text: 'Responsive applications that connect your business with your target customers no matter what device they use.', href: '/application-development/' },
+  { icon: seoIcon, alt: 'Search Engine Optimization', title: 'SEO', text: "Search engine optimization can greatly improve a website's performance in the search engines.", href: '/search-engine-optimization/' },
+  { icon: cloudIcon, alt: 'Cloud Hosting Services', title: 'Cloud Hosting', text: 'We develop and host all applications and website projects on Google Cloud servers for speed and reliability.', href: '/fast-cloud-hosting/' },
+];
+---
+<BaseLayout
+  title="Web Design, SEO & Hosting Services | Quad Cities | Spry Web Tech"
+  description="Website design, SEO, marketing, managed website services, cloud hosting and app development for businesses across the Quad Cities of Iowa and Illinois."
+>
+  <PageHeader
+    label="What We Do"
+    title="Services"
+    subtitle="We provide a wide range of services SEO, Hosting, Recovery, Fixing Hacked Sites... anything website related; we can handle it."
+    buttonText="Schedulat A Free Consultation"
+    crumbs={[{ name: 'Services', path: '/services/' }]}
+  />
+
+  <section class="section section--lg services">
+    <div class="container">
+      <h2 class="eyebrow services__eyebrow">Our Services</h2>
+      <h3 class="section-title services__title">Simplified Web Solutions<br />for a complex world.</h3>
+      <div class="services__grid">
+        {services.map((s, i) => (
+          <div class="service-card" data-reveal="up" style={`--reveal-delay: ${(i % 3) * 0.1}s`}>
+            <img src={s.icon.src} alt={s.alt} height="77" width={Math.round((s.icon.width / s.icon.height) * 77)} loading={i < 3 ? 'eager' : 'lazy'} />
+            <h3 class="service-card__title">{s.title}</h3>
+            <div>{s.text}</div>
+            <hr />
+            <a class="text-link service-card__link" href={s.href}>Learn More</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .services__eyebrow { background: #eaeaea; }
+  .services__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px var(--gap); }
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 30px;
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: 0 0 16px 6px rgba(0, 0, 0, 0.145);
+  }
+  .service-card img { height: 77px; width: auto; }
+  .service-card__title { font-size: 24px; }
+  .service-card hr { width: 100%; margin: 0; border: 0; border-top: 1px dashed #d1d1d1; }
+  .service-card__link { text-underline-offset: 3px; }
+
+  @media (max-width: 1119px) {
+    .services__grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 767px) {
+    .services { padding-block: 20px; }
+    .services__title { font-size: 30px; }
+  }
+</style>

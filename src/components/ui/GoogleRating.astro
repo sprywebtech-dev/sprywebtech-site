@@ -1,0 +1,36 @@
+---
+/** Google rating badge linking to the Google Business Profile. */
+import googleIcon from '../../assets/images/icons/google-icon.svg';
+import star from '../../assets/images/icons/google-star.svg';
+import { business } from '../../data/site';
+---
+<a class="google-rating" href={business.googleMapsUrl} target="_blank" rel="noopener">
+  <span class="google-rating__row">
+    <img src={googleIcon.src} alt="Google" width="19" height="19" />
+    <span class="google-rating__stars" role="img" aria-label="5 out of 5 stars">
+      {[1, 2, 3, 4, 5].map(() => <img src={star.src} alt="" width="18" height="18" />)}
+    </span>
+    <span class="google-rating__score">5.0</span>
+  </span>
+  <span class="google-rating__title">Top Rated Service</span>
+  <span class="google-rating__note">Based on our Google reviews</span>
+</a>
+
+<style>
+  .google-rating {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 20px 0;
+    color: var(--white);
+    font-size: 14px;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  .google-rating:hover { color: var(--white); }
+  .google-rating:hover .google-rating__note { text-decoration: underline; }
+  .google-rating__row { display: flex; align-items: center; gap: 7px; }
+  .google-rating__stars { display: flex; gap: 1px; }
+  .google-rating__score { font-size: 15px; font-weight: 600; }
+  .google-rating__title { font-size: 16.5px; font-weight: 600; }
+</style>

@@ -1,0 +1,44 @@
+---
+/** Heading over two columns: rich text (default slot) and a photo, in either order. */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Copy from './Copy.astro';
+
+interface Props {
+  heading: string;
+  image: ImageMetadata;
+  alt: string;
+  imageFirst?: boolean;
+  /** Width of the text column, e.g. "53.34%". */
+  copyWidth?: string;
+}
+const { heading, image, alt, imageFirst = false, copyWidth = '53.34%' } = Astro.props;
+---
+<section class="section">
+  <div class="container">
+    <h2 class="split-block__title">{heading}</h2>
+    <div class:list={['split-block', { 'split-block--image-first': imageFirst }]} style={`--copy-width: ${copyWidth}`}>
+      <div class="split-block__copy">
+        <Copy><slot /></Copy>
+        <slot name="after" />
+      </div>
+      <div class="split-block__media" data-reveal={imageFirst ? 'left' : 'right'}>
+        <Image src={image} alt={alt} widths={[400, image.width]} sizes={`(max-width: ${image.width}px) 100vw, ${image.width}px`} loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .split-block__title { margin-bottom: 30px; }
+  .split-block { display: flex; gap: var(--gap); }
+  .split-block__copy { width: var(--copy-width); min-width: 0; }
+  .split-block__media { flex: 1; min-width: 0; }
+  .split-block__media :global(img) { width: auto; max-width: 100%; }
+  .split-block--image-first .split-block__media { order: -1; }
+
+  @media (max-width: 1119px) {
+    .split-block { flex-direction: column; }
+    .split-block__copy { width: 100%; }
+  }
+</style>

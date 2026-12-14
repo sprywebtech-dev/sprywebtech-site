@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import Form from '../ui/Form.astro';
+import badge from '../../assets/images/site/vob_rsz.webp';
+import bg from '../../assets/images/backgrounds/background-screen-shot.webp';
+import { business, cities } from '../../data/site';
+import { footerFields } from '../../data/forms';
+
+interface Props {
+  /** Short pages show the footer on screen at load, so its image isn't lazy-loaded there. */
+  short?: boolean;
+}
+const { short = false } = Astro.props;
+
+const quickLinks = [
+  { href: '/about-us/', label: 'About' },
+  { href: '/services/', label: 'Services' },
+  { href: '/contact/', label: 'Contact' },
+  { href: '/our-work/', label: 'Our Work' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/service-areas/', label: 'Service Areas' },
+  { href: business.paymentPortalUrl, label: 'Client Payment Portal' },
+  { href: '/website-hosting-maintenance-and-business-email-service/', label: 'Website Hosting & Management TOS' },
+  { href: '/business-email-terms-of-service/', label: 'Business Email TOS' },
+  { href: '/sitemap/', label: 'Sitemap' },
+];
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="site-footer__main bg-photo" style={`--bg-image: url("${bg.src}")`}>
+    <div class="container site-footer__grid">
+      <div class="site-footer__col">
+        <h2 class="site-footer__title">Company</h2>
+        <Image src={badge} alt="Veteran Owned Business Badge" width={200} loading={short ? 'eager' : 'lazy'} class="site-footer__badge" />
+        <p class="site-footer__tagline">Proudly Serving the Quad Cities</p>
+        <nav class="site-footer__areas" aria-label="Service areas">
+          {cities.map((c, i) => (
+            <>
+              <a href={`/${c.slug}/`}>{c.name}, {c.state}</a>
+              {i < cities.length - 1 && <span aria-hidden="true"> · </span>}
+            </>
+          ))}
+        </nav>
+        <address class="site-footer__contact">
+          <a href={`mailto:${business.email}`}>{business.email}</a><br />
+          <a href={`tel:${business.telephone}`}>{business.telephoneDisplay}</a><br />
+          {business.address.addressLocality}, {business.address.addressRegion} {business.address.postalCode}
+        </address>
+        <a class="btn btn--white" href={business.reviewUrl}>Leave A Review</a>
+        <p class="site-footer__fine">This website uses cookies to enhance user experience and monitor website performance.</p>
+        <p class="site-footer__fine">Read our <a href="/privacy-policy/">Privacy Policy</a></p>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__title">Quick Links</h2>
+        <ul class="site-footer__links">
+          {quickLinks.map((l) => (
+            <li><a href={l.href}><Icon name="dot-circle" size={16} />{l.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__title">Reach Out</h2>
+        <Form id="footer-contact" formName="Footer Contact Form" fields={footerFields} submitLabel="Submit" submitIcon="send" submitBlock compact class="site-footer__form" />
+      </div>
+    </div>
+  </div>
+  <div class="site-footer__bar">
+    <div class="container">© {year} sprywebtech.com, all rights reserved</div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { margin-top: 100px; }
+  .site-footer__main { --tint-opacity: 0.9; color: var(--white); }
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+    padding-block: 60px;
+  }
+  .site-footer__col { display: flex; flex-direction: column; align-items: flex-start; }
+  .site-footer__title { margin: 0 0 20px; font-size: 50px; color: var(--white); }
+  .site-footer__badge { width: 200px; }
+  .site-footer__tagline { margin: 0 0 20px; color: var(--white); }
+  .site-footer__areas { max-width: 320px; margin: -14px 0 14px; font-size: 14px; line-height: 1.7; }
+  .site-footer__areas a,
+  .site-footer__contact a,
+  .site-footer__links a { color: var(--white); text-decoration: none; }
+  .site-footer__areas a:hover,
+  .site-footer__contact a:hover,
+  .site-footer__links a:hover { text-decoration: underline; }
+  .site-footer__contact { margin: 0 0 30px; font-style: normal; color: var(--white); }
+  .site-footer__col > .btn { margin-bottom: 19px; }
+  .site-footer__fine { margin: 0; font-size: 0.8rem; color: var(--muted); }
+  .site-footer__fine a { color: #dbdbdb; }
+  .site-footer__links { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .site-footer__links a { display: flex; align-items: center; gap: 8px; }
+  .site-footer__col > :global(.site-footer__form) { width: 100%; }
+  .site-footer__bar { background: var(--ink); color: #e0e0e0; text-align: right; padding-block: 4px; }
+
+  @media (max-width: 1023px) {
+    .site-footer__grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  }
+  @media (max-width: 767px) {
+    .site-footer__title { font-size: 40px; }
+    .site-footer__bar { text-align: center; font-size: 14px; }
+  }
+</style>

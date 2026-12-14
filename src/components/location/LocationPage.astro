@@ -1,0 +1,101 @@
+---
+/**
+ * Local service-area page (/web-design-<city>-<state>/). Content lives in src/data/locations.ts.
+ * Uses the same section look as the service pages: dark page header, text/image splits,
+ * contact block and FAQ.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../sections/PageHeader.astro';
+import ContactBlock from '../sections/ContactBlock.astro';
+import Faq from '../sections/Faq.astro';
+import MediaSplit from './MediaSplit.astro';
+import RichText from './RichText.astro';
+import CtaIntro from './CtaIntro.astro';
+import { locations } from '../../data/locations';
+import { cities, services, business } from '../../data/site';
+import { serviceSchema, faqSchema, breadcrumbSchema, cityPlace, BUSINESS_ID, abs } from '../../lib/schema';
+
+interface Props { slug: string }
+const loc = locations.find((l) => l.slug === Astro.props.slug)!;
+const city = cities.find((c) => c.slug === loc.slug)!;
+const path = `/${loc.slug}/`;
+const place = `${city.name}, ${city.stateName}`;
+const nearby = loc.nearby.map((s) => cities.find((c) => c.slug === s)!).filter(Boolean);
+
+const schema = [
+  serviceSchema({ name: `Web Design & SEO in ${place}`, serviceType: 'Web design and search engine optimization', description: loc.description, path, city }),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': abs(path) + '#webpage',
+    url: abs(path),
+    name: loc.title,
+    description: loc.description,
+    about: { '@id': BUSINESS_ID },
+    spatialCoverage: cityPlace(city),
+    isPartOf: { '@id': abs('/') + '#website' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'OfferCatalog',
+    name: `Website services in ${place}`,
+    itemListElement: services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.name, url: abs(s.path), areaServed: cityPlace(city), provider: { '@id': BUSINESS_ID } },
+    })),
+  },
+  faqSchema(loc.faqs, path),
+  breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Service Areas', path: '/service-areas/' }, { name: `${city.name}, ${city.state}`, path }]),
+];
+---
+<BaseLayout title={loc.title} description={loc.description} schema={schema}>
+  <PageHeader
+    label="Service Area"
+    title={loc.h1}
+    subtitle={loc.subtitle}
+    crumbs={[{ name: 'Service Areas', path: '/service-areas/' }, { name: `${city.name}, ${city.state}`, path }]}
+  />
+
+  <MediaSplit heading={loc.intro.heading} html={loc.intro.html} image={loc.intro.image} textWidth={60.49} eager />
+
+  <MediaSplit heading={loc.local.heading} html={loc.local.html} image={loc.local.image} textWidth={53.34} imageFirst />
+
+  <section class="section">
+    <div class="container">
+      <h2 class="location__title">{loc.approach.heading}</h2>
+      <RichText>
+        <Fragment set:html={loc.approach.html} />
+        <p><strong>Location:</strong> {city.name === 'Le Claire' ? `${business.name} is based right here in ${business.address.addressLocality}, Iowa.` : `${business.name} is based in ${business.address.addressLocality}, Iowa, ${loc.driveTime.replace(' from our LeClaire office', '').toLowerCase()} from ${city.name}.`} We meet with {city.name} clients in person or online.</p>
+        <h3>Also Serving Nearby Communities</h3>
+        <ul class="nearby">
+          {nearby.map((c) => <li><a href={`/${c.slug}/`}>Web Design in {c.name}, {c.state}</a></li>)}
+          <li><a href="/service-areas/">All Service Areas</a></li>
+        </ul>
+      </RichText>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <CtaIntro heading={loc.cta.heading} html={loc.cta.html} />
+      <ContactBlock />
+    </div>
+  </section>
+
+  <Faq faqs={loc.faqs} id="local" heading={`${city.name} Web Design FAQs`} />
+</BaseLayout>
+
+<style>
+  .location__title { margin-bottom: 30px; font-size: var(--fs-h2); }
+  /* Nearby-city pills. Prefixed with .rich-text to outrank RichText's own list and link styles. */
+  :global(.rich-text) .nearby { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 0; padding: 0; list-style: none; }
+  :global(.rich-text) .nearby a {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #e6f2ff;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  :global(.rich-text) .nearby a:hover { text-decoration: underline; }
+</style>

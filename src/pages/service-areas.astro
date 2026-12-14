@@ -1,0 +1,72 @@
+---
+// Hub page linking every local service-area page.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import ContactBlock from '../components/sections/ContactBlock.astro';
+import Faq from '../components/sections/Faq.astro';
+import MediaSplit from '../components/location/MediaSplit.astro';
+import AreaCard from '../components/location/AreaCard.astro';
+import CtaIntro from '../components/location/CtaIntro.astro';
+import { cities } from '../data/site';
+import { locations, images } from '../data/locations';
+import { breadcrumbSchema, faqSchema, areaServed, BUSINESS_ID, abs } from '../lib/schema';
+
+const path = '/service-areas/';
+const items = cities.map((c) => ({ c, loc: locations.find((l) => l.slug === c.slug)! }));
+const faqs = [
+  { q: 'Where is Spry Web Tech located?', a: 'Spry Web Tech is based in LeClaire, Iowa (52753). We are a service-area business, which means we come to you or meet online rather than having clients visit a storefront.' },
+  { q: 'Which communities do you serve?', a: 'We serve the entire Quad Cities region, including Le Claire, Davenport, Bettendorf, Princeton, and Clinton in Iowa and Rock Island, Moline, and East Moline in Illinois. We also work remotely with businesses throughout Iowa, Illinois, and beyond.' },
+  { q: 'Do you charge more to work with businesses outside Le Claire?', a: 'No. Our pricing is the same across the Quad Cities. Most of our work happens remotely, and we are happy to schedule in-person meetings in your community.' },
+  { q: 'Can you help my business rank in several Quad Cities communities?', a: 'Yes. If you genuinely serve multiple communities, we can set up your Google Business Profile service areas and create helpful, unique content for each one, the same approach we use on this website.' },
+];
+const description = 'Spry Web Tech provides web design, SEO and hosting across the Quad Cities: Le Claire, Davenport, Bettendorf, Princeton and Clinton, IA, plus Rock Island, Moline and East Moline, IL.';
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': abs(path) + '#webpage',
+    url: abs(path),
+    name: 'Service Areas',
+    description,
+    about: { '@id': BUSINESS_ID },
+    spatialCoverage: areaServed(),
+    hasPart: items.map(({ c }) => ({ '@type': 'WebPage', url: abs(`/${c.slug}/`), name: `Web Design in ${c.name}, ${c.state}` })),
+  },
+  faqSchema(faqs, path),
+  breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Service Areas', path }]),
+];
+const introHtml = `<p>Spry Web Tech is a veteran-owned web design and digital marketing company based in <strong>LeClaire, Iowa</strong>. We help businesses on both sides of the Mississippi build fast, professional websites and get found on Google, Google Maps, and AI-powered search.</p>
+<p>The Quad Cities is one regional economy that spans two states, and many of our clients serve customers in several communities. Choose your city below to learn how we help businesses in your area.</p>`;
+---
+<BaseLayout title="Service Areas | Quad Cities Web Design & SEO | Spry Web Tech" description={description} schema={schema}>
+  <PageHeader label="Where We Work" title="Service Areas" subtitle="Web design, SEO, and hosting for businesses throughout the Quad Cities of Iowa and Illinois." crumbs={[{ name: 'Service Areas', path }]} />
+
+  <MediaSplit heading="Proudly Serving the Quad Cities" html={introHtml} image={images.map} textWidth={53.34} eager />
+
+  <section class="section">
+    <div class="container">
+      <h2 class="areas__title">Choose Your Community</h2>
+      <div class="areas__grid">
+        {items.map(({ c, loc }) => (
+          <AreaCard href={`/${c.slug}/`} name={`${c.name}, ${c.stateName}`} text={loc.subtitle} note={loc.driveTime} linkText={`Web design in ${c.name} →`} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <CtaIntro heading="Don’t See Your Town?">
+        <p>We work with businesses throughout Iowa, Illinois, and across the country. Call <strong>(563) 279-4361</strong> or schedule a free consultation to talk about your project.</p>
+      </CtaIntro>
+      <ContactBlock />
+    </div>
+  </section>
+
+  <Faq faqs={faqs} id="areas" />
+</BaseLayout>
+
+<style>
+  .areas__title { margin-bottom: 30px; font-size: var(--fs-h2); }
+  .areas__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+</style>

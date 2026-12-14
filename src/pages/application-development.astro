@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import Faq from '../components/sections/Faq.astro';
+import ServiceIntro from '../components/service/ServiceIntro.astro';
+import ServiceWhy from '../components/service/ServiceWhy.astro';
+import ServiceBenefits from '../components/service/ServiceBenefits.astro';
+import ServiceContact from '../components/service/ServiceContact.astro';
+import { faqs } from '../data/faqs';
+import { serviceSchema, faqSchema, breadcrumbSchema } from '../lib/schema';
+import introImage from '../assets/images/pages/quad-cities-application-development_rsz.jpg';
+import teamImage from '../assets/images/pages/internet-marketing-team_rsz.jpg';
+
+const schema = [
+  serviceSchema({ name: "Application Development", serviceType: "Web application development", description: "Custom web apps, customer portals, booking systems and integrations built for Quad Cities businesses by a local development team in LeClaire, Iowa.", path: '/application-development/' }),
+  faqSchema(faqs.appDev, '/application-development/'),
+  breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: "Application Development", path: '/application-development/' }]),
+];
+
+const features = [
+  { title: 'Technical Expertise', text: 'Using the latest technologies and industry trends.' },
+  { title: 'User-Centric Approach', text: 'Designing applications that offer seamless and intuitive user experiences.' },
+  { title: 'Scalability and Flexibility', text: 'Allowing you to scale your application as your business expands.' },
+  { title: 'Timely Delivery', text: 'On time and on budget. Prioritizing efficiency without compromising on quality.' },
+];
+
+const benefits = [
+  { title: 'Cross-Platform Compatibility', text: 'Mobile applications designed by us are compatible with multiple platforms, enabling a broader reach and maximum accessibility for your users.' },
+  { title: 'Mobile-First Design', text: 'Emphasizing mobile-first design principles, ensuring that your application looks and performs flawlessly on various mobile devices.' },
+  { title: 'Seamless User Experience', text: 'Our mobile applications prioritize smooth navigation, intuitive interfaces, and fast loading times, delivering a delightful experience to your users.' },
+  { title: 'Offline Functionality', text: 'We incorporate offline capabilities, allowing users to access certain features and content even when they are not connected to the internet.' },
+  { title: 'Security and Data Privacy', text: 'Our mobile applications are developed with robust security measures to protect sensitive user data and maintain user trust.' },
+];
+---
+<BaseLayout
+  title="Custom Web Application Development | Quad Cities | Spry Web Tech"
+  description="Custom web apps, customer portals, booking systems and integrations built for Quad Cities businesses by a local development team in LeClaire, Iowa."
+  schema={schema}
+>
+  <PageHeader
+    label="Services"
+    title="Application Development"
+    subtitle="Enhancing accessibility and convenience to your customers, fostering stronger engagement and loyalty."
+    buttonText="Schedulat A Free Consultation"
+    crumbs={[{ name: 'Application Development', path: '/application-development/' }]}
+  />
+
+  <ServiceIntro
+    heading="Application Development<br />by Spry Web Tech"
+    image={introImage}
+    alt="Programmer developing an application in the Quad Cities."
+    features={features}
+  >
+    <p>Quad Cities application development services, where innovation meets efficiency. Our experienced team of developers is dedicated to crafting cutting-edge applications that cater to your unique business needs and objectives. With a strong focus on user experience and scalability, we bring your ideas to life through seamless, feature-rich, and user-friendly applications. From concept to deployment, we work closely with you to ensure that the final product aligns perfectly with your vision and goals.</p>
+    <ul>
+      <li><p><strong>Custom Application Development:</strong> Tailored solutions built from scratch to match your specific requirements, providing a unique and robust digital platform for your business.</p></li>
+      <li><p><strong>Mobile App Development:</strong> Expertise in creating dynamic and responsive mobile applications for Android and iOS platforms, reaching a wider audience and increasing user engagement.</p></li>
+      <li><p><strong>Web Application Development</strong>: Crafting feature-rich and intuitive web applications that work seamlessly across different browsers and devices, ensuring consistent user experiences.</p></li>
+      <li><p><strong>Testing and Quality Assurance:</strong> Rigorous testing procedures to identify and rectify any issues, guaranteeing that your application performs flawlessly and meets the highest quality standards.</p></li>
+    </ul>
+  </ServiceIntro>
+
+  <ServiceWhy
+    heading="Why Choose Us for Application Development?"
+    image={teamImage}
+    alt="Internet Marketing Team"
+    text="Choosing our application development services is a strategic decision that can significantly impact the success of your digital venture. Whether you are a global enterprise or a small business in the Quad Cities, our team of seasoned professionals possess the technical expertise and creative vision needed to craft cutting-edge applications that cater to your unique business needs. Our user-centric approach ensures seamless and intuitive user experiences, fostering higher engagement and customer satisfaction. We prioritize cross-platform compatibility, ensuring your application reaches a broader audience across different devices. Moreover, our commitment to security and data privacy safeguards sensitive user information, instilling trust and credibility among your users. By opting for our application development services, you gain access to a reliable and efficient partner that will bring your ideas to life, providing you with a robust digital platform for sustained growth and success."
+  />
+
+  <ServiceBenefits
+    large
+    heading="Applications that drive results and ROI"
+    text="Unlock the full potential of your business with our expertly designed applications, where cutting-edge technology and intuitive design converge to deliver impressive results and maximize your return on investment."
+    features={benefits}
+  />
+
+  <ServiceContact />
+
+  <Faq faqs={faqs.appDev} id="appDev" />
+</BaseLayout>

@@ -1,0 +1,57 @@
+---
+/** Dark title band at the top of the blog, category archives and single posts. */
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  bg: ImageMetadata;
+  /** CSS background-size and -position for the photo. */
+  bgSize?: string;
+  bgPosition?: string;
+  /** Navy overlay over the photo (off for the category archives, which show the art untinted). */
+  tint?: boolean;
+  minHeight?: string;
+}
+const { bg, bgSize = 'cover', bgPosition = 'right center', tint = true, minHeight = '200px' } = Astro.props;
+---
+<section
+  class:list={['archive-hero', { 'archive-hero--tint': tint }]}
+  style={`--bg-image: url("${bg.src}"); --bg-size: ${bgSize}; --bg-pos: ${bgPosition}; --min-h: ${minHeight}`}
+>
+  <div class="container archive-hero__inner">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .archive-hero {
+    position: relative;
+    isolation: isolate;
+    background: #0e5fef var(--bg-image) no-repeat var(--bg-pos) / var(--bg-size);
+    color: var(--white);
+  }
+  .archive-hero--tint::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--navy);
+    opacity: 0.9;
+  }
+  .archive-hero__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 15px;
+    min-height: var(--min-h);
+    padding-block: 60px;
+  }
+  .archive-hero :global(h1) { color: var(--white); }
+
+  @media (max-width: 1023px) {
+    .archive-hero__inner { min-height: 180px; }
+  }
+  @media (max-width: 767px) {
+    .archive-hero__inner { min-height: 120px; padding-block: 30px; }
+  }
+</style>

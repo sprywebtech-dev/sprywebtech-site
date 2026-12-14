@@ -1,0 +1,25 @@
+{
+  "name": "sprywebtech",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "preview:worker": "astro build && wrangler d1 migrations apply sprywebtech-leads --local && wrangler dev",
+    "db:migrate": "wrangler d1 migrations apply sprywebtech-leads --remote",
+    "db:migrate:local": "wrangler d1 migrations apply sprywebtech-leads --local",
+    "leads": "wrangler d1 execute sprywebtech-leads --remote --command \"SELECT id, datetime(created_at, 'unixepoch') AS date, form_name, name, first_name, last_name, email, phone, services, email_sent FROM leads ORDER BY id DESC LIMIT 20\"",
+    "deploy": "astro build && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}

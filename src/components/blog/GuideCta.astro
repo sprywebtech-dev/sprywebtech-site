@@ -1,0 +1,25 @@
+---
+/** In-article call to action for the free Local SEO guide (opens the guide popup). */
+import { Image } from 'astro:assets';
+import book from '../../assets/images/site/local-seo-book-sprywebtech.png';
+---
+<aside class="guide-cta">
+  <Image src={book} alt="Beginner's Guide To Local SEO" width={139} widths={[139, 278]} sizes="139px" />
+  <p>Local SEO Guide – Free Download. Learn the basic strategies that help propel your website to the top of the local search results. <a href="/contact/" data-popup="guide">Download Now</a></p>
+</aside>
+
+<style>
+  .guide-cta {
+    display: flex;
+    align-items: center;
+    gap: 1.5em;
+    margin: 2em 0;
+    padding: 1.25em 2.375em;
+    background: #e5f4ff;
+  }
+  .guide-cta img { flex: none; width: 139px; }
+  .guide-cta p { margin: 0; }
+  @media (max-width: 600px) {
+    .guide-cta { flex-direction: column; text-align: center; padding: 1.25em; }
+  }
+</style>

@@ -1,0 +1,133 @@
+---
+// Single blog post.
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/ui/Icon.astro';
+import ArchiveHero from '../components/posts/ArchiveHero.astro';
+import RecentPostItem from '../components/posts/RecentPostItem.astro';
+import TableOfContents from '../components/posts/TableOfContents.astro';
+import { getPosts, fmtDateOrdinal, listExcerpt } from '../lib/content';
+import { articleSchema, breadcrumbSchema } from '../lib/schema';
+import heroBg from '../assets/images/backgrounds/background-screen-shot.webp';
+import book from '../assets/images/site/local-seo-book-sprywebtech.png';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const d = p.data;
+const { Content, headings } = await render(p);
+const path = `/${p.id}/`;
+const recent = (await getPosts()).filter((x) => x.id !== p.id).slice(0, 8);
+const description = d.description ?? listExcerpt(p);
+const ogImage = d.image
+  ? (await getImage({ src: d.image, width: Math.min(1200, d.image.width), format: 'jpg' })).src
+  : undefined;
+const schema = [
+  articleSchema({ title: d.title, description, path, image: ogImage, datePublished: d.date, dateModified: d.updated, author: d.author, section: d.categories.map((c) => c.name) }),
+  breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog/' }, { name: d.title, path }]),
+];
+---
+<BaseLayout
+  title={d.metaTitle ?? `${d.title} - Quad Cities Affordable Web Design`}
+  description={description}
+  ogImage={ogImage}
+  ogImageAlt={d.imageAlt || d.title}
+  ogType="article"
+  publishedTime={d.date.toISOString()}
+  modifiedTime={(d.updated ?? d.date).toISOString()}
+  schema={schema}
+>
+  <ArchiveHero bg={heroBg} bgPosition="center">
+    <h1 class="post-title">{d.title}</h1>
+    <ul class="post-meta">
+      <li><Icon name="user" size={18} />{d.author}</li>
+      <li><Icon name="calendar-alt" size={18} />{fmtDateOrdinal(d.date)}</li>
+      <li><Icon name="comment" size={18} />No Comments</li>
+      <li>
+        <Icon name="folder-open" size={18} />
+        <span class="post-meta__terms">{d.categories.map((c) => <a href={`/category/${c.slug}/`}>{c.name}</a>)}</span>
+      </li>
+    </ul>
+  </ArchiveHero>
+
+  <article class="post">
+    <div class="container post__layout">
+      <aside class="post__sidebar">
+        <div class="promo">
+          <h3 class="sidebar-title">Free Download</h3>
+          <Image class="promo__img" src={book} alt="Beginner's Guide To Local SEO" widths={[240, 480]} sizes="(max-width: 1023px) 100vw, 240px" loading="eager" />
+          <p class="promo__text">The basic strategies that help propel your website to the top of the local search results.</p>
+          <a class="btn btn--primary promo__btn" href="/contact/" data-popup="guide">Download Free Guide</a>
+        </div>
+        <h3 class="sidebar-title">Recent Posts</h3>
+        <div class="recent-list">
+          {recent.map((r, i) => <RecentPostItem post={r} eager={i === 0} />)}
+        </div>
+      </aside>
+
+      <div class="post__main">
+        <div class="prose post__body">
+          <Content />
+        </div>
+      </div>
+
+      <div class="post__toc">
+        <TableOfContents headings={headings} />
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  /* Header */
+  .post-title { font-size: 1.6em; }
+  .post-meta { display: flex; flex-wrap: wrap; gap: 25px; margin: 0; padding: 0; list-style: none; font-size: 0.8em; color: var(--white); }
+  .post-meta li { display: flex; align-items: center; }
+  .post-meta li :global(.icon) { flex: none; margin-right: 6px; }
+  .post-meta__terms { display: flex; flex-wrap: wrap; white-space: pre-wrap; }
+  .post-meta__terms a { color: inherit; text-decoration: none; }
+  .post-meta__terms a:not(:last-child)::after { content: ', '; }
+
+  /* Three columns: sidebar, article, table of contents */
+  .post__layout {
+    display: grid;
+    grid-template-columns: calc(20% - 21.34px) calc(63% - 21.34px) calc(17% - 21.34px);
+    gap: 32px;
+    align-items: start;
+    padding-top: 30px;
+    padding-bottom: 60px;
+  }
+  .post__sidebar, .post__main, .post__toc { min-width: 0; }
+  .post__main { padding-inline: 1rem; }
+
+  /* Sidebar */
+  .promo { display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 25px; padding: 18px; background: #e5f4ff; }
+  .sidebar-title { margin-bottom: 15px; font-size: 1.3em; line-height: 1.2; }
+  .promo :global(.promo__img) { width: 100%; }
+  .promo__text { margin: 0 0 14px; }
+  .promo__btn { padding: 6px 8px; }
+  .recent-list { display: grid; gap: 20px; }
+
+  /* Article body */
+  .post__body :global(h4) { font-size: 1.1em; }
+  .post__body :global(pre) { font-family: var(--font-mono); }
+  .post__body :global(pre code) { font-family: inherit; }
+
+  @media (max-width: 1119px) {
+    .post__layout { padding-top: 25px; }
+    .post__main { padding-inline: 0; }
+  }
+  @media (max-width: 1023px) {
+    .post__layout { grid-template-columns: minmax(0, 1fr); padding-top: 20px; }
+    .post__main, .post__toc { padding-inline: 1rem; }
+    .post__sidebar { order: 2; }
+    .post__toc { order: 3; }
+  }
+  @media (max-width: 479px) {
+    .post-title { font-size: 1.5em; }
+    .post-meta { flex-direction: column; gap: 0; }
+  }
+</style>

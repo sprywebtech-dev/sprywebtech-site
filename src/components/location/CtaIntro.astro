@@ -1,0 +1,17 @@
+---
+/** Heading and short paragraph shown above the contact block on location pages. */
+import RichText from './RichText.astro';
+interface Props { heading: string; html?: string }
+const { heading, html } = Astro.props;
+---
+<div class="cta-intro">
+  <h3 class="cta-intro__title">{heading}</h3>
+  <div class="cta-intro__text">
+    {html ? <RichText html={html} /> : <RichText><slot /></RichText>}
+  </div>
+</div>
+
+<style>
+  .cta-intro__title { margin-bottom: 30px; font-size: var(--fs-h3); }
+  .cta-intro__text { max-width: 800px; margin-bottom: 40px; }
+</style>

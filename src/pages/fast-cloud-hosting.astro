@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import Faq from '../components/sections/Faq.astro';
+import ServiceIntro from '../components/service/ServiceIntro.astro';
+import ServiceWhy from '../components/service/ServiceWhy.astro';
+import ServiceBenefits from '../components/service/ServiceBenefits.astro';
+import ServiceContact from '../components/service/ServiceContact.astro';
+import { faqs } from '../data/faqs';
+import { serviceSchema, faqSchema, breadcrumbSchema } from '../lib/schema';
+import introImage from '../assets/images/pages/cloud-hosting-servers_rsz.jpg';
+import teamImage from '../assets/images/pages/cloud-hosting-team_rsz.jpg';
+
+const schema = [
+  serviceSchema({ name: "Fast Cloud Hosting", serviceType: "Web hosting", description: "Fast, secure Google Cloud hosting for WordPress with SSL, daily backups, 99.9% uptime commitment and local support from LeClaire, Iowa.", path: '/fast-cloud-hosting/' }),
+  faqSchema(faqs.hosting, '/fast-cloud-hosting/'),
+  breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: "Fast Cloud Hosting", path: '/fast-cloud-hosting/' }]),
+];
+
+const features = [
+  { title: 'Flexibility and Customization', text: 'Flexible solutions that can be tailored to meet your specific needs.' },
+  { title: 'Expertise and Experience', text: 'Expertise to ensure the seamless operation of your website and applications' },
+  { title: 'Data Centers Across the Globe', text: 'Data center  worldwide, enabling better latency and faster loading times for your global audience.' },
+  { title: 'Scalable and Future-Proof', text: 'As your business grows, our cloud hosting platform can easily accommodate your expanding needs.' },
+];
+
+const benefits = [
+  { title: 'Resource Monitoring', text: "Real-time resource monitoring and management tools, allowing you to efficiently track and optimize your website's performance, ensuring optimal resource allocation." },
+  { title: 'Automatic Backup and Disaster Recovery', text: 'Cloud hosting platforms often come with automatic backup and disaster recovery capabilities, safeguarding your website data and ensuring quick recovery in case of any unforeseen events.' },
+  { title: 'Global Content Delivery Network (CDN)', text: "Distributing your website's content across multiple servers worldwide to reduce latency and improve loading times for users in different geographical locations." },
+  { title: 'Easy Integration and Interoperability', text: "Cloud hosting allows for seamless integration with various third-party applications and services, enhancing your website's functionalities and improving user experiences." },
+  { title: 'Environmental Sustainability', text: 'Cloud hosting services often prioritize environmental sustainability by optimizing energy consumption and utilizing renewable energy sources, contributing to a greener and eco-friendly approach to hosting.' },
+];
+---
+<BaseLayout
+  title="Fast WordPress Cloud Hosting | Quad Cities | Spry Web Tech"
+  description="Fast, secure Google Cloud hosting for WordPress with SSL, daily backups, 99.9% uptime commitment and local support from LeClaire, Iowa."
+  schema={schema}
+>
+  <PageHeader
+    label="Services"
+    title="Fast Cloud Hosting"
+    subtitle="An efficient and secure cloud-based infrastructure for optimal website performance."
+    buttonText="Schedulat A Free Consultation"
+    crumbs={[{ name: 'Fast Cloud Hosting', path: '/fast-cloud-hosting/' }]}
+  />
+
+  <ServiceIntro
+    heading="Fast Cloud Hosting for Your Website<br />by Spry Web Tech"
+    image={introImage}
+    alt="Cloud hosting servers"
+    features={features}
+  >
+    <p>Cutting-edge Scalable Cloud Hosting services, where reliability meets scalability for your online success. Our hosting platform offers a robust and flexible cloud infrastructure, ensuring seamless performance and uninterrupted service delivery for your websites. With a focus on customer satisfaction, we provide a hosting solution tailored to meet the unique needs of your business, empowering you to scale your online presence effortlessly.</p>
+    <ul>
+      <li><p><strong>Highly Scalable Infrastructure</strong>: Our cloud hosting platform allows you to easily scale your resources up or down based on your website's traffic and demands, ensuring optimal performance during peak periods and cost-efficiency during quieter times.</p></li>
+      <li><p><strong>Reliable and Redundant</strong>: With redundant servers and automatic failover capabilities, our hosting service guarantees exceptional uptime and reliability, reducing the risk of downtime and ensuring continuous accessibility for your visitors.</p></li>
+      <li><p><strong>Superior Website Performance</strong>: Hosting your websites on our scalable cloud platform results in faster loading times and reduced latency, enhancing user experience and positively impacting search engine rankings.</p></li>
+      <li><p><strong>Robust Security Measures</strong>: We prioritize the security of your websites and data with advanced encryption, regular backups, and proactive monitoring, keeping your digital assets protected from potential threats.</p></li>
+    </ul>
+  </ServiceIntro>
+
+  <ServiceWhy
+    heading="Why our cloud hoting services?"
+    image={teamImage}
+    alt="Team working on cloud hosting."
+    text="Our hosting services offer a reliable and scalable solution for businesses seeking to optimize their online presence. With a focus on delivering exceptional performance and uninterrupted accessibility, our cloud hosting platform ensures seamless user experiences for your website visitors. Our team of experienced professionals is dedicated to providing robust security measures, regular backups, and 24/7 technical support, ensuring the protection of your digital assets and peace of mind. By choosing our hosting services, you gain access to a flexible and cost-effective solution that can easily accommodate your growing business needs, eliminating the hassle of managing your own hardware. Trust in our expertise and commitment to customer satisfaction as we empower your business with a superior hosting solution that enhances your online visibility and drives long-term success."
+  />
+
+  <ServiceBenefits
+    large
+    heading="Cloud Hosting Services To Elevate Performance"
+    text="With a focus on advanced security measures, flexible scalability, and expert technical support, we provide a premium hosting experience that empowers your online presence to reach new heights. Trust in our industry-leading expertise and cutting-edge cloud infrastructure as we elevate your website's performance and drive sustained success in the digital realm."
+    features={benefits}
+  />
+
+  <ServiceContact />
+
+  <Faq faqs={faqs.hosting} id="hosting" />
+</BaseLayout>

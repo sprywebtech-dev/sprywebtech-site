@@ -1,0 +1,62 @@
+---
+/**
+ * Benefits section: dotted arrow art behind a large heading and intro text on the left,
+ * a column of feature boxes on the right. Pass `features`, or fill the default slot
+ * with a custom list.
+ */
+import dots from '../../assets/images/icons/Shape-dots-arrow-right.svg';
+import FeatureBox from './FeatureBox.astro';
+
+interface Props {
+  /** May contain <br />. */
+  heading: string;
+  headingLevel?: 'h1' | 'h2';
+  /** Use the large (h1-sized) heading style. */
+  large?: boolean;
+  text: string;
+  features?: { title: string; text: string }[];
+}
+const { heading, headingLevel: Heading = 'h2', large = false, text, features } = Astro.props;
+---
+<section class="section benefits">
+  <div class="container benefits__inner">
+    <div class="benefits__intro">
+      <img class="benefits__art" src={dots.src} width={dots.width} height={dots.height} alt="" loading="lazy" />
+      <Heading class:list={['benefits__title', { 'benefits__title--large': large }]} set:html={heading} />
+      <div>{text}</div>
+    </div>
+    <div class="benefits__list">
+      {features ? features.map((f) => <FeatureBox {...f} />) : <slot />}
+    </div>
+  </div>
+</section>
+
+<style>
+  .benefits { overflow-x: clip; }
+  .benefits__inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+  .benefits__intro { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .benefits__art { margin-top: -100px; }
+  .benefits__title { position: relative; margin-top: -102px; }
+  .benefits__title--large { font-size: var(--fs-h1); }
+  .benefits__list { display: flex; flex-direction: column; justify-content: center; gap: 30px; padding-inline: 30px; }
+
+  /* The dotted arrow drifts right as the section scrolls through the viewport. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .benefits__art { animation: benefits-drift linear both; animation-timeline: view(); }
+      @keyframes benefits-drift { from { transform: translateX(0); } to { transform: translateX(380px); } }
+    }
+  }
+
+  @media (max-width: 1119px) {
+    .benefits__inner { grid-template-columns: minmax(0, 1fr); }
+    .benefits__art { margin-top: 0; }
+  }
+  @media (max-width: 767px) {
+    .benefits__list { padding-inline: 0; }
+  }
+  @media (max-width: 479px) {
+    .benefits__art { width: 200px; height: auto; }
+    .benefits__title { font-size: 33px; }
+  }
+</style>

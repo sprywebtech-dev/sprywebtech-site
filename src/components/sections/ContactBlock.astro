@@ -1,0 +1,137 @@
+---
+/** "Partner with Us" contact block with the free-consultation form. */
+import angle from '../../assets/images/icons/large-angle-bracket.svg';
+import bg from '../../assets/images/backgrounds/background-screen-shot.webp';
+import Icon from '../ui/Icon.astro';
+import Form from '../ui/Form.astro';
+import { business } from '../../data/site';
+import { consultationFields } from '../../data/forms';
+
+interface Props {
+  id?: string;
+  /** Home page uses a lilac gradient instead of the ice-blue one. */
+  variant?: 'ice' | 'lilac';
+  /** The home page heading box has no photo. */
+  plainHeader?: boolean;
+  ctaText?: string;
+}
+const { id = 'consultation', variant = 'ice', plainHeader = false, ctaText = 'Schedule A Consultation' } = Astro.props;
+const benefits = [
+  ['Customer-centric', 'ROI-driven', 'Client-focused'],
+  ['High-performance', 'Responsive', 'Customized experience'],
+];
+const steps = [
+  ['We Schedule a call at', 'your convenience'],
+  ['We do a discovery', 'and consulting meeting'],
+  ['We prepare a proposal'],
+];
+---
+<div class="contact-block">
+  <div class:list={['contact-block__head', { 'bg-photo': !plainHeader }]} style={plainHeader ? undefined : `--bg-image: url("${bg.src}"); --tint-opacity: 0.8`}>
+    <h2 class="eyebrow eyebrow--black">Contact Us</h2>
+    <h3 class="contact-block__title" data-reveal="up">Partner with Us for<br />comprehensive services</h3>
+  </div>
+  <div class:list={['contact-block__body', `contact-block__body--${variant}`]}>
+    <div class="contact-block__info">
+      <p class="contact-block__lead">We’re happy to answer any questions you may have and help you determine which of our services best fit your needs.</p>
+      <p class="contact-block__strong contact-block__call">Call us at: <a href={`tel:${business.telephone}`}>{business.telephoneDisplay}</a></p>
+      <a class="btn btn--primary btn--sm contact-block__cta" href={business.consultationUrl} target="_blank" rel="noopener">{ctaText}<Icon name="calendar-grid" /></a>
+      <p class="contact-block__strong">Your benefits:</p>
+      <div class="contact-block__benefits">
+        {benefits.map((col) => (
+          <ul class="icon-list">
+            {col.map((b) => <li><Icon name="check-circle" />{b}</li>)}
+          </ul>
+        ))}
+      </div>
+      <p class="contact-block__strong">What happens next?</p>
+      <ol class="contact-block__steps">
+        {steps.map((s, i) => (
+          <li>
+            <span class="contact-block__num">{i + 1}</span>
+            <span class="contact-block__step">{s[0]}{s[1] && <><br />{s[1]}</>}</span>
+            {i < steps.length - 1 && <img src={angle.src} alt="" width="12" height="60" />}
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="contact-block__card">
+      <h2 class="contact-block__card-title">Schedule a Free Consultation</h2>
+      <div class="contact-block__divider" aria-hidden="true"><Icon name="curved-arrow" size={50} /></div>
+      <Form id={id} formName="Free Consultation Request" fields={consultationFields} submitLabel="Submit" />
+    </div>
+  </div>
+</div>
+
+<style>
+  .contact-block { width: 100%; }
+  .contact-block__head {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    min-height: 300px;
+    padding: 20px 30px 15px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    background-color: var(--navy);
+  }
+  .contact-block__head .eyebrow { margin-bottom: 110px; }
+  .contact-block__title { max-width: 560px; font-size: 48px; color: var(--white); }
+  .contact-block__body {
+    display: grid;
+    grid-template-columns: 60% 1fr;
+    gap: var(--gap);
+    padding: 40px 25px;
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+  .contact-block__body--ice { background-image: var(--grad-ice); }
+  .contact-block__body--lilac { background-image: var(--grad-lilac-diag); }
+  .contact-block__lead { margin: 0 0 30px; font-size: 22px; line-height: 1.16; letter-spacing: -1.1px; color: var(--ink); }
+  .contact-block__strong { margin: 0 0 15px; font-size: 22px; font-weight: 600; line-height: 1.16; letter-spacing: -1.1px; color: var(--ink); }
+  .contact-block__strong a { color: inherit; text-decoration: none; }
+  .contact-block__call { margin-bottom: 8px; }
+  .contact-block__cta { margin-bottom: 30px; }
+  .contact-block__benefits { display: grid; grid-template-columns: 200px 1fr; gap: var(--gap); margin-bottom: 30px; }
+  .contact-block__steps { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+  .contact-block__steps li { display: flex; align-items: center; }
+  .contact-block__num { margin-right: 20px; font-size: 28px; font-weight: 600; line-height: 1; color: var(--ink); }
+  .contact-block__step { font-size: 16px; line-height: 1.1; letter-spacing: -0.9px; }
+  .contact-block__steps img { margin: 0 12px 0 16px; }
+  .contact-block__card {
+    align-self: start;
+    margin-top: -197px;
+    padding: 30px;
+    background: var(--white);
+    box-shadow: 5px 20px 75px rgba(0, 0, 0, 0.145);
+    text-align: center;
+  }
+  .contact-block__card-title { font-size: 28px; }
+  .contact-block__divider {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    color: #e11d48;
+  }
+  .contact-block__divider::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 1px solid #ccc;
+  }
+  .contact-block__divider .icon { position: relative; background: var(--white); }
+
+  @media (max-width: 1023px) {
+    .contact-block__body { grid-template-columns: minmax(0, 1fr); }
+    .contact-block__card { margin-top: 0; }
+  }
+  @media (max-width: 767px) {
+    .contact-block__title { font-size: 34px; }
+    .contact-block__head .eyebrow { margin-bottom: 60px; }
+    .contact-block__benefits { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .contact-block__steps { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .contact-block__steps img { display: none; }
+    .contact-block__card { padding: 24px 16px; }
+  }
+</style>

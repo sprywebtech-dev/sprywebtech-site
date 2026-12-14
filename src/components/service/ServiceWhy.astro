@@ -1,0 +1,35 @@
+---
+/** "Why choose us" section: photo left, heading and a paragraph right. */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  heading: string;
+  headingLevel?: 'h2' | 'h3';
+  text: string;
+  image: ImageMetadata;
+  alt: string;
+}
+const { heading, headingLevel: Heading = 'h3', text, image, alt } = Astro.props;
+---
+<section class="section">
+  <div class="container why">
+    <div class="why__media" data-reveal="left">
+      <Image src={image} alt={alt} widths={[400, image.width]} sizes={`(max-width: ${image.width}px) 100vw, ${image.width}px`} loading="lazy" />
+    </div>
+    <div class="why__body">
+      <Heading>{heading}</Heading>
+      <div>{text}</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+  .why__media :global(img) { width: auto; max-width: 100%; }
+  .why__body { display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+
+  @media (max-width: 1119px) {
+    .why { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

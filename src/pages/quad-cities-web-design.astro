@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import Faq from '../components/sections/Faq.astro';
+import ServiceIntro from '../components/service/ServiceIntro.astro';
+import ServiceWhy from '../components/service/ServiceWhy.astro';
+import ServiceSplit from '../components/service/ServiceSplit.astro';
+import ServiceBenefits from '../components/service/ServiceBenefits.astro';
+import ServiceContact from '../components/service/ServiceContact.astro';
+import { faqs } from '../data/faqs';
+import { serviceSchema, faqSchema, breadcrumbSchema } from '../lib/schema';
+import introImage from '../assets/images/pages/responsive-website-design_rsz.jpg';
+import teamImage from '../assets/images/pages/website-design-team_rsz.jpg';
+import businessImage from '../assets/images/locations/quad-cities-business-web-design.webp';
+import wordpressImage from '../assets/images/locations/quad-cities-custom-wordpress-website-development.webp';
+import searchImage from '../assets/images/locations/local-search-results-quad-cities.webp';
+import bridgeImage from '../assets/images/locations/government-bridge-quad-cities.webp';
+import mapImage from '../assets/images/locations/map-of-quad-cities.webp';
+import marketingTeamImage from '../assets/images/pages/internet-marketing-team_rsz.jpg';
+
+const schema = [
+  serviceSchema({ name: "Website Design & Development", serviceType: "Web design", description: "Affordable, fast, mobile-friendly WordPress website design for businesses in Davenport, Bettendorf, Moline, Rock Island & the Quad Cities. Free consultation.", path: '/quad-cities-web-design/' }),
+  faqSchema(faqs.webDesign, '/quad-cities-web-design/'),
+  breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: "Website Development", path: '/quad-cities-web-design/' }]),
+];
+
+const features = [
+  { title: 'Collaborative Approach:', text: 'We strive understand your brand identity, goals, and audience, ensuring that the final website is a true reflection of your business.' },
+  { title: 'Technical Expertise:', text: 'Our developers stay updated with the latest technologies and design trends to provide cutting edge solutions.' },
+  { title: 'Post-Launch Support', text: 'Our commitment extends beyond launch day, we provide ongoing support, updates, and enhancements to keep your website optimized and up-to-date.' },
+  { title: 'Project Management Excellence', text: 'Our efficient project management ensures timely delivery, clear communication, and adherence to deadlines and milestones.' },
+];
+
+const benefits = [
+  { title: 'Customized Solutions', text: 'Bespoke websites that align with your business goals, ensuring a unique online presence that resonates with your target audience.' },
+  { title: 'Mobile Responsiveness', text: 'Focus on responsive design ensures your website functions flawlessly across various devices, catering to the growing mobile audience.' },
+  { title: 'Accessibility Compliance', text: 'Ensuring your website adheres to accessibility standards, making it inclusive and user-friendly for individuals with disabilities, thereby expanding your reach and fulfilling ethical obligations' },
+  { title: 'E-commerce Capabilities', text: 'Helping businesses establish robust online stores, enabling efficient product management and secure payment processing.' },
+  { title: 'Search Engine Optimization (SEO)', text: "implementing SEO best practices, optimizing your website's structure and content to improve search engine rankings, driving organic traffic and visibility." },
+  { title: 'Enhanced User Experience (UX)', text: 'Prioritizing intuitive navigation, fast loading times, and responsive design to create a seamless user experience that increases engagement and encourages conversions.' },
+];
+---
+<BaseLayout
+  title="Quad Cities Web Design & Website Development | Spry Web Tech"
+  description="Affordable, fast, mobile-friendly WordPress website design for businesses in Davenport, Bettendorf, Moline, Rock Island & the Quad Cities. Free consultation."
+  schema={schema}
+>
+  <PageHeader
+    label="Services"
+    title="Website Development"
+    subtitle="Quad Cities Affordable Web Design Services. Fast, Secure, and Reliable."
+    buttonText="Schedulat A Free Consultation"
+    crumbs={[{ name: 'Website Development', path: '/quad-cities-web-design/' }]}
+  />
+
+  <ServiceIntro
+    heading="Affordable Website Design<br />by Spry Web Tech"
+    image={introImage}
+    alt="Responsive Website Design"
+    features={features}
+  >
+    <p>Spry Web Tech offers affordable website design and development services in the Quad Cities. Our skilled team of developers and designers collaborate to craft visually stunning and user-centric websites that captivate your audience and drive business growth. From conceptualization to execution, we bring your brand's vision to life, delivering websites that stand out in the digital landscape.</p>
+    <ul>
+      <li><p><strong>Strategic User-Centric Design:</strong> Our approach prioritizes user experience, resulting in intuitive navigation, engaging layouts, and visually appealing designs that resonate with your target audience.</p></li>
+      <li><p><strong>Responsive and Mobile-Friendly Design:</strong> Websites that adapt seamlessly to various devices and screen sizes, guaranteeing a consistent and user-friendly experience for all users.</p></li>
+      <li><p><strong>Custom Functionality and Features</strong>: Our team specializes in creating custom functionalities and features that address your specific business needs, enhancing user engagement and optimizing operations.</p></li>
+      <li><p><strong>Search Engine Optimization (SEO) Integration:</strong> Websites optimized for search engines, increasing visibility and driving organic traffic, positioning your brand for success in the competitive digital landscape.</p></li>
+    </ul>
+  </ServiceIntro>
+
+  <ServiceWhy
+    headingLevel="h2"
+    heading="Why choose our website development services in the Quad Cities?"
+    image={teamImage}
+    alt="Website Design Team"
+    text="Choosing our web development services is an investment in the future success of your online presence. With a team of seasoned professionals, we possess the technical expertise and creative vision needed to bring your digital aspirations to life. By opting for our services, you gain access to a comprehensive approach that combines user-centric design, seamless functionality, and top-notch security measures. We understand the Quad City community and take the time to understand your unique business requirements, ensuring that our solutions are tailored to deliver tangible results and enhance your brand credibility. With a proven track record of delivering high-quality websites that prioritize user experience and conversions, our web development services are designed to empower your business with a powerful online platform that stands out in a competitive digital landscape."
+  />
+
+  <ServiceSplit heading="Web Design Services for Businesses Across the Quad Cities" image={businessImage} alt="Quad cities business web design" copyWidth="60.49%">
+    <p>The Quad Cities region is home to thousands of small businesses, service providers, contractors, professional firms, and growing startups. In today’s digital economy, a modern website is often the <strong>first interaction customers have with your business</strong>. If your website loads slowly, looks outdated, or fails to work well on mobile devices, potential customers will quickly move on to competitors.</p>
+    <p>Spry Web Tech provides professional <strong>web design and development services for businesses throughout the Quad Cities</strong>, including Davenport, Bettendorf, Rock Island, and Moline. Our goal is to build websites that not only look great, but also help businesses <strong>generate leads, increase visibility in search engines, and convert visitors into customers.</strong></p>
+    <p>Whether you need a brand new website, a redesign of an outdated site, or advanced WordPress customization, our team focuses on building <strong>high-performance websites designed for long-term growth.</strong></p>
+  </ServiceSplit>
+
+  <ServiceSplit heading="Custom WordPress Websites Built for Performance" image={wordpressImage} alt="Quad cities custom wordpress website development" imageFirst copyWidth="64.43%">
+    <p>Many small businesses struggle with websites that are slow, difficult to update, or built using restrictive templates. At Spry Web Tech, we specialize in <strong>custom WordPress development</strong>, allowing your website to grow alongside your business.</p>
+    <ul>
+      <li>Our custom WordPress websites provide:</li>
+      <li>Fast page load speeds for improved user experience</li>
+      <li>Mobile-friendly responsive design</li>
+      <li>Easy content editing through a user-friendly dashboard</li>
+      <li>Search engine optimized structure</li>
+      <li>Secure hosting and maintenance options</li>
+      <li>Unlike generic website templates, our websites are designed specifically for <strong>your business goals and target audience in the Quad Cities market.</strong></li>
+    </ul>
+  </ServiceSplit>
+
+  <ServiceSplit heading="Website Design That Helps Local Businesses Get Found" image={searchImage} alt="Local search results quad cities">
+    <p>A well-designed website should do more than look attractive. It should help customers <strong>find your business when they search online.</strong></p>
+    <p>We build websites with <strong>search engine optimization (SEO) best practices built in from the start</strong>, helping Quad Cities businesses improve visibility in Google and attract local customers. This includes:</p>
+    <ul>
+      <li>Proper site structure and clean code</li>
+      <li>Fast page speed optimization</li>
+      <li>Mobile-first design</li>
+      <li>Search-friendly page layouts Structured data and schema markup Optimized headings and content</li>
+    </ul>
+    <p>By combining strong web design with SEO fundamentals, your website becomes a <strong>powerful marketing tool that works for your business 24/7.</strong></p>
+  </ServiceSplit>
+
+  <ServiceSplit heading="Industries We Serve in the Quad Cities" image={bridgeImage} alt="Government bridge quad cities" imageFirst>
+    <p>Spry Web Tech works with a wide range of businesses throughout the Quad Cities area. Our experience includes building websites for:</p>
+    <ul>
+      <li>Professional service firms</li>
+      <li>Contractors and home service companies</li>
+      <li>Local retail businesses</li>
+      <li>Law firms and legal professionals</li>
+      <li>Healthcare and wellness providers</li>
+      <li>Nonprofit organizations</li>
+      <li>Startups and entrepreneurs</li>
+    </ul>
+    <p>Every industry has unique goals and challenges online. Our approach focuses on building <strong>websites tailored to the specific needs of your business and your local customers.</strong></p>
+  </ServiceSplit>
+
+  <ServiceSplit heading="Serving Davenport, Bettendorf, Rock Island, and Moline" image={mapImage} alt="Map of quad cities">
+    <p>The Quad Cities is a vibrant regional economy spanning both Iowa and Illinois. Businesses in this area compete not only locally, but also across the broader Midwest market.</p>
+    <p>Spry Web Tech proudly provides web design services for businesses throughout:</p>
+    <ul>
+      <li>Davenport, Iowa</li>
+      <li>Bettendorf, Iowa</li>
+      <li>Rock Island, Illinois</li>
+      <li>Moline, Illinois</li>
+    </ul>
+    <p>If your business serves customers in the Quad Cities region, a professionally designed website can help you <strong>stand out online and build credibility with potential clients.</strong></p>
+  </ServiceSplit>
+
+  <ServiceSplit heading="Why Businesses Choose Spry Web Tech" image={marketingTeamImage} alt="Internet Marketing Team" imageFirst>
+    <p>Choosing the right web design partner can have a major impact on your business success online. Our focus is on building websites that are not only visually impressive, but also <strong>strategically designed to support growth.</strong></p>
+    <ul>
+      <li>Businesses choose Spry Web Tech because we offer:</li>
+      <li>Custom website design tailored to your brand</li>
+      <li>Advanced WordPress development expertise</li>
+      <li>SEO-friendly website architecture</li>
+      <li>Fast and secure hosting solutions</li>
+      <li>Ongoing website maintenance and support</li>
+      <li>A focus on long-term digital success</li>
+    </ul>
+    <p>Our goal is simple: build <strong>websites that help businesses in the Quad Cities grow</strong>, attract customers, and compete effectively online.</p>
+    <p slot="after" class="related-links">Learn more about our professional <a href="/application-development/">application development services</a>, <a href="/website-marketing/">marketing services</a>, and <a href="/search-engine-optimization/">search engine optimization services</a> that help Quad Cities businesses grow online.</p>
+  </ServiceSplit>
+
+  <ServiceBenefits
+    heading="Empowering Your Business In A digital World"
+    text="Our Website Development service enhances your business by crafting tailored, user-centric websites that drive engagement, conversions, and overall success in the digital landscape."
+    features={benefits}
+  />
+
+  <ServiceContact>
+    <h3 class="ready__title">Ready to Improve Your Website?</h3>
+    <p class="ready__text">If your current website feels outdated, slow, or ineffective at generating leads, it may be time for a redesign. Spry Web Tech helps Quad Cities businesses create <strong>modern, high-performance websites that deliver real results. </strong>Contact us today to discuss your project and learn how a professionally designed website can help your business grow online.</p>
+  </ServiceContact>
+
+  <Faq faqs={faqs.webDesign} id="webDesign" />
+</BaseLayout>
+
+<style>
+  .related-links { max-width: 800px; margin: 19px 0 0; }
+  .ready__title { margin-bottom: 30px; }
+  .ready__text { max-width: 800px; margin: 0 0 40px; }
+</style>

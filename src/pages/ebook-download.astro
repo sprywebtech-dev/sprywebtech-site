@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/ui/Icon.astro';
+import book from '../assets/images/site/local-seo-book-sprywebtech.png';
+---
+<BaseLayout title="Ebook Download - Quad Cities Affordable Web Design" robots="noindex, follow" shortPage>
+  <section class="section">
+    <div class="container ebook">
+      <h1 class="ebook__title">Success!</h1>
+      <div class="ebook__cols">
+        <div class="ebook__col">
+          <Image class="ebook__book" src={book} alt="Beginner's Guide To Local SEO" widths={[250, 500]} sizes="250px" loading="eager" />
+        </div>
+        <div class="ebook__col ebook__col--copy">
+          <p class="ebook__text">Your Email is Confirmed! Here's your free Local SEO Guide</p>
+          <a class="btn btn--primary" href="/downloads/local_seo_guide_final_20250222.pdf" download="Beginner Guide to Local SEO">Download eBook<Icon name="download-tray" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ebook { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .ebook__title { margin-bottom: 30px; }
+  .ebook__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; width: 650px; max-width: 100%; }
+  .ebook__col { display: flex; flex-direction: column; align-items: center; }
+  .ebook__col--copy { justify-content: center; }
+  .ebook :global(.ebook__book) { width: 250px; }
+  .ebook__text { margin: 0 0 28px; font-size: 26px; line-height: 1.6rem; }
+  .ebook .btn :global(.icon) { margin-left: 7px; }
+
+  @media (max-width: 1119px) {
+    .ebook__cols { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

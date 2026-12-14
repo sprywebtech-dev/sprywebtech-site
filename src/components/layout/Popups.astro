@@ -1,0 +1,78 @@
+---
+// Site popups: Quick Quote (opened by [data-popup="quote"]), Local SEO Guide modal
+// ([data-popup="guide"]) and the guide slide-in shown near the bottom of a page.
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import Form from '../ui/Form.astro';
+import book from '../../assets/images/site/local-seo-book-sprywebtech.png';
+import popupBg from '../../assets/images/backgrounds/popup-bg.webp';
+import { quickQuoteFields, guideFields, GUIDE_REDIRECT } from '../../data/forms';
+
+const guides = [
+  { id: 'guide', position: 'center' },
+  { id: 'guide-slide', position: 'bottom-left' },
+];
+---
+<dialog class="popup popup--quote" id="popup-quote" aria-labelledby="popup-quote-title">
+  <div class="popup__box popup__box--quote bg-photo" style={`--bg-image: url("${popupBg.src}")`}>
+    <h3 class="popup__quote-title" id="popup-quote-title">Get A Fast Free Quote</h3>
+    <Form id="quote-popup" formName="Quick Quote" fields={quickQuoteFields} submitLabel="Get My Quote" submitClass="btn--white" compact onDark />
+  </div>
+  <button class="popup__close" type="button" data-popup-close><span class="sr-only">Close</span><Icon name="close" size={20} /></button>
+</dialog>
+
+{guides.map((g) => (
+  <dialog class:list={['popup', 'popup--guide', `popup--${g.position}`]} id={`popup-${g.id}`} aria-labelledby={`popup-${g.id}-title`}>
+    <div class="popup__box popup__box--guide">
+      <p class="popup__guide-title" id={`popup-${g.id}-title`}>Don't Miss Out, Download Your Free Guide Today!</p>
+      <p>Learn how to get your business to the top of the search engines for your local area.</p>
+      <div class="popup__guide-body">
+        <Image src={book} alt="Beginner's Guide To Local SEO" widths={[125, 175, 250, 350]} sizes="(max-width: 479px) 125px, 175px" loading="lazy" class="popup__book" />
+        <Form id={`${g.id}-form`} formName="Local SEO Guide Download" fields={guideFields} submitLabel="Send Me My Free Guide" submitBlock compact redirect={GUIDE_REDIRECT} />
+      </div>
+    </div>
+    <button class="popup__close popup__close--round" type="button" data-popup-close><span class="sr-only">Close</span><Icon name="close" size={20} /></button>
+  </dialog>
+))}
+
+<style>
+  .popup {
+    width: 600px;
+    max-width: 90vw;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  .popup::backdrop { background: rgba(0, 0, 0, 0.75); }
+  .popup[open] { animation: popup-in 0.3s var(--ease); }
+  .popup--bottom-left { margin: auto auto 20px 20px; }
+  @keyframes popup-in { from { opacity: 0; transform: translateY(20px); } }
+
+  .popup__box { position: relative; border-radius: 4px; }
+  .popup__box--quote { --tint: #00133d; --tint-opacity: 0.5; padding: 20px; background-color: #2b4882; }
+  .popup__quote-title { margin: 0 0 10px; font-size: 32px; font-weight: 600; line-height: 1; color: var(--white); }
+  .popup__box--guide { padding: 20px; background: #ececec; border: 10px solid var(--blue); border-radius: 0; }
+  .popup__guide-title { margin: 0 0 10px; font-size: 20px; font-weight: 600; line-height: 1.2; }
+  .popup__box--guide p { margin-bottom: 14px; }
+  .popup__guide-body { display: grid; grid-template-columns: 41.55% 1fr; gap: var(--gap); align-items: center; }
+  .popup__book { width: 175px; margin-inline: auto; }
+
+  .popup__close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    place-items: center;
+    padding: 6px;
+    border: 0;
+    background: rgba(0, 0, 0, 0.74);
+    color: var(--white);
+  }
+  .popup__close--round { border-radius: 50%; background: var(--ink); transform: translate(11px, -7px); }
+
+  @media (max-width: 479px) {
+    .popup__book { width: 125px; }
+    .popup__guide-body { gap: 16px; }
+  }
+</style>

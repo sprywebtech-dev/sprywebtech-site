@@ -1,0 +1,58 @@
+---
+/**
+ * FAQ accordion. Pair it with faqSchema() so the visible questions and the JSON-LD
+ * always come from the same source (src/data/faqs.ts).
+ */
+import type { Faq } from '../../lib/schema';
+interface Props { faqs: Faq[]; heading?: string; id: string; contained?: boolean }
+const { faqs, heading = 'Frequently Asked Questions', id, contained = true } = Astro.props;
+---
+<section class:list={['faq', { 'section': contained }]} id="faq">
+  <div class:list={{ container: contained }}>
+    <h2 class="faq__heading">{heading}</h2>
+    <div class="faq__list">
+      {faqs.map((f, i) => (
+        <div class="faq__item">
+          <h3 class="faq__q">
+            <button type="button" class="faq__button" id={`faq-${id}-button-${i}`} aria-controls={`faq-${id}-panel-${i}`} aria-expanded="false" data-accordion-button>
+              <span set:html={f.q} />
+              <svg class="faq__icon" viewBox="0 0 320 512" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M285.5 273 91.1 467.3a24 24 0 0 1-33.9 0l-22.7-22.7a24 24 0 0 1 0-33.9L188.5 256 34.5 101.3a24 24 0 0 1 0-33.9l22.7-22.7a24 24 0 0 1 33.9 0L285.5 239a24 24 0 0 1 0 34z"/></svg>
+            </button>
+          </h3>
+          <div class="faq__panel" id={`faq-${id}-panel-${i}`} role="region" aria-labelledby={`faq-${id}-button-${i}`} hidden>
+            <div class="faq__answer" set:html={f.a} />
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq__heading { margin-bottom: 30px; font-size: var(--fs-h2); }
+  .faq__list { border: 2px solid #e5e7eb; border-radius: 8px; overflow: hidden; }
+  .faq__item + .faq__item { border-top: 2px solid #e5e7eb; }
+  .faq__q { font-size: inherit; }
+  .faq__button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: 16px;
+    border: 0;
+    background: transparent;
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--ink);
+    text-align: left;
+  }
+  .faq__button:hover { background: #f3f4f6; }
+  .faq__icon { flex: none; color: #9ca3af; transition: transform 0.2s; }
+  .faq__button[aria-expanded='true'] .faq__icon { transform: rotate(90deg); }
+  .faq__panel { border-top: 2px solid #e5e7eb; background: #e6f2ff; }
+  .faq__answer { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+  .faq__answer :global(p) { margin: 0; }
+</style>

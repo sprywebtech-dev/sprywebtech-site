@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import Faq from '../components/sections/Faq.astro';
+import ServiceIntro from '../components/service/ServiceIntro.astro';
+import ServiceWhy from '../components/service/ServiceWhy.astro';
+import ServiceBenefits from '../components/service/ServiceBenefits.astro';
+import ServiceContact from '../components/service/ServiceContact.astro';
+import { faqs } from '../data/faqs';
+import { serviceSchema, faqSchema, breadcrumbSchema } from '../lib/schema';
+import introImage from '../assets/images/pages/internet-marketing_rsz.jpg';
+import teamImage from '../assets/images/pages/internet-marketing-team_rsz.jpg';
+
+const schema = [
+  serviceSchema({ name: "Website Marketing", serviceType: "Internet marketing", description: "Results-driven website marketing for Quad Cities businesses: SEO, Google Ads, content, email and conversion optimization that turn visitors into customers.", path: '/website-marketing/' }),
+  faqSchema(faqs.marketing, '/website-marketing/'),
+  breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: "Website Marketing", path: '/website-marketing/' }]),
+];
+
+const features = [
+  { title: 'SEO Dominance', text: 'Cutting-edge SEO techniques to outperform your competitors' },
+  { title: 'Conversion Optimization', text: 'Optimization strategies to increase lead generation, and drive more conversions.' },
+  { title: 'Targeted Advertising', text: 'Targeted campaigns that reach the right audience at the right time.' },
+  { title: 'Brand Reputation Management', text: "Safeguarding your brand's online reputation through proactive monitoring and strategic response management." },
+];
+
+const benefits = [
+  { title: 'Content Marketing', text: 'Create valuable and relevant content, such as blog posts, infographics, and videos, to attract and engage your target audience, establishing authority and fostering brand loyalty.' },
+  { title: 'Pay-Per-Click Advertising (PPC)', text: 'Run targeted ads on search engines and social media platforms, paying only when users click on your ad, to drive immediate traffic and conversions.' },
+  { title: 'Social Media Marketing', text: 'Utilize social media platforms to connect with your audience, share content, and run targeted advertising campaigns to increase brand awareness and drive website traffic.' },
+  { title: 'Email Marketing', text: 'Build and nurture relationships with your audience through personalized email campaigns, delivering valuable content, promotions, and updates to drive engagement and conversions.' },
+  { title: 'Influencer Marketing', text: 'Collaborate with influencers in your industry to leverage their reach and credibility, tapping into their audience to promote your products or services and increase brand visibility.' },
+  { title: 'Affiliate Marketing', text: 'Partner with affiliates who promote your products or services on their platforms, paying them a commission for each sale generated, expanding your reach and driving sales.' },
+];
+---
+<BaseLayout
+  title="Website & Digital Marketing Services in the Quad Cities | Spry Web Tech"
+  description="Results-driven website marketing for Quad Cities businesses: SEO, Google Ads, content, email and conversion optimization that turn visitors into customers."
+  schema={schema}
+>
+  <PageHeader
+    label="Services"
+    title="Website Marketing"
+    subtitle="A comprehensive and effective marketing strategy can turn your website into a money-making machine."
+    buttonText="Schedulat A Free Consultation"
+    crumbs={[{ name: 'Website Marketing', path: '/website-marketing/' }]}
+  />
+
+  <ServiceIntro
+    heading="Website and Internet Marketing<br />by Spry Web Tech"
+    image={introImage}
+    alt="Website marketing"
+    features={features}
+  >
+    <p>We are a results-driven team of experts committed to elevating your online presence and maximizing your digital potential. With a track record of delivering measurable and sustainable results, we specialize in tailored marketing strategies that resonate with your target audience and drive significant growth for your business. Our comprehensive approach blends cutting-edge technology, data-driven insights, and creative prowess to ensure your brand stands out in the crowded digital landscape.</p>
+    <ul>
+      <li><p><strong>Customized Marketing Strategies:</strong> We craft bespoke marketing plans that align with your unique business objectives and target audience, ensuring optimal ROI and long-term success.</p></li>
+      <li><p><strong>Enhanced Website Performance:</strong> Our team optimizes your website for speed, user experience, and search engine visibility, driving higher organic traffic and improved conversions.</p></li>
+      <li><p><strong>Social Media Mastery:</strong> Harness the power of social media with our expertly curated campaigns, fostering engagement, brand loyalty, and amplifying your online reach.</p></li>
+      <li><p><strong>Transparent Analytics and Reporting:</strong> Stay informed with detailed analytics and comprehensive reports that provide valuable insights into the performance of your digital marketing efforts, empowering informed decision-making.</p></li>
+    </ul>
+  </ServiceIntro>
+
+  <ServiceWhy
+    heading="Why our internet marketing services?"
+    image={teamImage}
+    alt="Internet Marketing Team"
+    text="Choosing our internet marketing services is a strategic decision that can unlock the true potential of your business in the digital realm. By partnering with our experienced team, you gain access to a wealth of expertise in the ever-evolving landscape of online marketing. We take the time to understand your unique goals and tailor our strategies to align with your specific needs, ensuring maximum return on investment. Our data-driven approach, coupled with the latest marketing trends and technologies, empowers us to craft innovative campaigns that engage your target audience and drive sustainable growth. With a strong focus on transparency, we provide comprehensive analytics and regular performance reports, enabling you to make informed decisions and stay ahead of the competition. With our internet marketing services, you can rest assured that your brand's online presence will be elevated to new heights, propelling your business toward long-term success."
+  />
+
+  <ServiceBenefits
+    large
+    heading="Results Driven Marketing Strategies that Work"
+    text="If your website upkeep is draining resources rather than optimizing them, we can get you back on track. Our website management services will save you money and reduce worry. Plus, every website we develop will include this service for free for one year."
+    features={benefits}
+  />
+
+  <ServiceContact />
+
+  <Faq faqs={faqs.marketing} id="marketing" />
+</BaseLayout>

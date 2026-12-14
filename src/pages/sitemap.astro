@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import Icon from '../components/ui/Icon.astro';
+import { getPosts, getProjects } from '../lib/content';
+import { cities } from '../data/site';
+
+const pageList: [string, string][] = [["/about-us/", "About Us"], ["/application-development/", "Application Development"], ["/business-email-terms-of-service/", "Business Email Terms of Service"], ["/contact/", "Contact"], ["/smartpay-customer-dashboard/", "Dashboard"], ["/fast-cloud-hosting/", "Fast Cloud Hosting"], ["/smartpay-user-login/", "Login"], ["/managed-services/", "Managed Services"], ["/our-work/", "Our Work"], ["/smartpay-payment-confirmation/", "Payment Confirmation"], ["/smartpay-payment-failed/", "Payment Failed"], ["/privacy-policy/", "Privacy Policy"], ["/smartpay-user-profile/", "Profile"], ["/", "Quad Cities Affordable Website Services"], ["/smartpay-user-registration/", "Register"], ["/search-engine-optimization/", "Search Engine Optimization"], ["/services/", "Services"], ["/sitemap/", "Sitemap"], ["/blog/", "Spry Web Tech Blog"], ["/unauthorized-access-blocked/", "Unauthorized Access (Blocked)"], ["/quad-cities-web-design/", "Website Development"], ["/website-hosting-maintenance-and-business-email-service/", "Website Hosting, Maintenance, and Business Email Terms of Service."], ["/website-marketing/", "Website Marketing"], ["/service-areas/", "Service Areas"]];
+pageList.sort((a, b) => a[1].localeCompare(b[1]));
+const posts = await getPosts();
+const cats = [...new Map(posts.flatMap((p) => p.data.categories.map((c) => [c.slug, c.name] as [string, string]))).entries()].sort((a, b) => a[1].localeCompare(b[1]));
+const projects = (await getProjects()).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const dayMonthYear = (d: Date) => new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Chicago', day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+---
+<BaseLayout
+  title="Sitemap - Quad Cities Affordable Web Design"
+  description="A complete list of pages, services, service areas, projects and articles on sprywebtech.com."
+>
+  <div class="sitemap-header">
+    <PageHeader
+      label="Explore Spry Web Tech"
+      title="Sitemap"
+      subtitle="Here is a full sitemap of our website. If you still cannot find the information you are looking for, trying using the search bar."
+      crumbs={[{ name: 'Sitemap', path: '/sitemap/' }]}
+      showButtons={false}
+    />
+  </div>
+
+  <section class="section">
+    <div class="container sitemap">
+      <div class="sitemap__lists">
+        <div class="sitemap__group">
+          <h2>Pages</h2>
+          <ul>{pageList.map(([href, name]) => <li><a href={href} set:html={name} /></li>)}</ul>
+        </div>
+        <div class="sitemap__group">
+          <h2>Service Areas</h2>
+          <div><a href="/service-areas/">View all service areas</a></div>
+          <ul>{cities.map((c) => <li><a href={`/${c.slug}/`}>Web Design in {c.name}, {c.stateName}</a></li>)}</ul>
+        </div>
+        <div class="sitemap__group">
+          <h2>Posts</h2>
+          {cats.map(([slug, name]) => (
+            <div>
+              <h3><a href={`/category/${slug}/`}>{name}</a></h3>
+              <ul>
+                {posts.filter((p) => p.data.categories.some((c) => c.slug === slug)).map((p) => <li><a href={`/${p.id}/`}>{p.data.title}</a> - {dayMonthYear(p.data.date)}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div class="sitemap__group">
+          <h2>Projects Portfolio</h2>
+          <div><a href="/project-portfolio/">View all projects portfolio</a></div>
+          <ul>{projects.map((p) => <li><a href={`/project-portfolio/${p.id}/`}>{p.data.title}</a></li>)}</ul>
+        </div>
+      </div>
+
+      <aside class="sitemap__aside">
+        <div class="site-search">
+          <h3 class="site-search__title">Search Our Site</h3>
+          <form class="site-search__form" role="search" method="get" action="https://www.google.com/search" target="_blank">
+            <input type="hidden" name="as_sitesearch" value="sprywebtech.com" />
+            <button type="submit" class="site-search__button" aria-label="Search"><Icon name="search" size={16} /></button>
+            <label class="sr-only" for="sitemap-search">Search for:</label>
+            <input id="sitemap-search" class="site-search__field" type="text" placeholder="Search" name="q" />
+          </form>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Shorter header with a smaller subtitle than the service pages */
+  .sitemap-header :global(.page-header__inner) { min-height: 300px; }
+  .sitemap-header :global(.page-header__subtitle) { font-size: 1.2rem; line-height: 1.4; }
+
+  .sitemap { display: grid; grid-template-columns: calc(65.9% - 16px) calc(34.1% - 16px); gap: 32px; align-items: start; }
+  .sitemap__lists { min-width: 0; }
+  .sitemap h2 { margin: 0.83em 0; }
+  .sitemap h3 { margin: 1em 0; }
+  .sitemap ul { margin: 16px 0; padding-left: 40px; }
+
+  .sitemap__aside { position: sticky; top: 100px; }
+  .site-search__title { font-size: var(--fs-h3); }
+  .site-search__form {
+    display: flex;
+    margin-top: 0;
+    border: 1px solid #e7e5e4;
+    border-radius: 4px;
+    background: var(--white);
+    overflow: hidden;
+  }
+  .site-search__button {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 0;
+    background: var(--blue);
+    color: var(--white);
+  }
+  .site-search__field { flex: 1; min-width: 0; padding: 0 16px; border: 0; background: none; }
+  .site-search__field:focus { outline: none; }
+  .site-search__form:focus-within { border-color: var(--blue); }
+
+  @media (max-width: 1119px) {
+    .sitemap { grid-template-columns: minmax(0, 1fr); }
+    .sitemap__aside { position: static; }
+  }
+  @media (max-width: 479px) {
+    .sitemap-header :global(.page-header__title) { font-size: 32px; }
+    .sitemap-header :global(.page-header__subtitle) { font-size: 24px; }
+  }
+</style>

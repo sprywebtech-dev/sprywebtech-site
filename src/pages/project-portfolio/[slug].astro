@@ -1,0 +1,136 @@
+---
+// Single project page (from the old Breakdance "Project Portfolio" template).
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Form, { type Field } from '../../components/ui/Form.astro';
+import { breadcrumbSchema, BUSINESS_ID, abs } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const d = p.data;
+const { Content } = await render(p);
+const path = `/project-portfolio/${p.id}/`;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    '@id': abs(path) + '#project',
+    name: d.title,
+    description: d.description,
+    image: abs(d.image.src),
+    url: abs(path),
+    creator: { '@id': BUSINESS_ID },
+    dateCreated: d.date.toISOString(),
+    keywords: d.features.join(', '),
+    ...(d.websiteUrl ? { about: { '@type': 'WebSite', url: d.websiteUrl } } : {}),
+  },
+  breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Our Work', path: '/our-work/' }, { name: d.title, path }]),
+];
+
+const projectFields: Field[] = [
+  { name: 'name', label: 'Name', placeholder: 'Name', required: true, half: true, autocomplete: 'name' },
+  { name: 'email', label: 'Email', type: 'email', placeholder: 'Email', required: true, half: true, autocomplete: 'email' },
+  { name: 'phone', label: 'Phone Number', type: 'tel', placeholder: 'Phone Number', autocomplete: 'tel' },
+  { name: 'message', label: 'How Can We Help?', type: 'textarea', placeholder: 'How can we help?', required: true },
+];
+---
+<BaseLayout
+  title={d.metaTitle ?? `${d.title} - Quad Cities Affordable Web Design`}
+  description={d.description}
+  ogImage={d.image.src}
+  ogImageAlt={d.imageAlt}
+  ogType="article"
+  schema={schema}
+>
+  <section class="project-intro">
+    <div class="container project-cols">
+      <div class="project-intro__copy">
+        {d.category && <p class="project-intro__tag">{d.category}</p>}
+        <h1 class="project-intro__title">{d.title}</h1>
+        {d.websiteUrl && (
+          <a class="project-intro__site" href={d.websiteUrl} target="_blank" rel="noopener"><Icon name="link" />{d.websiteLabel}</a>
+        )}
+        <div class="project-intro__body"><Content /></div>
+      </div>
+      <div class="project-intro__media">
+        <a href={d.imageLink ?? d.websiteUrl} target="_blank" rel="noopener">
+          <Image src={d.image} alt={d.imageAlt} widths={[640, 960, 1280]} sizes="(max-width: 1119px) 100vw, 632px" loading="eager" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-details">
+    <div class="container project-cols">
+      <div class="project-form" data-reveal="up">
+        <h3 class="project-form__title">Let's Talk About Your Project</h3>
+        <Form id="project-contact" formName="Portfolio Page Contact Form" fields={projectFields} submitLabel="Submit" success="Your message has been received! Someone will be in contact with you soon." compact />
+      </div>
+      <div class="project-features">
+        <h2 class="project-features__title">Key Website Features</h2>
+        <ul class="icon-list project-features__list">
+          {d.features.map((f) => <li><Icon name="check-circle" />{f}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .project-cols { display: flex; gap: var(--gap); }
+  .project-cols > * { flex: 1 1 0; min-width: 0; }
+
+  /* Intro */
+  .project-intro { margin-top: 100px; padding-block: 100px; }
+  .project-intro__copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-inline: 25px; }
+  .project-intro__tag { margin: 0 0 10px; padding: 4px 6px; border-radius: 4px; background: #e8e8e8; }
+  .project-intro__title { margin-bottom: 10px; font-size: 48px; }
+  .project-intro__site {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-bottom: 10px;
+    padding: 4px 6px;
+    border-radius: 4px;
+    background: rgba(56, 182, 255, 0.21);
+    box-shadow: 2px 2px 6px 1px rgba(0, 0, 0, 0.11);
+    color: var(--blue);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .project-intro__site :global(.icon) { flex: none; }
+  .project-intro__body :global(p) { margin: 16px 0; }
+  .project-intro__media a { display: block; margin: 60px 0 20px; box-shadow: 5px 20px 75px rgba(0, 0, 0, 0.145); }
+  .project-intro__media img { width: 100%; }
+
+  /* Form and features */
+  .project-details { padding-block: 100px; background: #fafafa; }
+  .project-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 40px;
+    border: 1px solid rgba(56, 182, 255, 0.74);
+    border-radius: 4px;
+    background: linear-gradient(146deg, rgba(56, 182, 255, 0.14) 2%, rgba(223, 238, 255, 0.66) 98.5%);
+    box-shadow: 5px 20px 75px rgba(0, 0, 0, 0.145);
+  }
+  .project-form__title { margin-bottom: 0; }
+  .project-features { padding-inline: 25px; }
+  .project-features__title { margin-bottom: 20px; }
+  .project-features__list { gap: 11px; padding-inline: 20px; }
+  .project-features__list li { font-weight: 500; }
+  .project-features__list :global(.icon) { color: #03b703; }
+
+  @media (max-width: 1119px) {
+    .project-cols { flex-direction: column; }
+  }
+  @media (max-width: 479px) {
+    .project-intro__copy { padding-inline: 0; }
+  }
+</style>

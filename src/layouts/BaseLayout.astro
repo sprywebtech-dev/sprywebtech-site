@@ -1,0 +1,108 @@
+---
+/** Site-wide layout: <head> (SEO, social, analytics, schema), header, footer and popups. */
+import '../styles/global.css';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import Popups from '../components/layout/Popups.astro';
+import { SITE_URL } from '../data/site';
+import { businessSchema, websiteSchema } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description?: string;
+  robots?: string;
+  /** Absolute URL or site path of the social sharing image. */
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: string;
+  /** Extra JSON-LD objects for this page. */
+  schema?: Record<string, unknown>[];
+  publishedTime?: string;
+  modifiedTime?: string;
+  /** Hide header and footer (standalone pages). */
+  hideChrome?: boolean;
+  /** Short page: the footer is on screen at load. */
+  shortPage?: boolean;
+}
+
+const {
+  title,
+  description,
+  robots = 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
+  ogImage = '/images/site-icon.png',
+  ogImageAlt = 'Spry Web Tech Logo',
+  ogType = 'website',
+  schema = [],
+  publishedTime,
+  modifiedTime,
+  hideChrome = false,
+  shortPage = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+const ogImageAbs = new URL(ogImage, SITE_URL).href;
+const jsonLd = [businessSchema(), websiteSchema(), ...schema];
+---
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script is:inline>document.documentElement.classList.add('js');</script>
+  <title>{title}</title>
+  {description && <meta name="description" content={description}>}
+  <meta name="robots" content={robots}>
+  <link rel="canonical" href={canonical}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:site_name" content="Quad Cities Affordable Web Design">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content={ogType}>
+  <meta property="og:title" content={title}>
+  {description && <meta property="og:description" content={description}>}
+  <meta property="og:image" content={ogImageAbs}>
+  <meta property="og:image:alt" content={ogImageAlt}>
+  {publishedTime && <meta property="article:published_time" content={publishedTime}>}
+  {modifiedTime && <meta property="article:modified_time" content={modifiedTime}>}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  {description && <meta name="twitter:description" content={description}>}
+  <meta name="twitter:image" content={ogImageAbs}>
+  <meta name="geo.region" content="US-IA">
+  <meta name="geo.placename" content="LeClaire, Iowa">
+  <meta name="geo.position" content="41.5967;-90.3435">
+  <meta name="ICBM" content="41.5967, -90.3435">
+  <link rel="icon" href="/favicon-32x32.png" sizes="32x32">
+  <link rel="icon" href="/favicon-192x192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="sitemap" href="/sitemap-index.xml">
+  <link rel="preload" href="/fonts/work-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-tight-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Google tag (gtag.js) -->
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {"ad_personalization":"denied","ad_storage":"denied","ad_user_data":"denied","analytics_storage":"denied","functionality_storage":"denied","security_storage":"denied","personalization_storage":"denied","region":["AT","BE","BG","CH","CY","CZ","DE","DK","EE","ES","FI","FR","GB","GR","HR","HU","IE","IS","IT","LI","LT","LU","LV","MT","NL","NO","PL","PT","RO","SE","SI","SK"],"wait_for_update":500});
+  </script>
+  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=GT-WPD7Q87"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}
+    gtag("set","linker",{"domains":["sprywebtech.com"]});
+    gtag("js", new Date());
+    gtag("config", "GT-WPD7Q87");
+    gtag("config", "AW-16913787949");
+  </script>
+
+  {jsonLd.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {!hideChrome && <Header />}
+  <main id="main">
+    <slot />
+  </main>
+  {!hideChrome && <Footer short={shortPage} />}
+  <Popups />
+  <script>import '../scripts/site.ts';</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+---
+/** Archive row (blog page and category archives): image, title, meta, excerpt and "Read more". */
+import { Image } from 'astro:assets';
+import { listExcerpt, fmtDate, type Post } from '../../lib/content';
+
+interface Props { post: Post; eager?: boolean }
+const { post, eager = false } = Astro.props;
+const d = post.data;
+const href = `/${post.id}/`;
+---
+<article class="post-item">
+  {d.image && (
+    <a class="post-item__media" href={href} tabindex="-1">
+      <Image src={d.image} alt={d.title} widths={[420, 840]} sizes="(max-width: 1023px) 100vw, (max-width: 1119px) 50vw, 420px" loading={eager ? 'eager' : 'lazy'} />
+    </a>
+  )}
+  <div class="post-item__body">
+    <h3 class="post-item__title"><a href={href} tabindex="-1">{d.title}</a></h3>
+    <div class="post-item__meta">
+      <span>{d.author}</span>
+      <span>{fmtDate(d.date)}</span>
+      <span>No Comments</span>
+    </div>
+    <div class="post-item__excerpt">{listExcerpt(post)}</div>
+    <a class="btn btn--primary post-item__more" href={href} aria-label={`Read more about ${d.title}`}>Read more</a>
+  </div>
+</article>
+
+<style>
+  .post-item {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 100%;
+    padding: 20px;
+    border-radius: 4px;
+    background: var(--white);
+    box-shadow: var(--shadow-soft);
+  }
+  .post-item__media { display: block; }
+  .post-item__media :global(img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .post-item__body { display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
+  .post-item__title { margin: 0 0 20px; font-size: 1.25rem; line-height: 1.2; }
+  .post-item__title a { display: block; color: var(--ink); text-decoration: none; }
+  .post-item__title a:hover { color: var(--blue); }
+  .post-item__meta { display: flex; flex-wrap: wrap; margin-bottom: 15px; font-size: 0.8125rem; }
+  .post-item__meta span:not(:last-child)::after { content: '/'; margin: 0 5px; }
+  .post-item__excerpt { margin-bottom: 20px; font-size: 0.875rem; }
+  .post-item__more { margin-top: auto; }
+</style>

@@ -1,0 +1,10 @@
+# public/_redirects — Cloudflare 301 redirects for old WordPress URLs.
+# (Page redirects such as /support-portal/ are also in astro.config.mjs.)
+/wp-content/uploads/2025/02/local_seo_guide_final_20250222.pdf  /downloads/local_seo_guide_final_20250222.pdf  301
+/feed/                   /blog/   301
+/feed                    /blog/   301
+/author/*                /blog/   301
+/tag/*                   /blog/   301
+/wp-admin/*              /        301
+/wp-admin                /        301
+/wp-login.php            /        301

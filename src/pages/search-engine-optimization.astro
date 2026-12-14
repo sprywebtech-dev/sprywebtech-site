@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import Faq from '../components/sections/Faq.astro';
+import ServiceIntro from '../components/service/ServiceIntro.astro';
+import ServiceWhy from '../components/service/ServiceWhy.astro';
+import ServiceBenefits from '../components/service/ServiceBenefits.astro';
+import ServiceContact from '../components/service/ServiceContact.astro';
+import { faqs } from '../data/faqs';
+import { serviceSchema, faqSchema, breadcrumbSchema } from '../lib/schema';
+import introImage from '../assets/images/pages/seo-services_rsz.jpg';
+import teamImage from '../assets/images/pages/internet-marketing-team_rsz.jpg';
+
+const schema = [
+  serviceSchema({ name: "Search Engine Optimization (SEO)", serviceType: "Search engine optimization", description: "Local SEO that gets Quad Cities businesses found on Google and AI search. Google Business Profile, technical SEO, content & schema. Davenport to Clinton.", path: '/search-engine-optimization/' }),
+  faqSchema(faqs.seo, '/search-engine-optimization/'),
+  breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: "Search Engine Optimization", path: '/search-engine-optimization/' }]),
+];
+
+const features = [
+  { title: 'Proven Results', text: 'Measurable results and tangible growth for businesses of all sizes showcases our expertise in effective SEO strategies.' },
+  { title: 'Data-Driven Approach', text: 'SEO strategies based on in-depth data analysis and adapting our tactics to ensure optimum performance.' },
+  { title: 'Ethical', text: 'Using industry best practices and ethical guidelines, ensuring sustainable, long-term success for your business.' },
+  { title: 'Transparency and Reporting', text: 'Reports and detailed analytics, keeping you informed about the progress and impact of our SEO efforts.' },
+];
+
+const benefits = [
+  { title: 'Increased Organic Traffic', text: "We can significantly improve your website's search engine rankings, leading to higher visibility and increased organic traffic from relevant, qualified users." },
+  { title: 'Targeted Audience Reach', text: 'SEO strategies are tailored to target specific keywords and audience segments, ensuring that your website attracts the right visitors who are more likely to convert into customers.' },
+  { title: 'Brand Credibility and Trust', text: 'A higher ranking on search engines instills trust and credibility among users, as they perceive top-ranking websites as more authoritative and reliable.' },
+  { title: 'Cost-Effectiveness', text: 'Compared to traditional advertising, SEO provides a cost-effective way to reach a wider audience and achieve long-term results, making it a valuable investment for businesses.' },
+  { title: 'Local Business Visibility', text: 'Local SEO strategies help businesses with physical locations improve visibility in local search results, making it easier for potential customers to find and visit their stores.' },
+  { title: 'Competitive Edge', text: 'SEO can help businesses outrank their competitors in search results, giving them a competitive edge and positioning them as a leader in their industry or niche.' },
+];
+---
+<BaseLayout
+  title="Quad Cities SEO Services & Local SEO Company | Spry Web Tech"
+  description="Local SEO that gets Quad Cities businesses found on Google and AI search. Google Business Profile, technical SEO, content & schema. Davenport to Clinton."
+  schema={schema}
+>
+  <PageHeader
+    label="Services"
+    title="Search Engine Optimization"
+    subtitle="A good search engine presence is the best ROI of any other marketing strategy, bar none."
+    buttonText="Schedulat A Free Consultation"
+    crumbs={[{ name: 'Search Engine Optimization', path: '/search-engine-optimization/' }]}
+  />
+
+  <ServiceIntro
+    heading="Search Engine Optimization<br />by Spry Web Tech"
+    image={introImage}
+    alt="Seo Services - Chalkboard that says Website - SEO - Profit."
+    features={features}
+  >
+    <p>Our experienced team of SEO specialists is dedicated to elevating your digital presence and driving organic growth for your business. With a focus on understanding your target audience and optimizing your website for search engines, we ensure that your brand gains maximum visibility and attracts valuable traffic.</p>
+    <ul>
+      <li><p><strong>Keyword Research and Analysis</strong>: Analysis of relevant keywords that align with your business and resonate with your target audience.</p></li>
+      <li><p><strong>On-Page SEO Optimization</strong>: Implementing technical best practices, optimizing meta tags, headers, and content, to enhance your website's search engine visibility.</p></li>
+      <li><p><strong>Off-Page SEO Strategies</strong>: Link building and social media engagement, to improve your website's authority and credibility in the digital landscape.</p></li>
+      <li><p><strong>Local SEO Solutions</strong>: Tailored solutions that target local audiences, helping your business gain visibility in local search results and driving foot traffic to your physical locations.</p></li>
+    </ul>
+  </ServiceIntro>
+
+  <ServiceWhy
+    heading="Why our SEO services?"
+    image={teamImage}
+    alt="Internet Marketing Team"
+    text="Our SEO services offer a strategic advantage that sets us apart from the competition. With a results-oriented approach and a proven track record of success, we drive sustainable growth and increased organic visibility for your business. Our team of SEO experts stays ahead of the curve with the latest industry trends and best practices, ensuring that your website remains highly competitive in the ever-evolving digital landscape. We understand that each business is unique, and we tailor our SEO strategies to suit your specific goals and target audience, maximizing the return on your investment. Transparency and open communication are at the core of our services, providing you with comprehensive reporting and analytics to track the impact of our efforts. By choosing our SEO services, you partner with a reliable and dedicated team that will propel your brand to new heights, generating increased traffic, qualified leads, and long-term success."
+  />
+
+  <ServiceBenefits
+    large
+    heading="Unlock Your Online Potential for Uparelleled Growth"
+    text="With a results-driven approach, cutting-edge strategies, and a focus on transparency, our team of SEO experts delivers measurable and sustainable results, ensuring your brand gains maximum visibility."
+    features={benefits}
+  />
+
+  <ServiceContact />
+
+  <Faq faqs={faqs.seo} id="seo" />
+</BaseLayout>

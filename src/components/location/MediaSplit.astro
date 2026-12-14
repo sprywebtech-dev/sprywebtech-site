@@ -1,0 +1,56 @@
+---
+/** Section with a heading above a two-column row: rich text beside an image. Stacks below 1120px. */
+import { Image } from 'astro:assets';
+import RichText from './RichText.astro';
+import type { Img } from '../../data/locations';
+
+interface Props {
+  heading: string;
+  html: string;
+  image: Img;
+  /** Put the image in the left column. */
+  imageFirst?: boolean;
+  /** Width of the text column as a percentage of the row. */
+  textWidth?: number;
+  eager?: boolean;
+}
+const { heading, html, image, imageFirst = false, textWidth = 60.49, eager = false } = Astro.props;
+// Desktop image column width in px (1296px row, 32px gap), for `sizes`.
+const imgPx = Math.round(1296 * (100 - textWidth) / 100 - 16);
+const widths = [...new Set([imgPx, image.src.width])].filter((w) => w <= image.src.width);
+const order = imageFirst ? ['media', 'text'] : ['text', 'media'];
+---
+<section class="section media-split">
+  <div class="container">
+    <h2 class="media-split__title">{heading}</h2>
+    <div class="media-split__row">
+      {order.map((part) => part === 'text' ? (
+        <div class="media-split__text" style={`--text-width: ${textWidth}%`}><RichText html={html} /></div>
+      ) : (
+        <div class="media-split__media">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            widths={widths}
+            sizes={`(max-width: 1119px) 100vw, ${imgPx}px`}
+            loading={eager ? 'eager' : 'lazy'}
+            fetchpriority={eager ? 'high' : undefined}
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .media-split__title { margin-bottom: 30px; font-size: var(--fs-h2); }
+  .media-split__row { display: flex; gap: var(--gap); }
+  .media-split__text { flex: 0 0 calc(var(--text-width) - var(--gap) / 2); min-width: 0; }
+  .media-split__media { flex: 1 1 0; min-width: 0; }
+  .media-split__media :global(img) { width: 100%; height: auto; }
+
+  @media (max-width: 1119px) {
+    .media-split__row { flex-direction: column; }
+    .media-split__text { flex: none; }
+  }
+</style>

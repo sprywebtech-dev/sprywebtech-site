@@ -1,0 +1,209 @@
+/**
+ * Site behavior: header menu, popups, forms, FAQ accordions and entrance animations.
+ * Bundled by Astro from BaseLayout.
+ */
+
+/* ---------------- Header menu ---------------- */
+function initMenu() {
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  if (!header) return;
+  const toggle = header.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const nav = header.querySelector<HTMLElement>('[data-menu]');
+
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    header.classList.toggle('is-open', open);
+  });
+
+  header.querySelectorAll<HTMLButtonElement>('[data-submenu-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      btn.closest('li')?.classList.toggle('is-open', open);
+    });
+  });
+
+  // Close menus with Escape or a click outside.
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    header.querySelectorAll('[aria-expanded="true"]').forEach((el) => el.setAttribute('aria-expanded', 'false'));
+    header.classList.remove('is-open');
+    header.querySelectorAll('.is-open').forEach((el) => el.classList.remove('is-open'));
+  });
+  document.addEventListener('click', (e) => {
+    if (nav && !header.contains(e.target as Node)) {
+      header.querySelectorAll('li.is-open').forEach((li) => {
+        li.classList.remove('is-open');
+        li.querySelector('[data-submenu-toggle]')?.setAttribute('aria-expanded', 'false');
+      });
+    }
+  });
+}
+
+/* ---------------- Popups (native <dialog>) ---------------- */
+function openPopup(id: string) {
+  const dialog = document.getElementById(`popup-${id}`) as HTMLDialogElement | null;
+  if (!dialog || dialog.open) return;
+  if (dialog.dataset.modal === 'false') dialog.show();
+  else dialog.showModal();
+}
+
+function initPopups() {
+  document.addEventListener('click', (e) => {
+    const trigger = (e.target as HTMLElement).closest<HTMLElement>('[data-popup]');
+    if (trigger) {
+      e.preventDefault();
+      openPopup(trigger.dataset.popup!);
+      return;
+    }
+  });
+
+  document.querySelectorAll<HTMLDialogElement>('dialog.popup').forEach((dialog) => {
+    dialog.querySelector('[data-popup-close]')?.addEventListener('click', () => dialog.close());
+    // Click on the dimmed backdrop closes the popup.
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  });
+
+  // Guide slide-in: shown when a visitor scrolls 90% down a page, at most twice per session.
+  const slideIn = document.getElementById('popup-guide-slide');
+  if (slideIn) {
+    const key = 'swt-guide-slide-count';
+    const shown = () => Number(sessionStorage.getItem(key) || 0);
+    let done = shown() >= 2;
+    const onScroll = () => {
+      if (done) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max > 0 && window.scrollY / max >= 0.9) {
+        done = true;
+        sessionStorage.setItem(key, String(shown() + 1));
+        openPopup('guide-slide');
+        window.removeEventListener('scroll', onScroll);
+      }
+    };
+    if (!done) window.addEventListener('scroll', onScroll, { passive: true });
+  }
+}
+
+/* ---------------- Forms ----------------
+ * Every form posts to /forms/submit/, the Cloudflare Worker in worker/index.js, which emails the lead
+ * through Brevo and saves it to D1. Here the form is sent in the background and the result is shown
+ * inline (or the visitor is sent to the form's data-redirect page). `started_at` lets the Worker
+ * reject bots that submit instantly.
+ * In `astro dev` there is no Worker, so submissions are simulated. Use `npm run preview:worker`
+ * to test the real handler locally. */
+function showMessage(form: HTMLFormElement, text: string, type: 'success' | 'error') {
+  form.querySelector('.form__message')?.remove();
+  const node = document.createElement('div');
+  node.className = `form__message form__message--${type}`;
+  node.setAttribute('role', type === 'error' ? 'alert' : 'status');
+  node.textContent = text;
+  form.append(node);
+}
+
+function stampStart(form: HTMLFormElement) {
+  const startedAt = form.querySelector<HTMLInputElement>('[data-started-at]');
+  if (startedAt) startedAt.value = String(Math.floor(Date.now() / 1000));
+}
+
+async function submit(form: HTMLFormElement) {
+  if (import.meta.env.DEV) {
+    console.warn('[forms] Dev server: no Worker here, simulating success.', Object.fromEntries(new FormData(form)));
+    return;
+  }
+  let res: Response;
+  try {
+    res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+  } catch {
+    throw new Error('Network error.');
+  }
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok || !body.ok) throw new Error(body.message || 'Something went wrong.');
+}
+
+function initForms() {
+  document.querySelectorAll<HTMLFormElement>('form[data-form-name]').forEach((form) => {
+    stampStart(form);
+    const pageUrl = form.querySelector<HTMLInputElement>('[data-page-url]');
+    if (pageUrl) pageUrl.value = location.pathname;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      form.querySelector('.form__message')?.remove();
+      // At least one box must be checked in a required checkbox group.
+      for (const group of form.querySelectorAll<HTMLFieldSetElement>('fieldset[data-required]')) {
+        if (!group.querySelector('input:checked')) {
+          showMessage(form, `Please choose at least one option for "${group.dataset.label}".`, 'error');
+          group.querySelector('input')?.focus();
+          return;
+        }
+      }
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      button?.setAttribute('disabled', '');
+      form.setAttribute('aria-busy', 'true');
+      try {
+        await submit(form);
+        (window as any).gtag?.('event', 'generate_lead', { form_name: form.dataset.formName });
+        if (form.dataset.redirect) {
+          window.location.href = form.dataset.redirect;
+          return;
+        }
+        form.reset();
+        stampStart(form);
+        showMessage(form, form.dataset.success || 'Your message has been received!', 'success');
+      } catch (err) {
+        showMessage(form, `${(err as Error).message} Please try again, email info@sprywebtech.com or call (563) 279-4361.`, 'error');
+      } finally {
+        button?.removeAttribute('disabled');
+        form.removeAttribute('aria-busy');
+      }
+    });
+  });
+}
+
+/* ---------------- FAQ accordions ---------------- */
+function initAccordions() {
+  document.querySelectorAll<HTMLButtonElement>('[data-accordion-button]').forEach((button) => {
+    const panel = document.getElementById(button.getAttribute('aria-controls')!);
+    if (!panel) return;
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+    });
+  });
+}
+
+/* ---------------- Entrance animations ---------------- */
+function initReveal() {
+  const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+  if (!items.length) return;
+  if (!('IntersectionObserver' in window)) {
+    items.forEach((el) => el.classList.add('is-revealed'));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          io.unobserve(entry.target);
+        }
+      }
+    },
+    { rootMargin: '0px 0px -10% 0px' },
+  );
+  items.forEach((el) => io.observe(el));
+}
+
+initMenu();
+initPopups();
+initForms();
+initAccordions();
+initReveal();

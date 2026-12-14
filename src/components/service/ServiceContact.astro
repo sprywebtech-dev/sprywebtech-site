@@ -1,0 +1,13 @@
+---
+/** Contact section on service pages. Anything in the default slot goes above the contact block. */
+import ContactBlock from '../sections/ContactBlock.astro';
+
+interface Props { id?: string }
+const { id = 'consultation' } = Astro.props;
+---
+<section class="section">
+  <div class="container">
+    <slot />
+    <ContactBlock id={id} />
+  </div>
+</section>

@@ -1,0 +1,102 @@
+---
+/** Static table of contents built from a rendered post's headings (h2, nested h3 and h4). */
+import type { MarkdownHeading } from 'astro';
+
+interface Props { headings: MarkdownHeading[]; title?: string }
+const { headings, title = 'Table Of Contents' } = Astro.props;
+
+type Node = { h: MarkdownHeading; children: Node[] };
+const tree: Node[] = [];
+const stack: Node[] = [];
+for (const h of headings.filter((x) => x.depth >= 2 && x.depth <= 4)) {
+  const node: Node = { h, children: [] };
+  while (stack.length && stack[stack.length - 1].h.depth >= h.depth) stack.pop();
+  (stack.length ? stack[stack.length - 1].children : tree).push(node);
+  stack.push(node);
+}
+---
+<div class="toc">
+  <h3 class="toc__title">{title}</h3>
+  <nav class="toc__nav" aria-label={title} data-toc>
+    {tree.length === 0 ? 'There are no headings in this document.' : (
+      <ol class="toc__list toc__list--root">
+        {tree.map((a) => (
+          <li>
+            <a class="toc__link" href={`#${a.h.slug}`}>{a.h.text}</a>
+            {a.children.length > 0 && (
+              <ol class="toc__list">
+                {a.children.map((b) => (
+                  <li>
+                    <a class="toc__link" href={`#${b.h.slug}`}>{b.h.text}</a>
+                    {b.children.length > 0 && (
+                      <ol class="toc__list">
+                        {b.children.map((c) => <li><a class="toc__link" href={`#${c.h.slug}`}>{c.h.text}</a></li>)}
+                      </ol>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            )}
+          </li>
+        ))}
+      </ol>
+    )}
+  </nav>
+</div>
+
+<script>
+  // Highlight the link of the section being read (like tocbot did).
+  const nav = document.querySelector<HTMLElement>('[data-toc]');
+  if (nav) {
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+    const targets = links
+      .map((a) => ({ a, el: document.getElementById(decodeURIComponent(a.hash.slice(1))) }))
+      .filter((t): t is { a: HTMLAnchorElement; el: HTMLElement } => !!t.el);
+    let current: HTMLAnchorElement | undefined;
+    const update = () => {
+      let active = targets[0];
+      for (const t of targets) if (t.el.getBoundingClientRect().top <= 120) active = t;
+      if (active && active.a !== current) {
+        current?.classList.remove('is-active');
+        active.a.classList.add('is-active');
+        current = active.a;
+      }
+    };
+    let ticking = false;
+    addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { update(); ticking = false; });
+    }, { passive: true });
+    update();
+  }
+</script>
+
+<style>
+  .toc { width: 100%; overflow: hidden; }
+  .toc__title { margin: 0; padding: 16px; font-size: 1.25rem; font-weight: 500; }
+  .toc__nav { padding: 0 16px 16px; }
+  .toc__list { margin: 0; padding: 0 0 0 16px; list-style: none; }
+  .toc__list--root { position: relative; overflow: hidden; }
+  .toc__list li { line-height: 1.8; }
+  .toc__link {
+    display: inline-block;
+    font-size: 16px;
+    line-height: 1.2;
+    color: #6b7280;
+    text-decoration: none;
+  }
+  .toc__link::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    display: block;
+    width: 3px;
+    height: 120%;
+    margin-top: -1%;
+    background: #e5e7eb;
+  }
+  .toc__link:hover { color: #1f2937; }
+  .toc__link.is-active { font-weight: 500; color: #1f2937; }
+  .toc__link.is-active::before { background: var(--blue); }
+</style>

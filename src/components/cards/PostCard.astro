@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import { cardExcerpt, type Post } from '../../lib/content';
+
+interface Props { post: Post; eager?: boolean }
+const { post, eager = false } = Astro.props;
+const d = post.data;
+const href = `/${post.id}/`;
+---
+<article class="post-card card card--shadow">
+  {d.image && (
+    <a class="card__media" href={href} tabindex="-1" aria-hidden="true">
+      <Image src={d.image} alt={d.imageAlt ?? ''} widths={[400, 800]} sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 400px" loading={eager ? 'eager' : 'lazy'} />
+    </a>
+  )}
+  <h3 class="card__title"><a href={href}>{d.title}</a></h3>
+  <p class="post-card__excerpt">{cardExcerpt(post)}</p>
+  <a class="btn btn--primary post-card__more" href={href}>Continue Reading<span class="sr-only">: {d.title}</span></a>
+</article>
+
+<style>
+  .post-card { height: 100%; }
+  .post-card__excerpt { margin: 0; }
+  .post-card__more { align-self: flex-start; margin-top: auto; }
+</style>

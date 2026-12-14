@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../../lib/content';
+
+interface Props { project: Project; eager?: boolean; headingLevel?: 'h2' | 'h3'; sizes?: string }
+const { project, eager = false, headingLevel: H = 'h3', sizes = '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 400px' } = Astro.props;
+const d = project.data;
+const href = `/project-portfolio/${project.id}/`;
+---
+<article class="project-card card card--outline">
+  <a class="card__media" href={href} tabindex="-1" aria-hidden="true">
+    <Image src={d.cardImage ?? d.image} alt={d.cardImageAlt ?? d.imageAlt} widths={[400, 800, 1200]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} />
+  </a>
+  <H class="card__title"><a href={href}>{d.title}</a></H>
+  <p class="project-card__url">{d.cardUrlText ?? d.websiteUrl}</p>
+</article>
+
+<style>
+  .project-card__url { margin: 0; overflow-wrap: anywhere; }
+</style>

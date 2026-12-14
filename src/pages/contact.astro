@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import ContactBlock from '../components/sections/ContactBlock.astro';
+---
+<BaseLayout
+  title="Contact Spry Web Tech | Quad Cities Web Design & SEO | (563) 279-4361"
+  description="Contact Spry Web Tech in LeClaire, Iowa for web design, SEO and hosting in the Quad Cities. Call (563) 279-4361 or schedule a free consultation."
+>
+  <PageHeader
+    label="Let's Get Started"
+    title="Contact"
+    subtitle="Call or click to get started. Let us know how we can help, and we'll reply with a free quote.  (563) 279-4361"
+    buttonText="Schedulat A Free Consultation"
+    crumbs={[{ name: 'Contact', path: '/contact/' }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <ContactBlock id="contact-consultation" />
+    </div>
+  </section>
+</BaseLayout>

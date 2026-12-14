@@ -1,0 +1,30 @@
+// wrangler.jsonc — Cloudflare Workers config for sprywebtech.com
+// Static pages come from dist/ (npm run build). The Worker in worker/index.js
+// only runs for the paths in assets.run_worker_first (the form handler).
+{
+  "name": "sprywebtech",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "force-trailing-slash",
+    "run_worker_first": ["/forms/*"]
+  },
+  "vars": {
+    "FROM_EMAIL": "noreply@sprywebtech.com",
+    "FROM_NAME": "Spry Web Tech Website",
+    "SUBJECT": "New Lead - Spry Web Tech"
+  },
+  // Secrets (set with `npx wrangler secret put NAME`, never in this file): BREVO_API_KEY, FORM_RECIPIENTS
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sprywebtech-leads",
+      "database_id": "303d26f7-8f46-4484-a589-51431784fbc2",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": { "enabled": true }
+}

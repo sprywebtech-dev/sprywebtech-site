@@ -1,0 +1,19 @@
+---
+/**
+ * Rich-text block for service pages. `tight` is the intro style: list items with
+ * a 1.1 line height and a paragraph inside each item.
+ */
+interface Props { tight?: boolean; class?: string }
+const { tight = false, class: className } = Astro.props;
+---
+<div class:list={['copy', { 'copy--tight': tight }, className]}><slot /></div>
+
+<style>
+  .copy :global(p) { margin: 16px 0; }
+  .copy :global(ul) { margin: 16px 0; padding-left: 40px; }
+  .copy > :global(:first-child) { margin-top: 0; }
+  .copy > :global(:last-child) { margin-bottom: 0; }
+  .copy--tight :global(li),
+  .copy--tight :global(li *) { line-height: 1.1; }
+  .copy--tight :global(li:last-child > p:last-child) { margin-bottom: 0; }
+</style>

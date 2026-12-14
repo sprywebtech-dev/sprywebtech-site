@@ -1,0 +1,83 @@
+---
+/** Dark page header used on inner pages: tag, title, subtitle, action buttons and breadcrumbs. */
+import Icon from '../ui/Icon.astro';
+import bg from '../../assets/images/backgrounds/services-pages-background-v2_091b3c.webp';
+import { business } from '../../data/site';
+
+interface Props {
+  label: string;
+  title: string;
+  subtitle?: string;
+  /** Breadcrumb trail after "Home"; the last item is the current page. */
+  crumbs: { name: string; path: string }[];
+  buttonText?: string;
+  showButtons?: boolean;
+}
+const { label, title, subtitle, crumbs, buttonText = 'Schedule A Free Consultation', showButtons = true } = Astro.props;
+---
+<section class="page-header" style={`--bg-image: url("${bg.src}")`}>
+  <div class="container page-header__inner">
+    <span class="tag" data-reveal="up">{label}</span>
+    <h1 class="page-header__title" data-reveal="up">{title}</h1>
+    {subtitle && <p class="page-header__subtitle" data-reveal="up">{subtitle}</p>}
+    {showButtons && (
+      <div class="page-header__actions" data-reveal="up">
+        <a class="btn btn--light" href={business.consultationUrl} target="_blank" rel="noopener">{buttonText}<Icon name="calendar" /></a>
+        <a class="btn btn--light" href="/contact/" data-popup="quote">Get A Quick Quote<Icon name="send" /></a>
+      </div>
+    )}
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        {crumbs.map((c, i) => (
+          <li>
+            {i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .page-header {
+    background-color: var(--navy);
+    background-image: var(--bg-image);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: 100% 50%;
+    color: var(--white);
+  }
+  .page-header__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 15px;
+    min-height: 400px;
+    padding-block: 60px;
+  }
+  .page-header__title { font-size: var(--fs-h1); color: var(--white); }
+  .page-header__subtitle {
+    max-width: 768px;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--white);
+  }
+  .page-header__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .breadcrumbs ol { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+  .breadcrumbs li + li::before { content: '>'; margin: 0 6px 0 7px; }
+  .breadcrumbs a { color: var(--white); font-weight: 600; text-decoration: none; }
+  .breadcrumbs a:hover { text-decoration: underline; }
+
+  @media (max-width: 1023px) {
+    .page-header { background-size: cover; }
+  }
+  @media (max-width: 767px) {
+    .page-header__inner { min-height: 0; padding-block: 50px; }
+    .page-header__subtitle { font-size: 22px; }
+  }
+</style>

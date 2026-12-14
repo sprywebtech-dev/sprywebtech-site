@@ -1,0 +1,14 @@
+---
+/** Check-circle icon box: short title and a sentence of text. */
+import Icon from '../ui/Icon.astro';
+
+interface Props { title: string; text: string }
+const { title, text } = Astro.props;
+---
+<div class="icon-box feature-box">
+  <Icon name="check-circle" size={24} />
+  <div>
+    <p class="icon-box__title">{title}</p>
+    <div>{text}</div>
+  </div>
+</div>

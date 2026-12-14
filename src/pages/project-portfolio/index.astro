@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/ui/Icon.astro';
+import ProjectCard from '../../components/cards/ProjectCard.astro';
+import { getProjects } from '../../lib/content';
+import bg from '../../assets/images/backgrounds/services-pages-background_rclr_v3.jpg';
+
+const projects = await getProjects(1);
+---
+<BaseLayout
+  title="Projects Portfolio | Spry Web Tech"
+  description="Website design projects completed by Spry Web Tech, a Quad Cities web design company."
+>
+  <section class="portfolio-hero" style={`--bg-image: url("${bg.src}")`}>
+    <div class="container portfolio-hero__inner">
+      <span class="tag" data-reveal="up">Projects</span>
+      <h1 class="portfolio-hero__title" data-reveal="up">Projects Portfolio</h1>
+      <a class="btn btn--light" href="https://calendly.com/doug-sprywebtech/discovery-and-requirements-consultation" target="_blank" rel="noopener" data-reveal="up">Lest Start Your Project<Icon name="arrow-right" /></a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container portfolio-list">
+      {projects.map((p) => <ProjectCard project={p} eager sizes="(max-width: 800px) 100vw, 800px" />)}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .portfolio-hero {
+    background: #0e5fef var(--bg-image) no-repeat right center / contain;
+    color: var(--white);
+  }
+  .portfolio-hero__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 15px;
+    min-height: 500px;
+    padding-block: 60px;
+  }
+  .portfolio-hero__title { color: var(--white); }
+  .portfolio-hero .btn--light:hover { background: var(--white); }
+
+  .portfolio-list { display: grid; gap: 20px; }
+  .portfolio-list :global(.project-card) { border: 0; box-shadow: none; }
+  .portfolio-list :global(.card__media) { align-self: flex-start; max-width: 800px; width: 100%; }
+
+  @media (max-width: 479px) {
+    .portfolio-hero__inner { min-height: 300px; }
+    .portfolio-hero__title { font-size: 32px; }
+  }
+</style>
