@@ -60,6 +60,15 @@ const schema = [
 
   <MediaSplit heading={loc.local.heading} html={loc.local.html} image={loc.local.image} textWidth={53.34} imageFirst />
 
+  {loc.sections.map((sec) => (
+    <section class="section">
+      <div class="container">
+        <h2 class="location__title">{sec.heading}</h2>
+        <RichText html={sec.html} />
+      </div>
+    </section>
+  ))}
+
   <section class="section">
     <div class="container">
       <h2 class="location__title">{loc.approach.heading}</h2>
