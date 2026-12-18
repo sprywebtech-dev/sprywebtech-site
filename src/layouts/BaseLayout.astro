@@ -78,18 +78,17 @@ const jsonLd = [businessSchema(), websiteSchema(), ...schema];
   <link rel="preload" href="/fonts/work-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter-tight-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Google tag (gtag.js) -->
+  <!-- Google Analytics 4 (G-G923S4X943) runs through Cloudflare Zaraz ("Web Tag Management"
+       in the dashboard: sprywebtech.com → Tag Setup tab → tool list), not gtag.js. Zaraz's auto-injection does not
+       reach Worker static assets, so it is loaded here (Auto-inject OFF), only on the real domain:
+       /cdn-cgi/zaraz/ does not exist on workers.dev or localhost. -->
   <script is:inline>
-    window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', {"ad_personalization":"denied","ad_storage":"denied","ad_user_data":"denied","analytics_storage":"denied","functionality_storage":"denied","security_storage":"denied","personalization_storage":"denied","region":["AT","BE","BG","CH","CY","CZ","DE","DK","EE","ES","FI","FR","GB","GR","HR","HU","IE","IS","IT","LI","LT","LU","LV","MT","NL","NO","PL","PT","RO","SE","SI","SK"],"wait_for_update":500});
-  </script>
-  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=GT-WPD7Q87"></script>
-  <script is:inline>
-    window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}
-    gtag("set","linker",{"domains":["sprywebtech.com"]});
-    gtag("js", new Date());
-    gtag("config", "GT-WPD7Q87");
-    gtag("config", "AW-16913787949");
+    if (/(^|\.)sprywebtech\.com$/.test(location.hostname)) {
+      const z = document.createElement('script');
+      z.src = '/cdn-cgi/zaraz/i.js';
+      z.referrerPolicy = 'origin';
+      document.head.appendChild(z);
+    }
   </script>
 
   {jsonLd.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}

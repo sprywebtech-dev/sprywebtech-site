@@ -149,7 +149,7 @@ function initForms() {
       form.setAttribute('aria-busy', 'true');
       try {
         await submit(form);
-        (window as any).gtag?.('event', 'generate_lead', { form_name: form.dataset.formName });
+        (window as any).zaraz?.track('generate_lead', { form_name: form.dataset.formName }); // GA4 via Cloudflare Zaraz
         if (form.dataset.redirect) {
           window.location.href = form.dataset.redirect;
           return;
