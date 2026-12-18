@@ -5,7 +5,7 @@ import ArchiveHero from '../../components/posts/ArchiveHero.astro';
 import PostListItem from '../../components/posts/PostListItem.astro';
 import { getPosts } from '../../lib/content';
 import { breadcrumbSchema } from '../../lib/schema';
-import heroBg from '../../assets/images/backgrounds/services-pages-background_rclr_v3.jpg';
+import heroBg from '../../assets/images/backgrounds/background-screen-shot.webp';
 
 export async function getStaticPaths() {
   const all = await getPosts();
@@ -23,8 +23,9 @@ const { cat, posts } = Astro.props;
   description={`Articles about ${cat.name} from Spry Web Tech, a Quad Cities web design and SEO company in LeClaire, Iowa.`}
   schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog/' }, { name: cat.name, path: `/category/${cat.slug}/` }])]}
 >
-  <ArchiveHero bg={heroBg} bgSize="contain" tint={false} minHeight="280px">
-    <h1 class="category-title" data-reveal="up">{cat.name}</h1>
+  <!-- Same title band as single posts (src/pages/[slug].astro). -->
+  <ArchiveHero bg={heroBg} bgPosition="center">
+    <h1 class="category-title">{cat.name}</h1>
   </ArchiveHero>
 
   <section class="section archive">
@@ -37,6 +38,7 @@ const { cat, posts } = Astro.props;
 </BaseLayout>
 
 <style>
+  .category-title { font-size: 1.6em; }
   .archive__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   @media (max-width: 1119px) {
     .archive__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -45,10 +47,7 @@ const { cat, posts } = Astro.props;
     .archive { padding-top: 25px; }
     .archive__grid { grid-template-columns: minmax(0, 1fr); }
   }
-  @media (max-width: 767px) {
-    .category-title { font-size: 1.8em; }
-  }
   @media (max-width: 479px) {
-    .category-title { font-size: 1.6em; }
+    .category-title { font-size: 1.5em; }
   }
 </style>
