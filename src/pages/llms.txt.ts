@@ -11,7 +11,7 @@ export const GET: APIRoute = async () => {
     '',
     `> ${business.description}`,
     '',
-    `- Location: ${business.address.addressLocality}, ${business.address.addressRegion} ${business.address.postalCode} (service-area business)`,
+    `- Address: ${business.address.streetAddress}, ${business.address.addressLocality}, ${business.address.addressRegion} ${business.address.postalCode} (we meet clients in person or online across the Quad Cities)`,
     `- Phone: ${business.telephoneDisplay}`,
     `- Email: ${business.email}`,
     `- Veteran-owned. Founder: ${business.founder}`,

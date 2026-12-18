@@ -11,7 +11,9 @@ export const abs = (path: string) => (path.startsWith('http') ? path : `${SITE_U
 export function cityPlace(c: City) {
   return {
     '@type': 'City',
+    '@id': `${SITE_URL}/#place-${c.slug.replace(/^web-design-/, '')}`,
     name: `${c.name}, ${c.state}`,
+    geo: { '@type': 'GeoCoordinates', latitude: c.geo.latitude, longitude: c.geo.longitude },
     containedInPlace: { '@type': 'AdministrativeArea', name: `${c.county}, ${c.stateName}` },
     sameAs: c.wikipedia,
   };
@@ -37,9 +39,17 @@ export function businessSchema() {
     email: business.email,
     telephone: business.telephone,
     priceRange: business.priceRange,
+    foundingDate: business.foundingDate,
     founder: { '@type': 'Person', name: business.founder },
     address: { '@type': 'PostalAddress', ...business.address },
     geo: { '@type': 'GeoCoordinates', ...business.geo },
+    hasMap: business.hasMapUrl,
+    openingHoursSpecification: business.openingHours.map((h) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: h.days.map((d) => `https://schema.org/${d}`),
+      opens: h.opens,
+      closes: h.closes,
+    })),
     areaServed: areaServed(),
     knowsAbout: ['Web design', 'WordPress development', 'Search engine optimization', 'Local SEO', 'Website hosting', 'Website maintenance', 'Application development', 'Digital marketing'],
     hasOfferCatalog: {
@@ -72,6 +82,7 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
+    '@id': `${abs(items[items.length - 1].path)}#breadcrumb`,
     itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: abs(it.path) })),
   };
 }

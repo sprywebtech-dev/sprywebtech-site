@@ -16,21 +16,33 @@ export const business = {
   image: `${SITE_URL}/images/site-icon.png`,
   founder: 'Doug Morris',
   priceRange: '$$',
+  foundingDate: '2015',
   address: {
+    streetAddress: '28027 230th St',
     addressLocality: 'LeClaire',
     addressRegion: 'IA',
     postalCode: '52753',
     addressCountry: 'US',
   },
-  geo: { latitude: 41.5967, longitude: -90.3435 },
+  // The Google Business Profile map pin.
+  geo: { latitude: 41.6367254, longitude: -90.3559112 },
+  // Opening hours, matching the Google Business Profile (24-hour times).
+  openingHours: [
+    { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '09:00', closes: '16:00' },
+    { days: ['Friday'], opens: '09:00', closes: '12:00' },
+  ],
   sameAs: [
     'https://www.facebook.com/profile.php?id=100083172284745',
+    'https://g.page/r/CSqSOmuGxQ9zEBM',
     'https://g.page/r/CSqSOmuGxQ9zEAI',
+    'https://www.google.com/maps?cid=8291062620127662634',
   ],
-  reviewUrl: 'https://g.page/r/CSqSOmuGxQ9zEAI/review',
+  reviewUrl: 'https://g.page/r/CSqSOmuGxQ9zEBM/review',
+  // Google Maps listing (from the profile's CID), used for schema hasMap.
+  hasMapUrl: 'https://www.google.com/maps?cid=8291062620127662634',
   consultationUrl: 'https://tidycal.com/sprywebtech/requirements-discovery',
   paymentPortalUrl: 'https://spry.invoicing.co/client/login',
-  googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Google&query_place_id=ChIJt8ugXJg44ocRKpI6a4bFD3M',
+  googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Spry%20Web%20Tech&query_place_id=ChIJt8ugXJg44ocRKpI6a4bFD3M',
 };
 
 export type City = {

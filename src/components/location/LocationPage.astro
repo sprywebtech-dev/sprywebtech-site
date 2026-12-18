@@ -22,8 +22,28 @@ const path = `/${loc.slug}/`;
 const place = `${city.name}, ${city.stateName}`;
 const nearby = loc.nearby.map((s) => cities.find((c) => c.slug === s)!).filter(Boolean);
 
+// The page (WebPage) is about the city-specific service (Service), which Spry Web Tech provides
+// in that city and nearby communities, with the full list of services as its offer catalog.
+const cityRef = { '@id': cityPlace(city)['@id'] };
 const schema = [
-  serviceSchema({ name: `Web Design & SEO in ${place}`, serviceType: 'Web design and search engine optimization', description: loc.description, path, city }),
+  {
+    ...serviceSchema({ name: `Web Design & SEO in ${place}`, serviceType: 'Web design and search engine optimization', description: loc.description, path, city }),
+    areaServed: [cityPlace(city), ...nearby.map((c) => ({ '@id': cityPlace(c)['@id'], '@type': 'City', name: `${c.name}, ${c.state}` }))],
+    availableChannel: {
+      '@type': 'ServiceChannel',
+      serviceUrl: abs(path),
+      servicePhone: { '@type': 'ContactPoint', telephone: business.telephone, contactType: 'sales' },
+      serviceLocation: { '@id': BUSINESS_ID },
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `Website services in ${place}`,
+      itemListElement: services.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: s.name, url: abs(s.path), areaServed: cityRef, provider: { '@id': BUSINESS_ID } },
+      })),
+    },
+  },
   {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
@@ -31,18 +51,12 @@ const schema = [
     url: abs(path),
     name: loc.title,
     description: loc.description,
-    about: { '@id': BUSINESS_ID },
-    spatialCoverage: cityPlace(city),
+    mainEntity: { '@id': abs(path) + '#service' },
+    about: [{ '@id': BUSINESS_ID }, cityRef],
+    spatialCoverage: cityRef,
+    breadcrumb: { '@id': abs(path) + '#breadcrumb' },
     isPartOf: { '@id': abs('/') + '#website' },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'OfferCatalog',
-    name: `Website services in ${place}`,
-    itemListElement: services.map((s) => ({
-      '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: s.name, url: abs(s.path), areaServed: cityPlace(city), provider: { '@id': BUSINESS_ID } },
-    })),
+    inLanguage: 'en-US',
   },
   faqSchema(loc.faqs, path),
   breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Service Areas', path: '/service-areas/' }, { name: `${city.name}, ${city.state}`, path }]),
