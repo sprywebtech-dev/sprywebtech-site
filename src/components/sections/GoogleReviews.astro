@@ -1,0 +1,201 @@
+---
+/**
+ * Google reviews section (homepage): rating summary beside a scrollable row of review cards.
+ * Reviews are static data in src/data/reviews.ts (no third-party widget, so nothing slows the page).
+ * The carousel is a native scroll-snap row; the small script only wires the arrow buttons and
+ * the "Read more" toggles, and the row still scrolls by touch or trackpad without JavaScript.
+ */
+import Icon from '../ui/Icon.astro';
+import googleIcon from '../../assets/images/icons/google-icon.svg';
+import star from '../../assets/images/icons/google-star.svg';
+import { reviews, googleReviews } from '../../data/reviews';
+import { business } from '../../data/site';
+
+const avatarColors = ['#0652e9', '#012a80', '#2e7d32', '#c2185b', '#6a1b9a', '#ef6c00', '#00838f'];
+const stars = [1, 2, 3, 4, 5];
+---
+<section class="section g-reviews" aria-labelledby="g-reviews-title">
+  <div class="container">
+    <h2 class="eyebrow">Testimonials</h2>
+    <h3 class="section-title g-reviews__title" id="g-reviews-title">What Our Clients Say on Google</h3>
+
+    <div class="g-reviews__layout">
+      <div class="g-reviews__summary">
+        <p class="g-reviews__label">Excellent</p>
+        <span class="g-reviews__stars g-reviews__stars--lg" role="img" aria-label={`Rated ${googleReviews.rating.toFixed(1)} out of 5`}>
+          {stars.map(() => <img src={star.src} alt="" width="26" height="26" />)}
+        </span>
+        <p class="g-reviews__count">
+          <strong>{googleReviews.rating.toFixed(1)}</strong> rating from <strong>{googleReviews.count}</strong> Google reviews
+        </p>
+        <img class="g-reviews__google" src={googleIcon.src} alt="Google" width="40" height="40" />
+        <a class="btn btn--primary btn--sm" href={business.reviewUrl} target="_blank" rel="noopener">Write a review</a>
+        <a class="g-reviews__all" href={business.googleMapsUrl} target="_blank" rel="noopener">See all reviews on Google</a>
+      </div>
+
+      <div class="g-reviews__carousel" data-reviews>
+        <button class="g-reviews__arrow g-reviews__arrow--prev" type="button" aria-label="Previous reviews" data-dir="-1">
+          <Icon name="chevron-down" />
+        </button>
+        <ul class="g-reviews__track" role="list">
+          {reviews.map((r, i) => (
+            <li class="g-review">
+              <figure class="g-review__inner">
+                <figcaption class="g-review__head">
+                  <span class="g-review__avatar" style={`background:${avatarColors[i % avatarColors.length]}`} aria-hidden="true">{r.name.charAt(0)}</span>
+                  <span class="g-review__who">
+                    <span class="g-review__name">{r.name}</span>
+                    <span class="g-review__date">{r.date}</span>
+                  </span>
+                  <img class="g-review__source" src={googleIcon.src} alt="Posted on Google" width="20" height="20" />
+                </figcaption>
+                <span class="g-reviews__stars" role="img" aria-label={`${r.rating} out of 5 stars`}>
+                  {stars.map(() => <img src={star.src} alt="" width="17" height="17" />)}
+                </span>
+                <blockquote class="g-review__text" data-clamp>
+                  <p>{r.text}</p>
+                </blockquote>
+                <button class="g-review__more" type="button" hidden aria-expanded="false">Read more</button>
+              </figure>
+            </li>
+          ))}
+        </ul>
+        <button class="g-reviews__arrow g-reviews__arrow--next" type="button" aria-label="Next reviews" data-dir="1">
+          <Icon name="chevron-down" />
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-reviews]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.g-reviews__track');
+    if (!track) return;
+
+    // Arrows scroll by one card; disable each arrow at its end of the row.
+    const arrows = [...root.querySelectorAll<HTMLButtonElement>('.g-reviews__arrow')];
+    const step = () => (track.querySelector<HTMLElement>('.g-review')?.offsetWidth ?? 300) + 20;
+    const sync = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      arrows.forEach((b) => (b.disabled = b.dataset.dir === '-1' ? track.scrollLeft <= 2 : track.scrollLeft >= max));
+    };
+    arrows.forEach((b) => b.addEventListener('click', () => track.scrollBy({ left: Number(b.dataset.dir) * step(), behavior: 'smooth' })));
+    track.addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', sync);
+    sync();
+
+    // Show "Read more" only on reviews whose text is cut off.
+    root.querySelectorAll<HTMLElement>('[data-clamp]').forEach((text) => {
+      const more = text.nextElementSibling as HTMLButtonElement | null;
+      if (!more || text.scrollHeight <= text.clientHeight + 1) return;
+      more.hidden = false;
+      more.addEventListener('click', () => {
+        const open = text.classList.toggle('is-open');
+        more.setAttribute('aria-expanded', String(open));
+        more.textContent = open ? 'Read less' : 'Read more';
+      });
+    });
+  });
+</script>
+
+<style>
+  .g-reviews { background: var(--surface); }
+  .g-reviews__title { margin-bottom: 40px; }
+  .g-reviews__layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: var(--gap); align-items: center; }
+
+  /* Summary */
+  .g-reviews__summary { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  .g-reviews__label { margin: 0; font-family: var(--font-heading); font-size: 1.6rem; font-weight: 700; text-transform: uppercase; color: var(--ink); }
+  .g-reviews__count { margin: 0; font-size: 0.95rem; }
+  .g-reviews__google { width: 40px; height: 40px; margin: 4px 0; }
+  .g-reviews__all { font-size: 0.9rem; color: var(--blue); }
+  .g-reviews__stars { display: inline-flex; gap: 2px; }
+  .g-reviews__stars--lg img { width: 26px; height: 26px; }
+
+  /* Carousel */
+  .g-reviews__carousel { position: relative; min-width: 0; }
+  .g-reviews__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 40px) / 3);
+    gap: 20px;
+    margin: 0;
+    padding: 6px 2px 14px;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .g-reviews__track::-webkit-scrollbar { display: none; }
+  .g-review { scroll-snap-align: start; }
+  .g-review__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+    margin: 0;
+    padding: 22px;
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow-soft);
+  }
+  .g-review__head { display: flex; align-items: center; gap: 12px; }
+  .g-review__avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    color: var(--white);
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+  .g-review__who { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+  .g-review__name { font-weight: 600; color: var(--ink); }
+  .g-review__date { font-size: 0.85rem; color: #70757a; }
+  .g-review__source { margin-left: auto; flex: none; }
+  .g-review__text { margin: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; }
+  .g-review__text p { margin: 0; }
+  .g-review__text.is-open { display: block; }
+  .g-review__more { align-self: flex-start; padding: 0; border: 0; background: none; color: var(--blue); font: inherit; font-size: 0.9rem; cursor: pointer; }
+  .g-review__more:hover { text-decoration: underline; }
+
+  .g-reviews__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: var(--shadow-soft);
+    cursor: pointer;
+    translate: 0 -50%;
+    transition: opacity 0.2s;
+  }
+  .g-reviews__arrow :global(.icon) { width: 22px; height: 22px; }
+  .g-reviews__arrow--prev { left: -20px; }
+  .g-reviews__arrow--prev :global(.icon) { rotate: 90deg; }
+  .g-reviews__arrow--next { right: -20px; }
+  .g-reviews__arrow--next :global(.icon) { rotate: -90deg; }
+  .g-reviews__arrow:disabled { opacity: 0; pointer-events: none; }
+
+  @media (max-width: 1119px) {
+    .g-reviews__layout { grid-template-columns: minmax(0, 1fr); }
+    .g-reviews__summary { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    .g-reviews__track { grid-auto-columns: calc((100% - 20px) / 2); }
+    .g-reviews__arrow--prev { left: -8px; }
+    .g-reviews__arrow--next { right: -8px; }
+  }
+  @media (max-width: 767px) {
+    .g-reviews__track { grid-auto-columns: 85%; }
+    .g-reviews__arrow { display: none; }
+  }
+</style>
