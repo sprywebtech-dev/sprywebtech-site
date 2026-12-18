@@ -2,6 +2,9 @@
 # Page redirects (e.g. /support-portal/, old /category/post/ URLs) are added to dist/_redirects at
 # build time from `redirects` in astro.config.mjs; edit them there, not here.
 /wp-content/uploads/2025/02/local_seo_guide_final_20250222.pdf  /downloads/local_seo_guide_final_20250222.pdf  301
+# Old WordPress date-based post URLs (/blog/2025/04/24/<post>/) -> /<post>/
+/blog/:year/:month/:day/:slug/  /:slug/  301
+/blog/:year/:month/:day/:slug   /:slug/  301
 /feed/                   /blog/   301
 /feed                    /blog/   301
 /author/*                /blog/   301
