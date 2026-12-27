@@ -8,6 +8,7 @@ import ServiceBenefits from '../components/service/ServiceBenefits.astro';
 import ServiceContact from '../components/service/ServiceContact.astro';
 import { faqs } from '../data/faqs';
 import { serviceSchema, faqSchema, breadcrumbSchema } from '../lib/schema';
+import art from '../assets/images/art/apps.webp';
 import introImage from '../assets/images/pages/quad-cities-application-development_rsz.jpg';
 import teamImage from '../assets/images/pages/internet-marketing-team_rsz.jpg';
 
@@ -38,11 +39,10 @@ const benefits = [
   schema={schema}
 >
   <PageHeader
-    label="Services"
     title="Application Development"
     subtitle="Enhancing accessibility and convenience to your customers, fostering stronger engagement and loyalty."
-    buttonText="Schedulat A Free Consultation"
     crumbs={[{ name: 'Application Development', path: '/application-development/' }]}
+    image={art}
   />
 
   <ServiceIntro
@@ -68,7 +68,6 @@ const benefits = [
   />
 
   <ServiceBenefits
-    large
     heading="Applications that drive results and ROI"
     text="Unlock the full potential of your business with our expertly designed applications, where cutting-edge technology and intuitive design converge to deliver impressive results and maximize your return on investment."
     features={benefits}

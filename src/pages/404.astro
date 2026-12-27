@@ -1,20 +1,27 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/ui/Icon.astro';
+import Smoke from '../components/ui/Smoke.astro';
+import SplitTitle from '../components/ui/SplitTitle.astro';
 ---
 <BaseLayout title="404 - Page not found - Quad Cities Affordable Web Design" robots="noindex, follow" shortPage>
   <section class="not-found">
-    <div class="container">
-      <h1 class="not-found__code">404</h1>
-      <p class="not-found__text">not found</p>
-      <Icon name="smile" size={16} class="not-found__icon" />
+    <Smoke />
+    <div class="container not-found__inner">
+      <p class="not-found__code" aria-hidden="true">404</p>
+      <h1><SplitTitle text="Page not found" /></h1>
+      <p>The page you are looking for has moved or no longer exists.</p>
+      <div class="not-found__actions">
+        <a class="btn btn--primary" href="/">Back to Home<Icon name="arrow-right" /></a>
+        <a class="btn btn--ghost" href="/sitemap/">View Sitemap</a>
+      </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .not-found { padding-block: 200px; }
-  .not-found__code { margin-bottom: 11px; font-size: 128px; line-height: 1; }
-  .not-found__text { margin: 0 0 15px; }
-  .not-found :global(.not-found__icon) { color: #000; }
+  .not-found { position: relative; isolation: isolate; overflow: clip; }
+  .not-found__inner { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 20px; min-height: 86vh; padding-block: calc(var(--header-h) + 40px) 60px; font-size: 1.15rem; }
+  .not-found__code { position: absolute; right: 0; bottom: 0; z-index: -1; margin: 0; font-family: var(--font-heading); font-size: 42vw; font-weight: 800; line-height: 0.8; letter-spacing: -0.07em; color: transparent; -webkit-text-stroke: 1px var(--line-strong); }
+  .not-found__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
 </style>

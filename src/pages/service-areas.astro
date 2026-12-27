@@ -7,6 +7,7 @@ import Faq from '../components/sections/Faq.astro';
 import MediaSplit from '../components/location/MediaSplit.astro';
 import AreaCard from '../components/location/AreaCard.astro';
 import CtaIntro from '../components/location/CtaIntro.astro';
+import bridge from '../assets/images/locations/government-bridge-quad-cities.webp';
 import { cities } from '../data/site';
 import { locations, images } from '../data/locations';
 import { breadcrumbSchema, faqSchema, areaServed, BUSINESS_ID, abs } from '../lib/schema';
@@ -39,9 +40,9 @@ const introHtml = `<p>Spry Web Tech is a veteran-owned web design and digital ma
 <p>The Quad Cities is one regional economy that spans two states, and many of our clients serve customers in several communities. Choose your city below to learn how we help businesses in your area.</p>`;
 ---
 <BaseLayout title="Service Areas | Quad Cities Web Design & SEO | Spry Web Tech" description={description} schema={schema}>
-  <PageHeader label="Where We Work" title="Service Areas" subtitle="Web design, SEO, and hosting for businesses throughout the Quad Cities of Iowa and Illinois." crumbs={[{ name: 'Service Areas', path }]} />
+  <PageHeader title="Service Areas" subtitle="Web design, SEO, and hosting for businesses throughout the Quad Cities of Iowa and Illinois." crumbs={[{ name: 'Service Areas', path }]} image={bridge} duotone />
 
-  <MediaSplit heading="Proudly Serving the Quad Cities" html={introHtml} image={images.map} textWidth={53.34} eager />
+  <MediaSplit heading="Proudly Serving the Quad Cities" html={introHtml} image={images.map} eager />
 
   <section class="section">
     <div class="container">
@@ -67,6 +68,6 @@ const introHtml = `<p>Spry Web Tech is a veteran-owned web design and digital ma
 </BaseLayout>
 
 <style>
-  .areas__title { margin-bottom: 30px; font-size: var(--fs-h2); }
-  .areas__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+  .areas__title { margin-bottom: 40px; }
+  .areas__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
 </style>

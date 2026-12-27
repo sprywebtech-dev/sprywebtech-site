@@ -5,13 +5,14 @@ interface Props { heading: string; html?: string }
 const { heading, html } = Astro.props;
 ---
 <div class="cta-intro">
-  <h3 class="cta-intro__title">{heading}</h3>
+  <h2 class="cta-intro__title">{heading}</h2>
   <div class="cta-intro__text">
     {html ? <RichText html={html} /> : <RichText><slot /></RichText>}
   </div>
 </div>
 
 <style>
-  .cta-intro__title { margin-bottom: 30px; font-size: var(--fs-h3); }
-  .cta-intro__text { max-width: 800px; margin-bottom: 40px; }
+  .cta-intro { margin-bottom: 72px; }
+  .cta-intro__title { margin-bottom: 20px; font-size: var(--fs-h2); }
+  .cta-intro__text { max-width: 820px; }
 </style>

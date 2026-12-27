@@ -17,20 +17,11 @@ import { business } from '../../data/site';
 </a>
 
 <style>
-  .google-rating {
-    display: inline-flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 20px 0;
-    color: var(--white);
-    font-size: 14px;
-    line-height: 1.4;
-    text-decoration: none;
-  }
-  .google-rating:hover { color: var(--white); }
-  .google-rating:hover .google-rating__note { text-decoration: underline; }
-  .google-rating__row { display: flex; align-items: center; gap: 7px; }
-  .google-rating__stars { display: flex; gap: 1px; }
-  .google-rating__score { font-size: 15px; font-weight: 600; }
-  .google-rating__title { font-size: 16.5px; font-weight: 600; }
+  .google-rating { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; color: var(--body); font-size: 0.92rem; line-height: 1.4; text-decoration: none; }
+  .google-rating__row { display: flex; align-items: center; gap: 8px; }
+  .google-rating__stars { display: flex; gap: 2px; }
+  .google-rating__score { color: var(--text); font-weight: 700; }
+  .google-rating__title { color: var(--text); font-weight: 700; }
+  .google-rating__note { color: var(--muted); }
+  .google-rating:hover .google-rating__note { color: var(--ice); }
 </style>

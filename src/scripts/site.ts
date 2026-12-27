@@ -1,7 +1,10 @@
 /**
  * Site behavior: header menu, popups, forms, FAQ accordions and entrance animations.
- * Bundled by Astro from BaseLayout.
+ * Bundled by Astro from BaseLayout. Scroll motion lives in motion.ts.
  */
+import { initMotion } from './motion';
+
+const lock = (on: boolean) => document.dispatchEvent(new CustomEvent('swt:lock', { detail: on }));
 
 /* ---------------- Header menu ---------------- */
 function initMenu() {
@@ -14,7 +17,21 @@ function initMenu() {
     const open = toggle.getAttribute('aria-expanded') !== 'true';
     toggle.setAttribute('aria-expanded', String(open));
     header.classList.toggle('is-open', open);
+    lock(open);
   });
+
+  // The bar gets a backdrop after scrolling, and slides away while reading down the page.
+  let last = scrollY;
+  const onScroll = () => {
+    header.classList.toggle('is-scrolled', scrollY > 30);
+    if (Math.abs(scrollY - last) > 6) {
+      header.classList.toggle('is-hidden', scrollY > last && scrollY > 500 && !header.contains(document.activeElement));
+      last = scrollY;
+    }
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+  onScroll();
 
   header.querySelectorAll<HTMLButtonElement>('[data-submenu-toggle]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -28,6 +45,7 @@ function initMenu() {
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     header.querySelectorAll('[aria-expanded="true"]').forEach((el) => el.setAttribute('aria-expanded', 'false'));
+    if (header.classList.contains('is-open')) lock(false);
     header.classList.remove('is-open');
     header.querySelectorAll('.is-open').forEach((el) => el.classList.remove('is-open'));
   });
@@ -47,6 +65,7 @@ function openPopup(id: string) {
   if (!dialog || dialog.open) return;
   if (dialog.dataset.modal === 'false') dialog.show();
   else dialog.showModal();
+  lock(true);
 }
 
 function initPopups() {
@@ -61,6 +80,7 @@ function initPopups() {
 
   document.querySelectorAll<HTMLDialogElement>('dialog.popup').forEach((dialog) => {
     dialog.querySelector('[data-popup-close]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => lock(false));
     // Click on the dimmed backdrop closes the popup.
     dialog.addEventListener('click', (e) => {
       if (e.target === dialog) dialog.close();
@@ -167,6 +187,24 @@ function initForms() {
   });
 }
 
+/* ---------------- Service rows (homepage): one open at a time ---------------- */
+function initRows() {
+  document.querySelectorAll<HTMLElement>('[data-rows]').forEach((root) => {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-row-button]')];
+    const set = (btn: HTMLButtonElement, open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      document.getElementById(btn.getAttribute('aria-controls')!)?.toggleAttribute('inert', !open);
+    };
+    buttons.forEach((btn, i) => {
+      set(btn, i === 0);
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') !== 'true';
+        buttons.forEach((b) => set(b, b === btn && open));
+      });
+    });
+  });
+}
+
 /* ---------------- FAQ accordions ---------------- */
 function initAccordions() {
   document.querySelectorAll<HTMLButtonElement>('[data-accordion-button]').forEach((button) => {
@@ -206,4 +244,7 @@ initMenu();
 initPopups();
 initForms();
 initAccordions();
+initRows();
 initReveal();
+initMotion();
+(window as any).__swtReady = true; // BaseLayout shows everything if this never runs

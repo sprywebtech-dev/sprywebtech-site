@@ -1,0 +1,20 @@
+---
+/**
+ * Display title whose words rise into place at page load (CSS only, no JavaScript needed).
+ * `accent` is the part shown in the serif italic; it must appear in `text`. Default: the last word.
+ */
+interface Props { text: string; accent?: string }
+const { text, accent = text.trim().split(/\s+/).at(-1)! } = Astro.props;
+const at = text.lastIndexOf(accent);
+let i = 0;
+const words = (s: string) => s.split(/\s+/).filter(Boolean).map((w) => ({ w, i: i++ }));
+const parts = [
+  { em: false, words: words(text.slice(0, at)) },
+  { em: true, words: words(accent) },
+  { em: false, words: words(text.slice(at + accent.length)) },
+].filter((p) => p.words.length);
+---
+<span class="title-in">{parts.map((p, n) => {
+  const Tag = p.em ? 'em' : 'span';
+  return <>{n > 0 && ' '}<Tag>{p.words.map(({ w, i }, k) => <>{k > 0 && ' '}<span class="word" style={`--i:${i}`}><span>{w}</span></span></>)}</Tag></>;
+})}</span>

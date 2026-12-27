@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArchiveHero from '../components/posts/ArchiveHero.astro';
+import Categories from '../components/posts/Categories.astro';
+import SplitTitle from '../components/ui/SplitTitle.astro';
 import PostListItem from '../components/posts/PostListItem.astro';
 import { getPosts } from '../lib/content';
-import heroBg from '../assets/images/backgrounds/background-screen-shot.webp';
 
 const posts = await getPosts();
 ---
@@ -11,8 +12,9 @@ const posts = await getPosts();
   title="Spry Web Tech Blog – Web Design & SEO Tips for Quad Cities Businesses"
   description="Practical articles on local SEO, AI search, website speed, WordPress and lead generation from the Spry Web Tech team in LeClaire, Iowa."
 >
-  <ArchiveHero bg={heroBg}>
-    <h1 data-reveal="up">The Spry Web Tech Blog</h1>
+  <ArchiveHero>
+    <h1><SplitTitle text="The Spry Web Tech Blog" /></h1>
+    <Categories />
   </ArchiveHero>
 
   <section class="section archive">
@@ -25,12 +27,17 @@ const posts = await getPosts();
 </BaseLayout>
 
 <style>
-  .archive__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  @media (max-width: 1119px) {
-    .archive__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 1023px) {
-    .archive { padding-top: 25px; }
-    .archive__grid { grid-template-columns: minmax(0, 1fr); }
+  .archive__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  @media (max-width: 1119px) { .archive__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 767px) { .archive__grid { grid-template-columns: minmax(0, 1fr); } }
+
+  /* The newest post runs across the full row. */
+  .archive__grid > :global(:first-child) { grid-column: 1 / -1; }
+  @media (min-width: 1024px) {
+    .archive__grid > :global(:first-child) { flex-direction: row; }
+    .archive__grid > :global(:first-child .card__media) { flex: 0 0 58%; }
+    .archive__grid > :global(:first-child .card__media img) { height: 100%; }
+    .archive__grid > :global(:first-child .card__body) { justify-content: center; padding: 48px; }
+    .archive__grid > :global(:first-child .card__title) { font-size: 2.1rem; }
   }
 </style>

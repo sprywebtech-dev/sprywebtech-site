@@ -22,6 +22,17 @@ const projects = defineCollection({
       cardImage: image().optional(),
       cardImageAlt: z.string().optional(),
       cardUrlText: z.string().optional(),
+      /** Short summary shown beside the page title. The Markdown body is the full case study. */
+      intro: z.string().optional(),
+      /** Date the case study text was last revised (used in the page schema). */
+      updated: z.coerce.date().optional(),
+      facts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+      /** Phone screenshots, 390 x 844 at 2x. */
+      phones: z.array(z.object({ src: image(), alt: z.string() })).default([]),
+      phonesHeading: z.string().optional(),
+      phonesText: z.string().optional(),
+      faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+      related: z.array(z.string()).default([]),
     }),
 });
 

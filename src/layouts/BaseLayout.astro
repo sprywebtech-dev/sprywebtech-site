@@ -29,8 +29,8 @@ const {
   title,
   description,
   robots = 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
-  ogImage = '/images/site-icon.png',
-  ogImageAlt = 'Spry Web Tech Logo',
+  ogImage = '/images/social-share.jpg',
+  ogImageAlt = 'Spry Web Tech: Quad Cities affordable website services',
   ogType = 'website',
   schema = [],
   publishedTime,
@@ -48,7 +48,12 @@ const jsonLd = [businessSchema(), websiteSchema(), ...schema];
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script is:inline>document.documentElement.classList.add('js');</script>
+  <script is:inline>
+    // "js" hides elements that animate in. If the site script never starts, show everything.
+    document.documentElement.classList.add('js');
+    setTimeout(() => window.__swtReady || document.documentElement.classList.remove('js'), 4000);
+  </script>
+  <meta name="theme-color" content="#05070f">
   <title>{title}</title>
   {description && <meta name="description" content={description}>}
   <meta name="robots" content={robots}>
@@ -75,8 +80,8 @@ const jsonLd = [businessSchema(), websiteSchema(), ...schema];
   <link rel="icon" href="/favicon-192x192.png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="sitemap" href="/sitemap-index.xml">
-  <link rel="preload" href="/fonts/work-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/inter-tight-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Google Analytics 4 (G-G923S4X943) runs through Cloudflare Zaraz ("Web Tag Management"
        in the dashboard: sprywebtech.com → Tag Setup tab → tool list), not gtag.js. Zaraz's auto-injection does not

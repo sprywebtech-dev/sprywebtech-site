@@ -9,6 +9,7 @@ import ServiceBenefits from '../components/service/ServiceBenefits.astro';
 import ServiceContact from '../components/service/ServiceContact.astro';
 import { faqs } from '../data/faqs';
 import { serviceSchema, faqSchema, breadcrumbSchema } from '../lib/schema';
+import art from '../assets/images/art/webdesign.webp';
 import introImage from '../assets/images/pages/responsive-website-design_rsz.jpg';
 import teamImage from '../assets/images/pages/website-design-team_rsz.jpg';
 import businessImage from '../assets/images/locations/quad-cities-business-web-design.webp';
@@ -25,7 +26,7 @@ const schema = [
 ];
 
 const features = [
-  { title: 'Collaborative Approach:', text: 'We strive understand your brand identity, goals, and audience, ensuring that the final website is a true reflection of your business.' },
+  { title: 'Collaborative Approach:', text: 'We strive to understand your brand identity, goals, and audience, ensuring that the final website is a true reflection of your business.' },
   { title: 'Technical Expertise:', text: 'Our developers stay updated with the latest technologies and design trends to provide cutting edge solutions.' },
   { title: 'Post-Launch Support', text: 'Our commitment extends beyond launch day, we provide ongoing support, updates, and enhancements to keep your website optimized and up-to-date.' },
   { title: 'Project Management Excellence', text: 'Our efficient project management ensures timely delivery, clear communication, and adherence to deadlines and milestones.' },
@@ -46,11 +47,10 @@ const benefits = [
   schema={schema}
 >
   <PageHeader
-    label="Services"
     title="Website Development"
     subtitle="Quad Cities Affordable Web Design Services. Fast, Secure, and Reliable."
-    buttonText="Schedulat A Free Consultation"
     crumbs={[{ name: 'Website Development', path: '/quad-cities-web-design/' }]}
+    image={art}
   />
 
   <ServiceIntro
@@ -76,13 +76,13 @@ const benefits = [
     text="Choosing our web development services is an investment in the future success of your online presence. With a team of seasoned professionals, we possess the technical expertise and creative vision needed to bring your digital aspirations to life. By opting for our services, you gain access to a comprehensive approach that combines user-centric design, seamless functionality, and top-notch security measures. We understand the Quad City community and take the time to understand your unique business requirements, ensuring that our solutions are tailored to deliver tangible results and enhance your brand credibility. With a proven track record of delivering high-quality websites that prioritize user experience and conversions, our web development services are designed to empower your business with a powerful online platform that stands out in a competitive digital landscape."
   />
 
-  <ServiceSplit heading="Web Design Services for Businesses Across the Quad Cities" image={businessImage} alt="Quad cities business web design" copyWidth="60.49%">
+  <ServiceSplit heading="Web Design Services for Businesses Across the Quad Cities" image={businessImage} alt="Quad cities business web design">
     <p>The Quad Cities region is home to thousands of small businesses, service providers, contractors, professional firms, and growing startups. In today’s digital economy, a modern website is often the <strong>first interaction customers have with your business</strong>. If your website loads slowly, looks outdated, or fails to work well on mobile devices, potential customers will quickly move on to competitors.</p>
     <p>Spry Web Tech provides professional <strong>web design and development services for businesses throughout the Quad Cities</strong>, including Davenport, Bettendorf, Rock Island, and Moline. Our goal is to build websites that not only look great, but also help businesses <strong>generate leads, increase visibility in search engines, and convert visitors into customers.</strong></p>
     <p>Whether you need a brand new website, a redesign of an outdated site, or advanced WordPress customization, our team focuses on building <strong>high-performance websites designed for long-term growth.</strong></p>
   </ServiceSplit>
 
-  <ServiceSplit heading="Custom WordPress Websites Built for Performance" image={wordpressImage} alt="Quad cities custom wordpress website development" imageFirst copyWidth="64.43%">
+  <ServiceSplit heading="Custom WordPress Websites Built for Performance" image={wordpressImage} alt="Quad cities custom wordpress website development" imageFirst>
     <p>Many small businesses struggle with websites that are slow, difficult to update, or built using restrictive templates. At Spry Web Tech, we specialize in <strong>custom WordPress development</strong>, allowing your website to grow alongside your business.</p>
     <ul>
       <li>Our custom WordPress websites provide:</li>
@@ -149,21 +149,24 @@ const benefits = [
   </ServiceSplit>
 
   <ServiceBenefits
-    heading="Empowering Your Business In A digital World"
+    heading="Empowering Your Business In A Digital World"
     text="Our Website Development service enhances your business by crafting tailored, user-centric websites that drive engagement, conversions, and overall success in the digital landscape."
     features={benefits}
   />
 
   <ServiceContact>
-    <h3 class="ready__title">Ready to Improve Your Website?</h3>
+    <div class="ready">
+    <h2 class="ready__title">Ready to Improve Your Website?</h2>
     <p class="ready__text">If your current website feels outdated, slow, or ineffective at generating leads, it may be time for a redesign. Spry Web Tech helps Quad Cities businesses create <strong>modern, high-performance websites that deliver real results. </strong>Contact us today to discuss your project and learn how a professionally designed website can help your business grow online.</p>
+    </div>
   </ServiceContact>
 
   <Faq faqs={faqs.webDesign} id="webDesign" />
 </BaseLayout>
 
 <style>
-  .related-links { max-width: 800px; margin: 19px 0 0; }
-  .ready__title { margin-bottom: 30px; }
-  .ready__text { max-width: 800px; margin: 0 0 40px; }
+  .related-links { margin: 22px 0 0; }
+  .ready { max-width: 860px; margin-bottom: 80px; }
+  .ready__title { margin-bottom: 20px; }
+  .ready__text { font-size: 1.12rem; }
 </style>

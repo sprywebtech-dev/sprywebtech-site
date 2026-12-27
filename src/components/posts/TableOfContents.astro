@@ -16,7 +16,7 @@ for (const h of headings.filter((x) => x.depth >= 2 && x.depth <= 4)) {
 }
 ---
 <div class="toc">
-  <h3 class="toc__title">{title}</h3>
+  <h2 class="toc__title" data-reveal="up">{title}</h2>
   <nav class="toc__nav" aria-label={title} data-toc>
     {tree.length === 0 ? 'There are no headings in this document.' : (
       <ol class="toc__list toc__list--root">
@@ -73,30 +73,11 @@ for (const h of headings.filter((x) => x.depth >= 2 && x.depth <= 4)) {
 </script>
 
 <style>
-  .toc { width: 100%; overflow: hidden; }
-  .toc__title { margin: 0; padding: 16px; font-size: 1.25rem; font-weight: 500; }
-  .toc__nav { padding: 0 16px 16px; }
-  .toc__list { margin: 0; padding: 0 0 0 16px; list-style: none; }
-  .toc__list--root { position: relative; overflow: hidden; }
-  .toc__list li { line-height: 1.8; }
-  .toc__link {
-    display: inline-block;
-    font-size: 16px;
-    line-height: 1.2;
-    color: #6b7280;
-    text-decoration: none;
-  }
-  .toc__link::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    display: block;
-    width: 3px;
-    height: 120%;
-    margin-top: -1%;
-    background: #e5e7eb;
-  }
-  .toc__link:hover { color: #1f2937; }
-  .toc__link.is-active { font-weight: 500; color: #1f2937; }
-  .toc__link.is-active::before { background: var(--blue); }
+  .toc__title { margin: 0 0 16px; font-family: var(--font-body); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .toc__list { margin: 0; padding: 0 0 0 14px; list-style: none; }
+  .toc__list--root { padding: 0; border-left: 1px solid var(--line); }
+  .toc__list--root > li { padding-left: 16px; }
+  .toc__link { position: relative; display: block; padding: 5px 0; font-size: 0.9rem; line-height: 1.4; color: var(--muted); text-decoration: none; transition: color 0.3s; }
+  .toc__link:hover { color: var(--text); }
+  .toc__link.is-active { color: var(--sky); font-weight: 600; }
 </style>

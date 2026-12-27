@@ -7,10 +7,8 @@ import PageHeader from '../components/sections/PageHeader.astro';
   description="Privacy policy for sprywebtech.com, the website of Spry Web Tech in LeClaire, Iowa."
 >
   <PageHeader
-    label="Your Protection"
     title="Privacy Policy"
     subtitle="Protecting your privacy is paramount and at the forefront of everything we do."
-    buttonText="Schedulat A Free Consultation"
     crumbs={[{ name: 'Privacy Policy', path: '/privacy-policy/' }]}
   />
 
@@ -53,6 +51,5 @@ import PageHeader from '../components/sections/PageHeader.astro';
 </BaseLayout>
 
 <style>
-  .policy h2 { font-size: 30px; font-weight: 500; line-height: 1.2; }
-  .policy h3 { font-size: 22px; font-weight: 400; line-height: 1.2; }
+  .policy { max-width: 1000px; }
 </style>

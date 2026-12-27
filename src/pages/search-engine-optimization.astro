@@ -8,6 +8,7 @@ import ServiceBenefits from '../components/service/ServiceBenefits.astro';
 import ServiceContact from '../components/service/ServiceContact.astro';
 import { faqs } from '../data/faqs';
 import { serviceSchema, faqSchema, breadcrumbSchema } from '../lib/schema';
+import art from '../assets/images/art/seo.webp';
 import introImage from '../assets/images/pages/seo-services_rsz.jpg';
 import teamImage from '../assets/images/pages/internet-marketing-team_rsz.jpg';
 
@@ -39,11 +40,10 @@ const benefits = [
   schema={schema}
 >
   <PageHeader
-    label="Services"
     title="Search Engine Optimization"
     subtitle="A good search engine presence is the best ROI of any other marketing strategy, bar none."
-    buttonText="Schedulat A Free Consultation"
     crumbs={[{ name: 'Search Engine Optimization', path: '/search-engine-optimization/' }]}
+    image={art}
   />
 
   <ServiceIntro
@@ -69,8 +69,7 @@ const benefits = [
   />
 
   <ServiceBenefits
-    large
-    heading="Unlock Your Online Potential for Uparelleled Growth"
+    heading="Unlock Your Online Potential for Unparalleled Growth"
     text="With a results-driven approach, cutting-edge strategies, and a focus on transparency, our team of SEO experts delivers measurable and sustainable results, ensuring your brand gains maximum visibility."
     features={benefits}
   />

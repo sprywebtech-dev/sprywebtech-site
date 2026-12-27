@@ -1,228 +1,169 @@
 ---
+/** Floating header: logo, glass navigation pill with a services panel, phone and quote button. Fullscreen menu below 1120px. */
 import { Image } from 'astro:assets';
 import Icon from '../ui/Icon.astro';
-import logo from '../../assets/images/site/spry-web-tech-logo-hz-rsz-275.png';
-import iconSecurity from '../../assets/images/icons/website-security.svg';
-import iconManaged from '../../assets/images/icons/managed-solutions.svg';
-import iconConsulting from '../../assets/images/icons/consulting.svg';
-import iconSeo from '../../assets/images/icons/search-engine-optimization.svg';
-import iconDev from '../../assets/images/icons/web-development.svg';
-import iconCloud from '../../assets/images/icons/cloud-computing.svg';
+import logo from '../../assets/images/site/spry-web-tech-logo-white.png';
 import { business } from '../../data/site';
 
 const path = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 
-const serviceGroups = [
-  {
-    title: 'Website Services',
-    links: [
-      { href: '/quad-cities-web-design/', label: 'Web Design', text: 'Affordable and Professional', icon: iconSecurity },
-      { href: '/managed-services/', label: 'Website Management', text: "We'll take care of all your website's critical tasks.", icon: iconManaged },
-    ],
-  },
-  {
-    title: 'Traffic and Leads',
-    links: [
-      { href: '/website-marketing/', label: 'Website Marketing', text: 'Drive qualified traffic to your site and turn visitors into customers.', icon: iconConsulting },
-      { href: '/search-engine-optimization/', label: 'Search Engine Optimization', text: 'Strategic SEO strategies to our rank your competitors.', icon: iconSeo },
-    ],
-  },
-  {
-    title: 'Development Services',
-    links: [
-      { href: '/application-development/', label: 'Application Development', text: 'Apps that connect your business with your customers.', icon: iconDev },
-      { href: '/fast-cloud-hosting/', label: 'Fast Hosting', text: 'Cost Effective and scalable hosting that grows with your business.', icon: iconCloud },
-    ],
-  },
+const services = [
+  { href: '/quad-cities-web-design/', label: 'Web Design', text: 'Affordable and professional' },
+  { href: '/search-engine-optimization/', label: 'Search Engine Optimization', text: 'SEO strategies to outrank your competitors' },
+  { href: '/website-marketing/', label: 'Website Marketing', text: 'Turn visitors into customers' },
+  { href: '/managed-services/', label: 'Website Management', text: "We take care of your website's critical tasks" },
+  { href: '/fast-cloud-hosting/', label: 'Fast Hosting', text: 'Scalable hosting that grows with you' },
+  { href: '/application-development/', label: 'Application Development', text: 'Apps that connect you with your customers' },
 ];
-const servicePaths = ['/services/', ...serviceGroups.flatMap((g) => g.links.map((l) => l.href))];
-const servicesActive = servicePaths.some((p) => path.startsWith(p));
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/about-us/', label: 'About' },
+  { href: '/services/', label: 'Services', sub: true },
+  { href: '/our-work/', label: 'Our Work', also: '/project-portfolio/' },
+  { href: '/blog/', label: 'Articles', also: '/category/' },
+  { href: '/contact/', label: 'Contact' },
+];
+const active = (l: (typeof links)[number]) => isActive(l.href) || (l.also && isActive(l.also)) || (l.sub && services.some((s) => isActive(s.href)));
 ---
 <header class="site-header" data-site-header>
-  <div class="site-header__inner container">
+  <div class="site-header__inner">
     <a class="site-header__logo" href="/" aria-label={`${business.name} home`}>
-      <Image src={logo} alt="Spry Web Tech Logo" width={225} loading="eager" fetchpriority="high" />
+      <Image src={logo} alt="Spry Web Tech Logo" width={275} loading="eager" />
     </a>
 
-    <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
-      <span class="sr-only">Menu</span>
-      <Icon name="menu" size={28} class="site-header__icon-open" />
-      <Icon name="close" size={28} class="site-header__icon-close" />
-    </button>
-
-    <nav class="site-nav" id="site-menu" aria-label="Main" data-menu>
+    <nav class="site-nav" id="site-menu" aria-label="Main" data-menu data-lenis-prevent>
       <ul class="site-nav__list">
-        <li><a class="site-nav__link" href="/" aria-current={isActive('/') ? 'page' : undefined}>Home</a></li>
-        <li><a class="site-nav__link" href="/about-us/" aria-current={isActive('/about-us/') ? 'page' : undefined}>About</a></li>
-        <li><a class="site-nav__link" href="/our-work/" aria-current={isActive('/our-work/') ? 'page' : undefined}>Our Work</a></li>
-        <li class="site-nav__dropdown">
-          <a class:list={['site-nav__link', { 'is-active': servicesActive }]} href="/services/">Services</a>
-          <button class="site-nav__caret" type="button" aria-expanded="false" aria-controls="services-menu" data-submenu-toggle>
-            <span class="sr-only">Website Services</span>
-            <Icon name="chevron-down" size={18} />
-          </button>
-          <div class="mega" id="services-menu">
-            <div class="mega__columns">
-              {serviceGroups.map((group) => (
-                <div class="mega__column">
-                  <span class="mega__title">{group.title}</span>
-                  <ul class="mega__links">
-                    {group.links.map((l) => (
+        {links.map((l, i) => (
+          <li class:list={{ 'has-panel': l.sub }} style={`--i: ${i}`}>
+            <a class:list={['site-nav__link', { 'is-active': active(l) }]} href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
+            {l.sub && (
+              <>
+                <button class="site-nav__caret" type="button" aria-expanded="false" aria-controls="services-menu" data-submenu-toggle>
+                  <span class="sr-only">Show services</span>
+                  <Icon name="chevron-down" size={18} />
+                </button>
+                <div class="panel" id="services-menu">
+                  <ul class="panel__list">
+                    {services.map((s) => (
                       <li>
-                        <a class="mega__link" href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>
-                          <img src={l.icon.src} width="40" height="40" alt="" />
-                          <span>
-                            <span class="mega__label">{l.label}</span>
-                            <span class="mega__text">{l.text}</span>
-                          </span>
+                        <a class:list={['panel__link', { 'is-active': isActive(s.href) }]} href={s.href} aria-current={isActive(s.href) ? 'page' : undefined}>
+                          <span class="panel__label">{s.label}</span>
+                          <span class="panel__text">{s.text}</span>
                         </a>
                       </li>
                     ))}
                   </ul>
                 </div>
-              ))}
-            </div>
-          </div>
-        </li>
-        <li><a class="site-nav__link" href="/blog/" aria-current={isActive('/blog/') ? 'page' : undefined}>Published Articles</a></li>
-        <li class="site-nav__button"><a class="btn btn--primary btn--xs" href="/contact/">Contact Us</a></li>
-        <li class="site-nav__button"><a class="btn btn--primary btn--xs" href={business.paymentPortalUrl}>Payment Portal</a></li>
+              </>
+            )}
+          </li>
+        ))}
       </ul>
+      <div class="site-nav__extra">
+        <a class="text-link" href={business.paymentPortalUrl}>Payment Portal<Icon name="arrow-up-right" /></a>
+        <a class="text-link" href={`tel:${business.telephone}`}>{business.telephoneDisplay}</a>
+      </div>
     </nav>
+
+    <div class="site-header__actions">
+      <a class="site-header__portal" href={business.paymentPortalUrl}>Payment Portal</a>
+      <a class="site-header__call" href={`tel:${business.telephone}`} aria-label={`Call ${business.telephoneDisplay}`}><Icon name="phone" size={15} /></a>
+      <a class="btn btn--primary btn--sm site-header__cta" href="/contact/" data-popup="quote">Free Quote</a>
+      <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+        <span class="sr-only">Menu</span>
+        <span class="site-header__bars" aria-hidden="true"></span>
+      </button>
+    </div>
   </div>
 </header>
 
 <style>
-  .site-header {
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: 100;
-    background: var(--white);
-    box-shadow: 0 0 12px 4px rgba(0, 0, 0, 0.03);
-  }
-  .site-header__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: var(--header-h);
-    max-width: 1240px;
-    position: relative;
-  }
-  .site-header__logo img { width: 225px; height: auto; }
-  .site-header__toggle { display: none; }
+  .site-header { position: fixed; inset: 0 0 auto; z-index: 100; transition: transform 0.7s var(--ease); }
+  .site-header.is-hidden:not(.is-open) { transform: translateY(-110%); }
+  .site-header::before { content: ''; position: absolute; inset: 0 0 -28px; z-index: -1; background: linear-gradient(rgba(5, 7, 15, 0.92) 30%, transparent); opacity: 0; pointer-events: none; transition: opacity 0.5s; }
+  .site-header.is-scrolled::before { opacity: 1; }
+  .site-header__inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; min-height: var(--header-h); padding-inline: clamp(20px, 3vw, 48px); }
+  .site-header__logo { justify-self: start; }
+  .site-header__logo img { width: 190px; height: auto; }
 
-  .site-nav__list { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
-  .site-nav__list > li { position: relative; }
-  .site-nav__link {
-    display: flex;
-    align-items: center;
-    padding: 20px 16px;
-    font-family: var(--font-heading);
-    font-size: 1rem;
-    font-weight: 500;
-    line-height: 1;
-    color: var(--ink);
-    text-decoration: none;
-  }
-  .site-nav__link:hover,
-  .site-nav__link[aria-current='page'],
-  .site-nav__link.is-active { color: var(--ink); }
-  .site-nav__button { margin-left: 15px; }
-  .site-nav__button .btn { padding: 8px 10px; }
+  .site-nav__list { display: flex; margin: 0; padding: 5px; list-style: none; border: 1px solid var(--line); border-radius: 999px; background: rgba(14, 24, 48, 0.55); backdrop-filter: blur(18px) saturate(150%); }
+  .site-nav__list > li { position: relative; display: flex; align-items: center; }
+  .site-nav__link { padding: 11px 17px; border-radius: 999px; color: var(--body); font-size: 0.92rem; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: color 0.3s, background-color 0.3s; }
+  .site-nav__link:hover { color: var(--white); }
+  .site-nav__link.is-active { color: var(--white); background: linear-gradient(180deg, rgba(56, 182, 255, 0.34), rgba(6, 82, 233, 0.6)); box-shadow: inset 0 0 0 1px rgba(56, 182, 255, 0.45); }
+  .has-panel .site-nav__link { padding-right: 34px; }
+  .site-nav__caret { position: absolute; right: 8px; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; background: none; color: inherit; }
+  .site-nav__caret :global(.icon) { transition: transform 0.35s var(--ease); }
+  .site-nav__extra, .site-header__toggle { display: none; }
 
-  .site-nav__dropdown { display: flex; align-items: center; }
-  .site-nav__dropdown > .site-nav__link { padding-right: 0; }
-  .site-nav__caret {
-    display: flex;
-    align-items: center;
-    padding: 19px 16px 19px 2px;
-    border: 0;
-    background: none;
-    color: var(--ink);
-  }
-  .site-nav__caret .icon { transition: transform 0.2s; }
+  .panel__list { margin: 0; padding: 0; list-style: none; }
+  .panel__link { display: block; text-decoration: none; }
+  .panel__label { display: block; color: var(--text); font-weight: 700; font-size: 0.95rem; line-height: 1.3; }
+  .panel__text { display: block; color: var(--muted); font-size: 0.82rem; line-height: 1.4; }
 
-  .mega {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    width: max-content;
-    max-width: calc(100vw - 40px);
-    transform: translate(-30%, 10px);
-    padding: 30px;
-    background: var(--white);
-    border-radius: 8px;
-    box-shadow: 0 50px 100px -20px rgba(50, 50, 93, 0.25), 0 30px 60px -30px rgba(0, 0, 0, 0.3);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
-  }
-  .mega__columns { display: flex; gap: 60px; }
-  .mega__column { display: flex; flex-direction: column; gap: 15px; }
-  .mega__title { font-size: 14px; font-weight: 700; color: var(--ink); }
-  .mega__links { display: flex; flex-direction: column; gap: 15px; margin: 0; padding: 0; list-style: none; }
-  .mega__link { display: flex; align-items: center; gap: 12px; text-decoration: none; font-size: 14px; line-height: 1.5; }
-  .mega__link img { width: 40px; height: 40px; flex: none; }
-  .mega__label { display: block; color: var(--ink); }
-  .mega__text { display: block; font-size: 12px; color: #6b7280; }
-  .mega__link:hover .mega__label { color: var(--blue); }
+  .site-header__actions { justify-self: end; display: flex; align-items: center; gap: 14px; }
+  .site-header__portal { color: var(--body); font-size: 0.9rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .site-header__portal:hover { color: var(--white); }
+  .site-header__call { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: rgba(14, 24, 48, 0.55); color: var(--ice); transition: border-color 0.3s; }
+  .site-header__call:hover { border-color: var(--sky); }
 
-  @media (min-width: 1024px) {
-    .site-nav__dropdown:hover .mega,
-    .site-nav__dropdown:focus-within .mega,
-    .site-nav__dropdown.is-open .mega { opacity: 1; visibility: visible; transform: translate(-30%, 0); }
-    .site-nav__dropdown:hover .site-nav__caret .icon,
-    .site-nav__dropdown.is-open .site-nav__caret .icon { transform: rotate(180deg); }
-  }
-
-  @media (max-width: 1023px) {
-    .site-header__inner { min-height: 47px; }
-    .site-header__logo img { width: 160px; }
-    .site-header__toggle {
-      display: flex;
-      align-items: center;
-      padding: 4px;
-      border: 0;
-      background: none;
-      color: var(--ink);
+  @media (min-width: 1120px) {
+    .panel {
+      position: absolute; top: calc(100% + 16px); left: 50%;
+      width: 600px; padding: 12px;
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: rgba(9, 15, 31, 0.97);
+      box-shadow: 0 40px 90px -20px rgba(0, 0, 0, 0.9);
+      opacity: 0; visibility: hidden; transform: translate(-50%, 12px);
+      transition: opacity 0.25s, transform 0.45s var(--ease), visibility 0.25s;
     }
-    .site-header__toggle :global(.site-header__icon-close) { display: none; }
-    .site-header.is-open .site-header__toggle :global(.site-header__icon-open) { display: none; }
-    .site-header.is-open .site-header__toggle :global(.site-header__icon-close) { display: block; }
+    .panel::before { content: ''; position: absolute; inset: -18px 0 auto; height: 18px; } /* keeps the hover while crossing the gap */
+    .panel__list { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    .panel__link { height: 100%; padding: 14px 16px; border-radius: 14px; transition: background-color 0.25s; }
+    .panel__link:hover, .panel__link.is-active { background: rgba(56, 182, 255, 0.12); }
+    .has-panel:hover .panel, .has-panel:focus-within .panel, .has-panel.is-open .panel { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+    .has-panel:hover .site-nav__caret :global(.icon), .has-panel.is-open .site-nav__caret :global(.icon) { transform: rotate(180deg); }
+  }
+  @media (max-width: 1319px) { .site-header__portal { display: none; } }
+
+  @media (max-width: 1119px) {
+    .site-header__inner { grid-template-columns: 1fr auto; }
+    .site-header__toggle { position: relative; z-index: 2; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1px solid var(--line-strong); border-radius: 50%; background: rgba(14, 24, 48, 0.7); }
+    .site-header__bars, .site-header__bars::before { display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--white); transition: transform 0.45s var(--ease), translate 0.45s var(--ease); }
+    .site-header__bars { translate: 0 -3px; }
+    .site-header__bars::before { content: ''; translate: 0 6px; }
+    .is-open .site-header__bars { translate: 0 0; transform: rotate(45deg); }
+    .is-open .site-header__bars::before { translate: 0 0; transform: rotate(-90deg); }
+    .site-header__logo, .site-header__actions { position: relative; z-index: 2; }
 
     .site-nav {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      max-height: calc(100vh - 47px);
+      position: fixed; inset: 0; z-index: 1;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+      height: 100dvh; padding: calc(var(--header-h) + 24px) var(--gutter) 36px;
       overflow-y: auto;
-      background: var(--white);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+      background: radial-gradient(120% 70% at 100% 0%, rgba(6, 82, 233, 0.5), transparent 70%), var(--bg);
+      visibility: hidden; clip-path: inset(0 0 100% 0);
+      transition: clip-path 0.7s var(--ease), visibility 0.7s;
     }
-    .site-header.is-open .site-nav { display: block; }
-    .site-nav__list { flex-direction: column; align-items: stretch; padding-bottom: 15px; }
-    .site-nav__list > li { border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
-    .site-nav__link { padding: 20px; font-size: 14px; flex: 1; }
-    .site-nav__dropdown { flex-wrap: wrap; }
-    .site-nav__caret { padding: 18px 20px; }
-    .site-nav__dropdown.is-open .site-nav__caret .icon { transform: rotate(180deg); }
-    .mega {
-      position: static;
-      display: none;
-      width: 100%;
-      max-width: none;
-      transform: none;
-      padding: 0 20px 20px;
-      box-shadow: none;
-      opacity: 1;
-      visibility: visible;
-    }
-    .site-nav__dropdown.is-open .mega { display: block; }
-    .mega__columns { flex-direction: column; gap: 24px; }
-    .site-nav__button { margin: 12px 15px 0; border: 0 !important; }
-    .site-nav__button .btn { display: flex; width: 100%; }
+    .is-open .site-nav { visibility: visible; clip-path: inset(0); }
+    .site-nav__list { flex-direction: column; padding: 0; border: 0; border-radius: 0; background: none; backdrop-filter: none; }
+    .site-nav__list > li { flex-wrap: wrap; border-bottom: 1px solid var(--line); opacity: 0; transform: translateY(30px); transition: opacity 0.6s, transform 0.8s var(--ease); }
+    .is-open .site-nav__list > li { opacity: 1; transform: none; transition-delay: calc(0.12s + var(--i) * 0.05s); }
+    .site-nav__link { flex: 1; padding: 14px 0; border-radius: 0; font-family: var(--font-heading); font-size: clamp(1.9rem, 8vw, 2.7rem); font-weight: 700; letter-spacing: -0.035em; color: var(--text); }
+    .site-nav__link.is-active { background: none; box-shadow: none; color: var(--sky); }
+    .site-nav__caret { position: static; width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 50%; }
+    .has-panel.is-open .site-nav__caret :global(.icon) { transform: rotate(180deg); }
+    .panel { display: none; width: 100%; padding: 4px 0 18px; }
+    .has-panel.is-open .panel { display: block; }
+    .panel__link { padding: 10px 0; }
+    .panel__label { font-size: 1.05rem; }
+    .site-nav__extra { display: flex; flex-wrap: wrap; gap: 14px 28px; }
+  }
+  @media (max-width: 479px) {
+    .site-header__logo img { width: 150px; }
+    .site-header__actions { gap: 8px; }
+    .site-header__cta { padding: 12px 15px; font-size: 0.84rem; }
+    .site-header__call { display: none; }
   }
 </style>

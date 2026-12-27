@@ -1,14 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
 ---
 <BaseLayout
   title="Business Email Terms of Service - Quad Cities Affordable Web Design"
   description="Terms of service for Spry Web Tech business email services."
 >
+  <PageHeader title="Business Email Services Terms of Service" accent="Terms of Service" crumbs={[{ name: 'Terms of Service', path: '/business-email-terms-of-service/' }]} showButtons={false} />
+
   <section class="section">
     <div class="container prose terms">
-      <p><strong>SPRY WEB TECH</strong></p>
-      <h1 class="terms__title"><strong>BUSINESS EMAIL SERVICES &#8211; TERMS OF SERVICE</strong></h1>
       <p><strong>Updated:</strong> May 24th, 2026<br><strong>Company:</strong> Spry Web Tech<br><strong>Service Provider:</strong> MXRoute LLC (Email Infrastructure)</p>
       <hr />
       <p><strong>1. ACCEPTANCE OF TERMS</strong></p>
@@ -220,7 +221,5 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </BaseLayout>
 
 <style>
-  .terms__title { margin: 16px 0; font-family: var(--font-body); font-size: 1rem; font-weight: 400; line-height: 1.6; color: var(--text); }
-  .terms > :first-child { margin-top: 16px; }
-  .terms li + li { margin-top: 0; }
+  .terms { max-width: 1000px; }
 </style>

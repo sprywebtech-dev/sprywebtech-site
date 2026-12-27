@@ -47,3 +47,14 @@ const ord = (d: number) => (d % 10 === 1 && d !== 11 ? 'st' : d % 10 === 2 && d 
 export const fmtDate = (date: Date) => { const p = parts(date); return `${p.m} ${p.d}, ${p.y}`; };
 /** "May 25th, 2026" (single post meta) */
 export const fmtDateOrdinal = (date: Date) => { const p = parts(date); return `${p.m} ${p.d}${ord(p.d)}, ${p.y}`; };
+
+/** Client name for display ("Law Firm Web Design – The Blanco Law Firm" -> "The Blanco Law Firm"). */
+const CLIENT_NAMES: Record<string, string> = {
+  'dumpster-rental-website-design': 'Dumpster Rental Eldridge',
+  'rv-resort-website-design': 'St. Charles Bay RV',
+  'software-company-website-design': 'Infostream Online',
+  'speaker-and-consultant-web-design': 'Helen Mitchell',
+};
+export const clientName = (p: Project) => p.data.title.split(' – ')[1] ?? CLIENT_NAMES[p.id] ?? p.data.title;
+/** Kind of project ("Law Firm Web Design"). */
+export const projectType = (p: Project) => p.data.title.split(' – ')[0];

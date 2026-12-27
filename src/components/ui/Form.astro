@@ -29,7 +29,6 @@ interface Props {
   success?: string;
   redirect?: string;
   compact?: boolean;
-  onDark?: boolean;
   class?: string;
 }
 
@@ -44,14 +43,13 @@ const {
   success = 'Your message has been received!',
   redirect,
   compact = false,
-  onDark = false,
   class: className,
 } = Astro.props;
 const fid = (f: Field) => `${id}-${f.name}`;
 ---
 <form
   id={id}
-  class:list={['form', { 'form--compact': compact, 'form--on-dark': onDark }, className]}
+  class:list={['form', { 'form--compact': compact }, className]}
   method="post"
   action="/forms/submit/"
   data-form-name={formName}

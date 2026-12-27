@@ -18,9 +18,8 @@ const dayMonthYear = (d: Date) => new Intl.DateTimeFormat('en-GB', { timeZone: '
 >
   <div class="sitemap-header">
     <PageHeader
-      label="Explore Spry Web Tech"
       title="Sitemap"
-      subtitle="Here is a full sitemap of our website. If you still cannot find the information you are looking for, trying using the search bar."
+      subtitle="Here is a full sitemap of our website. If you still cannot find the information you are looking for, try using the search bar."
       crumbs={[{ name: 'Sitemap', path: '/sitemap/' }]}
       showButtons={false}
     />
@@ -56,7 +55,7 @@ const dayMonthYear = (d: Date) => new Intl.DateTimeFormat('en-GB', { timeZone: '
         </div>
       </div>
 
-      <aside class="sitemap__aside">
+      <aside class="sitemap__aside glass">
         <div class="site-search">
           <h3 class="site-search__title">Search Our Site</h3>
           <form class="site-search__form" role="search" method="get" action="https://www.google.com/search" target="_blank">
@@ -72,48 +71,18 @@ const dayMonthYear = (d: Date) => new Intl.DateTimeFormat('en-GB', { timeZone: '
 </BaseLayout>
 
 <style>
-  /* Shorter header with a smaller subtitle than the service pages */
-  .sitemap-header :global(.page-header__inner) { min-height: 300px; }
-  .sitemap-header :global(.page-header__subtitle) { font-size: 1.2rem; line-height: 1.4; }
-
-  .sitemap { display: grid; grid-template-columns: calc(65.9% - 16px) calc(34.1% - 16px); gap: 32px; align-items: start; }
-  .sitemap__lists { min-width: 0; }
-  .sitemap h2 { margin: 0.83em 0; }
-  .sitemap h3 { margin: 1em 0; }
-  .sitemap ul { margin: 16px 0; padding-left: 40px; }
-
-  .sitemap__aside { position: sticky; top: 100px; }
-  .site-search__title { font-size: var(--fs-h3); }
-  .site-search__form {
-    display: flex;
-    margin-top: 0;
-    border: 1px solid #e7e5e4;
-    border-radius: 4px;
-    background: var(--white);
-    overflow: hidden;
-  }
-  .site-search__button {
-    display: flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 52px;
-    height: 52px;
-    padding: 0;
-    border: 0;
-    background: var(--blue);
-    color: var(--white);
-  }
-  .site-search__field { flex: 1; min-width: 0; padding: 0 16px; border: 0; background: none; }
+  .sitemap { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--gap); align-items: start; }
+  .sitemap__group { padding-bottom: 44px; }
+  .sitemap h2 { margin-bottom: 22px; font-size: 2.2rem; }
+  .sitemap h3 { margin: 26px 0 10px; font-size: 1.3rem; }
+  .sitemap ul { margin: 12px 0; padding-left: 20px; }
+  .sitemap li { padding-block: 3px; }
+  .sitemap__aside { position: sticky; top: 120px; padding: 28px; }
+  .site-search__title { margin-top: 0 !important; }
+  .site-search__form { display: flex; border: 1px solid var(--line-strong); border-radius: 999px; background: rgba(5, 9, 20, 0.55); overflow: hidden; }
+  .site-search__form:focus-within { border-color: var(--sky); }
+  .site-search__button { display: grid; flex: none; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; background: none; color: var(--sky); }
+  .site-search__field { flex: 1; min-width: 0; padding: 0 16px 0 0; border: 0; background: none; }
   .site-search__field:focus { outline: none; }
-  .site-search__form:focus-within { border-color: var(--blue); }
-
-  @media (max-width: 1119px) {
-    .sitemap { grid-template-columns: minmax(0, 1fr); }
-    .sitemap__aside { position: static; }
-  }
-  @media (max-width: 479px) {
-    .sitemap-header :global(.page-header__title) { font-size: 32px; }
-    .sitemap-header :global(.page-header__subtitle) { font-size: 24px; }
-  }
+  @media (max-width: 1023px) { .sitemap { grid-template-columns: minmax(0, 1fr); } .sitemap__aside { position: static; order: -1; } }
 </style>

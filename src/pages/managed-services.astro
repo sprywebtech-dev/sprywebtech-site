@@ -9,6 +9,7 @@ import ServiceBenefits from '../components/service/ServiceBenefits.astro';
 import ServiceContact from '../components/service/ServiceContact.astro';
 import { faqs } from '../data/faqs';
 import { serviceSchema, faqSchema, breadcrumbSchema } from '../lib/schema';
+import art from '../assets/images/art/managed.webp';
 import introImage from '../assets/images/pages/managed-website-services_rsz.jpg';
 import teamImage from '../assets/images/pages/website-team-working_cropped_rsz.jpg';
 
@@ -19,16 +20,16 @@ const schema = [
 ];
 
 const features = [
-  { title: 'Professional Service', text: 'Our experienced full-spectrum staff can hanlde all your website needs.' },
+  { title: 'Professional Service', text: 'Our experienced full-spectrum staff can handle all your website needs.' },
   { title: 'Predictable Costs', text: 'Avoid unexpected costs. Our flat rates keep your budget in check.' },
   { title: 'Cut Training Expenses', text: 'Our expert staff keeps up with the constant changing web landscape.' },
-  { title: 'Security & Maintenance', text: 'Even when your team goes home for the day, out team is still working for you.' },
+  { title: 'Security & Maintenance', text: 'Even when your team goes home for the day, our team is still working for you.' },
 ];
 
 const services = [
   { title: 'Critical Infrastructure Updates', text: 'We manage server and website software to ensure a fast, secure, and reliable experience for your site visitors.' },
-  { title: 'Website Support', text: 'We are avaialbe to provide support, feedback, and website consultation to ensure your next big idea is successful.' },
-  { title: 'Cyber Security', text: 'We take website security seriously by taking a proactive approach. We monitor every aspect of your website to ensure it is secure and save for your customers.' },
+  { title: 'Website Support', text: 'We are available to provide support, feedback, and website consultation to ensure your next big idea is successful.' },
+  { title: 'Cyber Security', text: 'We take website security seriously by taking a proactive approach. We monitor every aspect of your website to ensure it is secure and safe for your customers.' },
   { title: 'Daily Backups', text: 'We make a daily backup of your website, database, and all related files. This is just another proactive security step we take.' },
   { title: 'Content Updates', text: 'Need to add a banner? Having a sale and need to setup a coupon? Need us to add another blog post? We are here to help.' },
   { title: 'Google Cloud Hosting', text: 'Hosting matters. We use Google cloud servers to ensure your website is fast, secure and search engine friendly.' },
@@ -40,11 +41,10 @@ const services = [
   schema={schema}
 >
   <PageHeader
-    label="Services"
     title="Managed Services"
     subtitle="Why hire dedicated IT staff? We can be your entire IT team for a fraction of the cost."
-    buttonText="Schedulat A Free Consultation"
     crumbs={[{ name: 'Managed Services', path: '/managed-services/' }]}
+    image={art}
   />
 
   <ServiceIntro
@@ -64,23 +64,22 @@ const services = [
   </ServiceIntro>
 
   <ServiceWhy
-    heading="Why our website managment services?"
+    heading="Why our website management services?"
     image={teamImage}
     alt="Team of people working at computers in an office."
     text="First and foremost, it provides access to a team of experts with specialized skills and up-to-date knowledge in website development, security, and optimization. This eliminates the need for in-house training or the constant hiring of new talent, leading to cost savings in the long run. Furthermore, outsourcing allows businesses to scale their operations flexibly, availing services only when necessary rather than maintaining a full-time team. This model leads to operational efficiency as resources can be channeled to core business functions without being spread thin. Additionally, an outsourced team often operates across various time zones, ensuring round-the-clock website monitoring, timely updates, and swift issue resolution. In essence, outsourcing a website management team can drive both cost-effectiveness and operational excellence, while ensuring a website's peak performance and security."
   />
 
   <ServiceBenefits
-    large
     heading="Cutting-edge service<br />that drive performance"
     text="If your website upkeep is draining resources rather than optimizing them, we can get you back on track. Our website management services will save you money and reduce worry. Plus, every website we develop will include this service for free for one year."
   >
     <ul class="managed-list">
       {services.map((s) => (
-        <li>
+        <li data-reveal="up">
           <Icon name="dot-circle" size={20} />
           <div>
-            <h4 class="managed-list__title">{s.title}</h4>
+            <h3 class="managed-list__title">{s.title}</h3>
             <p>{s.text}</p>
           </div>
         </li>
@@ -94,13 +93,10 @@ const services = [
 </BaseLayout>
 
 <style>
-  .managed-list { display: flex; flex-direction: column; gap: 31px; margin: 0 -30px; padding: 0; list-style: none; }
-  .managed-list li { display: flex; align-items: flex-start; gap: 8px; }
-  .managed-list :global(.icon) { flex: none; margin-top: 7px; color: var(--blue); }
-  .managed-list__title { font-size: 25px; line-height: 1.2; }
-  .managed-list p { margin: 0; font-size: 14px; font-weight: 500; }
-
-  @media (max-width: 767px) {
-    .managed-list { margin-inline: 0; }
-  }
+  .managed-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+  .managed-list li { display: flex; align-items: flex-start; gap: 18px; padding: 26px 0; border-top: 1px solid var(--line); }
+  .managed-list li:last-child { border-bottom: 1px solid var(--line); }
+  .managed-list :global(.icon) { flex: none; margin-top: 5px; color: var(--sky); }
+  .managed-list__title { margin-bottom: 8px; font-size: 1.5rem; }
+  .managed-list p { margin: 0; }
 </style>

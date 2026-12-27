@@ -1,0 +1,18 @@
+---
+/** Category filter pills shown on the blog and category pages. */
+import { getPosts } from '../../lib/content';
+interface Props { current?: string }
+const { current } = Astro.props;
+const cats = new Map<string, string>();
+(await getPosts()).forEach((p) => p.data.categories.forEach((c) => cats.set(c.slug, c.name)));
+---
+<nav class="cats fade-in" aria-label="Article categories">
+  <a class:list={['chip', { 'chip--solid': !current }]} href="/blog/" aria-current={!current ? 'page' : undefined}>All</a>
+  {[...cats].map(([slug, name]) => <a class:list={['chip', { 'chip--solid': slug === current }]} href={`/category/${slug}/`} aria-current={slug === current ? 'page' : undefined}>{name}</a>)}
+</nav>
+
+<style>
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cats a { padding: 9px 17px; font-size: 0.88rem; text-decoration: none; transition: border-color 0.3s; }
+  .cats a:hover { border-color: var(--sky); }
+</style>

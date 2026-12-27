@@ -1,5 +1,5 @@
 ---
-/** "Why choose us" section: photo left, heading and a paragraph right. */
+/** "Why choose us" section: heading and a paragraph over a full-width photo. */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
@@ -13,23 +13,24 @@ interface Props {
 const { heading, headingLevel: Heading = 'h3', text, image, alt } = Astro.props;
 ---
 <section class="section">
-  <div class="container why">
-    <div class="why__media" data-reveal="left">
-      <Image src={image} alt={alt} widths={[400, image.width]} sizes={`(max-width: ${image.width}px) 100vw, ${image.width}px`} loading="lazy" />
+  <div class="container"><div class="why">
+    <div class="why__media">
+      <div class="duo"><Image src={image} alt={alt} widths={[400, image.width]} sizes="100vw" loading="lazy" /></div>
     </div>
     <div class="why__body">
-      <Heading>{heading}</Heading>
-      <div>{text}</div>
+      <Heading class="why__title" data-split>{heading}</Heading>
+      <div data-reveal="up">{text}</div>
     </div>
-  </div>
+  </div></div>
 </section>
 
 <style>
-  .why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
-  .why__media :global(img) { width: auto; max-width: 100%; }
-  .why__body { display: flex; flex-direction: column; justify-content: center; gap: 20px; }
-
-  @media (max-width: 1119px) {
-    .why { grid-template-columns: minmax(0, 1fr); }
-  }
+  .why { position: relative; display: grid; align-items: end; min-height: 640px; padding: clamp(24px, 4vw, 60px); border-radius: var(--radius); overflow: hidden; isolation: isolate; }
+  .why__media { position: absolute; inset: 0; z-index: -1; }
+  .why__media .duo { height: 100%; }
+  .why__media .duo::after { background: linear-gradient(90deg, rgba(5, 7, 15, 0.94) 20%, rgba(5, 7, 15, 0.45)); }
+  .why__media .duo:hover::before, .why__media .duo:hover::after { opacity: 1; }
+  .why__body { display: flex; flex-direction: column; gap: 24px; max-width: 780px; }
+  .why__title { font-size: var(--fs-h2); }
+  @media (max-width: 767px) { .why__media .duo::after { background: rgba(5, 7, 15, 0.82); } }
 </style>

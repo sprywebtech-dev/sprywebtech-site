@@ -5,10 +5,18 @@ import Icon from '../ui/Icon.astro';
 interface Props { title: string; text: string }
 const { title, text } = Astro.props;
 ---
-<div class="icon-box feature-box">
+<div class="feature-box" data-reveal="up">
   <Icon name="check-circle" size={24} />
   <div>
-    <p class="icon-box__title">{title}</p>
-    <div>{text}</div>
+    <p class="feature-box__title">{title}</p>
+    <div class="feature-box__text">{text}</div>
   </div>
 </div>
+
+<style>
+  .feature-box { height: 100%; padding: 26px; border: 1px solid var(--line); border-radius: var(--radius-md); background: linear-gradient(170deg, rgba(130, 175, 255, 0.08), rgba(130, 175, 255, 0.02)); transition: border-color 0.4s; }
+  .feature-box:hover { border-color: rgba(56, 182, 255, 0.55); }
+  .feature-box > :global(.icon) { width: 26px; height: 26px; margin-bottom: 18px; color: var(--sky); }
+  .feature-box__title { margin: 0 0 8px; font-family: var(--font-heading); font-size: 1.28rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; color: var(--text); }
+  .feature-box__text { font-size: 0.98rem; line-height: 1.6; }
+</style>

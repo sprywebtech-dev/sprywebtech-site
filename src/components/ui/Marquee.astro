@@ -1,0 +1,22 @@
+---
+/** Endless scrolling row of words. The second copy is hidden from screen readers. */
+interface Props { items: string[]; serif?: boolean; reverse?: boolean; seconds?: number; class?: string }
+const { items, serif = false, reverse = false, seconds = 40, class: className } = Astro.props;
+---
+<div class:list={['marquee', { 'marquee--serif': serif, 'marquee--reverse': reverse }, className]} style={`--t: ${seconds}s`}>
+  {[0, 1].map((n) => (
+    <ul class="marquee__row" aria-hidden={n ? 'true' : undefined}>
+      {items.map((t) => <li>{t}<span aria-hidden="true">✦</span></li>)}
+    </ul>
+  ))}
+</div>
+
+<style>
+  .marquee { display: flex; overflow: hidden; user-select: none; }
+  .marquee__row { display: flex; flex: none; min-width: 100%; justify-content: space-around; margin: 0; padding: 0; list-style: none; animation: marquee var(--t) linear infinite; }
+  .marquee--reverse .marquee__row { animation-direction: reverse; }
+  .marquee li { display: flex; align-items: center; white-space: nowrap; }
+  .marquee li span { margin-inline: 0.9em; font-size: 0.5em; }
+  .marquee--serif { font-family: var(--font-serif); font-style: italic; }
+  @keyframes marquee { to { transform: translateX(-100%); } }
+</style>

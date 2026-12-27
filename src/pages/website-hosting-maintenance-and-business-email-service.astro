@@ -1,13 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
 ---
 <BaseLayout
   title="Website Hosting, Maintenance, and Business Email Terms of Service. - Quad Cities Affordable Web Design"
   description="Terms of service for Spry Web Tech WordPress hosting, website maintenance and business email services."
 >
+  <PageHeader title="Website Hosting, Maintenance, and Business Email Terms of Service" accent="Terms of Service" crumbs={[{ name: 'Terms of Service', path: '/website-hosting-maintenance-and-business-email-service/' }]} showButtons={false} />
+
   <section class="section">
     <div class="container prose terms">
-      <h1 class="sr-only">Website Hosting, Maintenance, and Business Email Terms of Service</h1>
       <p>Spry Web Tech Hosting, Maintenance, and Business Email Services outline, terms, and details. </p>
       <p>Updated: <strong>May 24th, 2026</strong></p>
       <p><strong>1. PARTIES AND SERVICES</strong></p>
@@ -259,6 +261,5 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </BaseLayout>
 
 <style>
-  .terms > :first-child { margin-top: 16px; }
-  .terms li + li { margin-top: 0; }
+  .terms { max-width: 1000px; }
 </style>

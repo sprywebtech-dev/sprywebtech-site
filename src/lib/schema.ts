@@ -132,3 +132,24 @@ export function articleSchema(p: { title: string; description?: string; path: st
     inLanguage: 'en-US',
   };
 }
+
+/** A page that lists projects. Only pass projects that are visible on the page. */
+export function projectCollectionSchema(opts: { name: string; description: string; path: string; projects: { name: string; path: string }[] }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${abs(opts.path)}#webpage`,
+    name: opts.name,
+    description: opts.description,
+    url: abs(opts.path),
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': BUSINESS_ID },
+    breadcrumb: { '@id': `${abs(opts.path)}#breadcrumb` },
+    inLanguage: 'en-US',
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: opts.projects.length,
+      itemListElement: opts.projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(p.path) })),
+    },
+  };
+}

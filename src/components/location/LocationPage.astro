@@ -11,6 +11,7 @@ import Faq from '../sections/Faq.astro';
 import MediaSplit from './MediaSplit.astro';
 import RichText from './RichText.astro';
 import CtaIntro from './CtaIntro.astro';
+import bridge from '../../assets/images/locations/government-bridge-quad-cities.webp';
 import { locations } from '../../data/locations';
 import { cities, services, business } from '../../data/site';
 import { serviceSchema, faqSchema, breadcrumbSchema, cityPlace, BUSINESS_ID, abs } from '../../lib/schema';
@@ -64,10 +65,12 @@ const schema = [
 ---
 <BaseLayout title={loc.title} description={loc.description} schema={schema}>
   <PageHeader
-    label="Service Area"
     title={loc.h1}
     subtitle={loc.subtitle}
     crumbs={[{ name: 'Service Areas', path: '/service-areas/' }, { name: `${city.name}, ${city.state}`, path }]}
+    image={bridge}
+    accent={`${city.name},`}
+    duotone
   />
 
   <MediaSplit heading={loc.intro.heading} html={loc.intro.html} image={loc.intro.image} textWidth={60.49} eager />
@@ -76,17 +79,17 @@ const schema = [
 
   {loc.sections.map((sec) => (
     <section class="section">
-      <div class="container">
+      <div class="container location__row">
         <h2 class="location__title">{sec.heading}</h2>
-        <RichText html={sec.html} />
+        <RichText html={sec.html} class="location__body" />
       </div>
     </section>
   ))}
 
   <section class="section">
-    <div class="container">
+    <div class="container location__row">
       <h2 class="location__title">{loc.approach.heading}</h2>
-      <RichText>
+      <RichText class="location__body">
         <Fragment set:html={loc.approach.html} />
         <p><strong>Location:</strong> {city.name === 'Le Claire' ? `${business.name} is based right here in ${business.address.addressLocality}, Iowa.` : `${business.name} is based in ${business.address.addressLocality}, Iowa, ${loc.driveTime.replace(' from our LeClaire office', '').toLowerCase()} from ${city.name}.`} We meet with {city.name} clients in person or online.</p>
         <h3>Also Serving Nearby Communities</h3>
@@ -109,16 +112,16 @@ const schema = [
 </BaseLayout>
 
 <style>
-  .location__title { margin-bottom: 30px; font-size: var(--fs-h2); }
-  /* Nearby-city pills. Prefixed with .rich-text to outrank RichText's own list and link styles. */
-  :global(.rich-text) .nearby { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 0; padding: 0; list-style: none; }
-  :global(.rich-text) .nearby a {
-    display: inline-block;
-    padding: 8px 14px;
-    border-radius: 999px;
-    background: #e6f2ff;
-    font-weight: 500;
-    text-decoration: none;
+  /* Heading stays in view on the left while its text scrolls on the right. */
+  .location__row { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); gap: 28px var(--gap); align-items: start; }
+  .location__title { position: sticky; top: 130px; font-size: clamp(1.9rem, 1.3rem + 2vw, 3.1rem); }
+  @media (max-width: 1023px) {
+    .location__row { grid-template-columns: minmax(0, 1fr); }
+    .location__title { position: static; }
   }
-  :global(.rich-text) .nearby a:hover { text-decoration: underline; }
+  /* Nearby-city pills. */
+  :global(.prose) .nearby { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  :global(.prose) .nearby li { margin: 0; }
+  :global(.prose) .nearby a { display: inline-block; padding: 10px 18px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text); font-weight: 600; text-decoration: none; transition: background-color 0.3s, border-color 0.3s; }
+  :global(.prose) .nearby a:hover { background: var(--blue); border-color: var(--blue); }
 </style>

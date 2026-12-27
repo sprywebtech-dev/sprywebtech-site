@@ -8,6 +8,7 @@ import ServiceBenefits from '../components/service/ServiceBenefits.astro';
 import ServiceContact from '../components/service/ServiceContact.astro';
 import { faqs } from '../data/faqs';
 import { serviceSchema, faqSchema, breadcrumbSchema } from '../lib/schema';
+import art from '../assets/images/art/hosting.webp';
 import introImage from '../assets/images/pages/cloud-hosting-servers_rsz.jpg';
 import teamImage from '../assets/images/pages/cloud-hosting-team_rsz.jpg';
 
@@ -38,11 +39,10 @@ const benefits = [
   schema={schema}
 >
   <PageHeader
-    label="Services"
     title="Fast Cloud Hosting"
     subtitle="An efficient and secure cloud-based infrastructure for optimal website performance."
-    buttonText="Schedulat A Free Consultation"
     crumbs={[{ name: 'Fast Cloud Hosting', path: '/fast-cloud-hosting/' }]}
+    image={art}
   />
 
   <ServiceIntro
@@ -61,14 +61,13 @@ const benefits = [
   </ServiceIntro>
 
   <ServiceWhy
-    heading="Why our cloud hoting services?"
+    heading="Why our cloud hosting services?"
     image={teamImage}
     alt="Team working on cloud hosting."
     text="Our hosting services offer a reliable and scalable solution for businesses seeking to optimize their online presence. With a focus on delivering exceptional performance and uninterrupted accessibility, our cloud hosting platform ensures seamless user experiences for your website visitors. Our team of experienced professionals is dedicated to providing robust security measures, regular backups, and 24/7 technical support, ensuring the protection of your digital assets and peace of mind. By choosing our hosting services, you gain access to a flexible and cost-effective solution that can easily accommodate your growing business needs, eliminating the hassle of managing your own hardware. Trust in our expertise and commitment to customer satisfaction as we empower your business with a superior hosting solution that enhances your online visibility and drives long-term success."
   />
 
   <ServiceBenefits
-    large
     heading="Cloud Hosting Services To Elevate Performance"
     text="With a focus on advanced security measures, flexible scalability, and expert technical support, we provide a premium hosting experience that empowers your online presence to reach new heights. Trust in our industry-leading expertise and cutting-edge cloud infrastructure as we elevate your website's performance and drive sustained success in the digital realm."
     features={benefits}

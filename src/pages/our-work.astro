@@ -3,18 +3,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/sections/PageHeader.astro';
 import ProjectCard from '../components/cards/ProjectCard.astro';
 import { getProjects } from '../lib/content';
+import { breadcrumbSchema, projectCollectionSchema } from '../lib/schema';
 
 const projects = await getProjects();
+const description = 'Browse website design projects by Spry Web Tech for contractors, manufacturers, restaurants, medical practices, nonprofits and more.';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Our Work', path: '/our-work/' }];
+const schema = [
+  projectCollectionSchema({ name: 'Our Work: Website Design Portfolio', description, path: '/our-work/', projects: projects.map((p) => ({ name: p.data.title, path: `/project-portfolio/${p.id}/` })) }),
+  breadcrumbSchema(crumbs),
+];
 ---
 <BaseLayout
   title="Our Work: Website Design Portfolio | Spry Web Tech"
-  description="Browse website design projects by Spry Web Tech for contractors, manufacturers, restaurants, medical practices, nonprofits and more."
+  description={description}
+  schema={schema}
 >
   <PageHeader
-    label="Services"
     title="Our Work"
     subtitle="We develop professional websites that are fast, accessible, and secure. Your business deserves the best."
-    buttonText="Schedulat A Free Consultation"
     crumbs={[{ name: 'Our Work', path: '/our-work/' }]}
   />
 
@@ -23,20 +29,16 @@ const projects = await getProjects();
       <h2 class="work__title">Our Recent Projects</h2>
       <p class="work__note">We do design and development in-house and for other agencies so footer credits may vary.</p>
       <div class="grid grid--3 work__grid">
-        {projects.map((p, i) => <ProjectCard project={p} eager={i < 3} />)}
+        {projects.map((p, i) => <ProjectCard project={p} eager={i < 3} sizes={i % 5 === 0 ? '(max-width: 767px) 100vw, 900px' : undefined} />)}
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .work__title { margin-bottom: 10px; }
-  .work__note { margin: 0 0 50px; }
-  .work__grid { gap: 20px; }
-  .work__grid :global(.project-card) { border: 0; box-shadow: 0 0 10px 2px rgba(0, 0, 0, 0.145); }
-
-  /* The original drops straight from three columns to one on tablets. */
-  @media (max-width: 1023px) {
-    .work__grid { grid-template-columns: minmax(0, 1fr); }
-  }
+  .work__title { margin-bottom: 18px; }
+  .work__note { max-width: 620px; margin: 0 0 50px; }
+  .work__grid :global(.project-card:nth-child(5n + 1)) { grid-column: span 2; }
+  .work__grid :global(.project-card:nth-child(5n + 1) img) { aspect-ratio: 2 / 1; object-position: top; }
+  @media (max-width: 767px) { .work__grid :global(.project-card:nth-child(5n + 1)) { grid-column: auto; } .work__grid :global(.project-card img) { aspect-ratio: 16 / 9; } }
 </style>

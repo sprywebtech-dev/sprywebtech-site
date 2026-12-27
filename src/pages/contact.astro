@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/sections/PageHeader.astro';
+import orb from '../assets/images/art/orb.webp';
 import ContactBlock from '../components/sections/ContactBlock.astro';
 ---
 <BaseLayout
@@ -8,11 +9,10 @@ import ContactBlock from '../components/sections/ContactBlock.astro';
   description="Contact Spry Web Tech in LeClaire, Iowa for web design, SEO and hosting in the Quad Cities. Call (563) 279-4361 or schedule a free consultation."
 >
   <PageHeader
-    label="Let's Get Started"
     title="Contact"
     subtitle="Call or click to get started. Let us know how we can help, and we'll reply with a free quote.  (563) 279-4361"
-    buttonText="Schedulat A Free Consultation"
     crumbs={[{ name: 'Contact', path: '/contact/' }]}
+    image={orb}
   />
 
   <section class="section">

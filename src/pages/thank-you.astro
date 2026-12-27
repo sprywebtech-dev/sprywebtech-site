@@ -4,12 +4,15 @@
  * Also usable as a conversion URL in Google Ads / Analytics. Kept out of search and the sitemap.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Smoke from '../components/ui/Smoke.astro';
+import SplitTitle from '../components/ui/SplitTitle.astro';
 import { business } from '../data/site';
 ---
 <BaseLayout title="Thank You - Quad Cities Affordable Web Design" robots="noindex, follow" shortPage>
-  <section class="section section--lg">
+  <section class="standalone">
+    <Smoke />
     <div class="container thanks">
-      <h1>Thank You!</h1>
+      <h1><SplitTitle text="Thank You!" /></h1>
       <p>Your message has been received. We'll get back to you shortly.</p>
       <p>Need us sooner? Call <a href={`tel:${business.telephone}`}>{business.telephoneDisplay}</a> or email <a href={`mailto:${business.email}`}>{business.email}</a>.</p>
       <a class="btn btn--primary" href="/">Back to Home</a>
@@ -18,7 +21,8 @@ import { business } from '../data/site';
 </BaseLayout>
 
 <style>
-  .thanks { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
-  .thanks h1 { margin-bottom: 12px; }
-  .thanks .btn { margin-top: 16px; }
+  .standalone { position: relative; isolation: isolate; }
+  .thanks { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; min-height: 78vh; padding-block: calc(var(--header-h) + 60px) 60px; font-size: 1.2rem; }
+  .thanks h1 { margin-bottom: 18px; }
+  .thanks .btn { margin-top: 22px; }
 </style>

@@ -8,6 +8,7 @@ import ServiceBenefits from '../components/service/ServiceBenefits.astro';
 import ServiceContact from '../components/service/ServiceContact.astro';
 import { faqs } from '../data/faqs';
 import { serviceSchema, faqSchema, breadcrumbSchema } from '../lib/schema';
+import art from '../assets/images/art/marketing.webp';
 import introImage from '../assets/images/pages/internet-marketing_rsz.jpg';
 import teamImage from '../assets/images/pages/internet-marketing-team_rsz.jpg';
 
@@ -39,11 +40,10 @@ const benefits = [
   schema={schema}
 >
   <PageHeader
-    label="Services"
     title="Website Marketing"
     subtitle="A comprehensive and effective marketing strategy can turn your website into a money-making machine."
-    buttonText="Schedulat A Free Consultation"
     crumbs={[{ name: 'Website Marketing', path: '/website-marketing/' }]}
+    image={art}
   />
 
   <ServiceIntro
@@ -69,7 +69,6 @@ const benefits = [
   />
 
   <ServiceBenefits
-    large
     heading="Results Driven Marketing Strategies that Work"
     text="If your website upkeep is draining resources rather than optimizing them, we can get you back on track. Our website management services will save you money and reduce worry. Plus, every website we develop will include this service for free for one year."
     features={benefits}

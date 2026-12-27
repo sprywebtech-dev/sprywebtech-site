@@ -2,298 +2,552 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/ui/Icon.astro';
-import Form from '../components/ui/Form.astro';
 import GoogleRating from '../components/ui/GoogleRating.astro';
-import ProjectCard from '../components/cards/ProjectCard.astro';
-import PostCard from '../components/cards/PostCard.astro';
+import Marquee from '../components/ui/Marquee.astro';
+import Smoke from '../components/ui/Smoke.astro';
+import SplitTitle from '../components/ui/SplitTitle.astro';
 import ContactBlock from '../components/sections/ContactBlock.astro';
 import GoogleReviews from '../components/sections/GoogleReviews.astro';
-import { business } from '../data/site';
-import { quickQuoteFields } from '../data/forms';
-import { getProjects, getPosts } from '../lib/content';
+import { business, cities } from '../data/site';
+import { googleReviews } from '../data/reviews';
+import { getProjects, getPosts, clientName, projectType, cardExcerpt, fmtDate } from '../lib/content';
 
-import heroBg from '../assets/images/backgrounds/background-screen-shot.webp';
-import linesBg from '../assets/images/backgrounds/lines-shapes-background.webp';
-import dotsArt from '../assets/images/icons/svgexport-1.svg';
+import heroArt from '../assets/images/art/hero.webp';
+import orbArt from '../assets/images/art/orb.webp';
+import webArt from '../assets/images/art/webdesign.webp';
+import seoArt from '../assets/images/art/seo.webp';
+import managedArt from '../assets/images/art/managed.webp';
+import marketingArt from '../assets/images/art/marketing.webp';
+import appsArt from '../assets/images/art/apps.webp';
+import hostingArt from '../assets/images/art/hosting.webp';
 import book from '../assets/images/site/local-seo-book-sprywebtech.png';
-import costIcon from '../assets/images/icons/Cost-effectiveness.svg';
-import innovativeIcon from '../assets/images/icons/Innovative.svg';
-import industryIcon from '../assets/images/icons/Industry.svg';
-import scaleIcon from '../assets/images/icons/Scalability.svg';
-import webDevIcon from '../assets/images/icons/web-development.svg';
-import seoIcon from '../assets/images/icons/search-engine-optimization.svg';
-import managedIcon from '../assets/images/icons/managed-solutions.svg';
-import consultingIcon from '../assets/images/icons/consulting.svg';
-import securityIcon from '../assets/images/icons/website-security.svg';
-import cloudIcon from '../assets/images/icons/cloud-computing.svg';
-import star from '../assets/images/icons/star.svg';
+import badge from '../assets/images/site/vob_rsz.webp';
+import family from '../assets/images/pages/morris-family-hawaii.jpg';
+import bridge from '../assets/images/locations/government-bridge-quad-cities.webp';
 
-const projects = await getProjects(6);
-const posts = await getPosts(3);
-
-const stats = [
-  ['Veteran Owned', 'Veteran owned small business'],
-  ['Since 2015', 'Serving the Quad Cities'],
-  ['280+', 'Global Projects Completed'],
-  ['100s', 'Happy Customers Locally and Globally'],
-];
+const projects = await getProjects();
+const featured = projects.slice(0, 4);
+const more = projects.slice(4);
+const posts = await getPosts(5);
+const [lead, ...rest] = posts;
 
 const values = [
-  { icon: costIcon, alt: 'Coin with arrow pointing down. Represents driving down costs.', title: 'Cost<br />Effective', text: 'Custom designed web marketing solutions to help you meet your business goals' },
-  { icon: innovativeIcon, alt: 'Head with Lightbulb', title: 'Innovative Technologies', text: 'Utilizing the latest marketing strategies to increase conversions.' },
-  { icon: industryIcon, alt: 'Head with a book.', title: 'Industry Expertise', text: 'We put your business in front of customers that ready to buy.' },
-  { icon: scaleIcon, alt: 'Geomectric Shapes.', title: 'Strategic Scalability', text: 'We conider room for growth and build solutions that will grow with your goals.' },
+  { title: 'Cost Effective', text: 'Custom designed web marketing solutions to help you meet your business goals.' },
+  { title: 'Innovative Technologies', text: 'Utilizing the latest marketing strategies to increase conversions.' },
+  { title: 'Industry Expertise', text: 'We put your business in front of customers that are ready to buy.' },
+  { title: 'Strategic Scalability', text: 'We consider room for growth and build solutions that will grow with your goals.' },
 ];
 
 const services = [
-  { icon: webDevIcon, alt: 'Website Design Icon', title: 'Website Design', text: 'Comprehensive web design solutions with a focus on user experience and converting visitors into paying customers', href: '/quad-cities-web-design/', link: 'Website Design' },
-  { icon: seoIcon, alt: 'Global SEO Icon', title: 'SEO', text: 'Search engine optimization strategies that work and that are guaranteed. Let our experience increase your rankings.', href: '/search-engine-optimization/', link: 'Search Engine Optimization' },
-  { icon: managedIcon, alt: 'Managed Services Icon', title: 'Managed Services', text: 'Free up your internal resources to focus on your business by letting us handle your website security, tasks, and upkeep', href: '/managed-services/', link: 'Managed Services' },
-  { icon: consultingIcon, alt: 'Website Marketing Icon', title: 'Website Marketing', text: 'Driving qualified traffic to your website is paramount for success. We have over 15+ years of experiences of internet marketing.', href: '/website-marketing/', link: 'Website Marketing' },
-  { icon: securityIcon, alt: 'Aplication Development Icon', title: 'Application Development', text: 'Responsive applications that connect your business with your target customers no matter what device they use.', href: '/application-development/', link: 'App Development' },
-  { icon: cloudIcon, alt: 'Cloud Hosting Icon', title: 'Cloud Hosting', text: 'We develop and host all applications and website projects on Oracle Cloud servers for speed, security, and reliability.', href: '/fast-cloud-hosting/', link: 'Cloud Hosting' },
+  { art: webArt, title: 'Website Design', tags: ['UX', 'WordPress', 'E-commerce'], text: 'Comprehensive web design solutions with a focus on user experience and converting visitors into paying customers.', href: '/quad-cities-web-design/', link: 'Website Design' },
+  { art: seoArt, title: 'SEO', tags: ['Local SEO', 'On-page', 'AI search'], text: 'Search engine optimization strategies that work and that are guaranteed. Let our experience increase your rankings.', href: '/search-engine-optimization/', link: 'Search Engine Optimization' },
+  { art: managedArt, title: 'Managed Services', tags: ['Updates', 'Security', 'Backups'], text: 'Free up your internal resources to focus on your business by letting us handle your website security, tasks, and upkeep.', href: '/managed-services/', link: 'Managed Services' },
+  { art: marketingArt, title: 'Website Marketing', tags: ['Traffic', 'Social', 'Reporting'], text: 'Driving qualified traffic to your website is paramount for success. We have over 15+ years of experience in internet marketing.', href: '/website-marketing/', link: 'Website Marketing' },
+  { art: appsArt, title: 'Application Development', tags: ['Responsive', 'Custom'], text: 'Responsive applications that connect your business with your target customers no matter what device they use.', href: '/application-development/', link: 'App Development' },
+  { art: hostingArt, title: 'Cloud Hosting', tags: ['Fast', 'Secure', 'Reliable'], text: 'We develop and host all applications and website projects on Oracle Cloud servers for speed, security, and reliability.', href: '/fast-cloud-hosting/', link: 'Cloud Hosting' },
 ];
+
+const process = [
+  { icon: 'comment', title: 'Discover', text: 'We schedule a call at your convenience, then hold a discovery and consulting meeting to learn your goals, audience and budget.', tags: 'Call · Consultation' },
+  { icon: 'folder-open', title: 'Propose', text: 'You get a clear proposal that spells out what we will build, what it costs and what happens when.', tags: 'Scope · Quote' },
+  { icon: 'pen', title: 'Design', text: 'We design around your visitors: easy navigation, a strong first impression and a clear path to contacting you.', tags: 'Layout · Content' },
+  { icon: 'code', title: 'Build & optimize', text: 'We build it fast, mobile-friendly, accessible and secure, with search engine best practices in place from the start.', tags: 'Development · SEO' },
+  { icon: 'check-circle', title: 'Launch & support', text: 'We take your site live, then keep it updated, backed up and secure so you can focus on your business.', tags: 'Hosting · Maintenance' },
+] as const;
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <BaseLayout
   title="Quad Cities Web Design & Development | Spry Web Tech"
   description="Custom WordPress development, SEO, and high-performance websites for businesses in the Quad Cities. Let's grow your business online."
 >
   <!-- Hero -->
-  <section class="hero bg-photo" style={`--bg-image: url("${heroBg.src}"); --tint: var(--navy-deep)`}>
-    <div class="container hero__inner">
+  <section class="hero" data-hero>
+    <Smoke />
+    <div class="hero__inner">
       <div class="hero__copy">
-        <h1 class="hero__title">Quad Cities Affordable Website Services</h1>
-        <h2 class="hero__subtitle">SEO | Design | Marketing | Hosting</h2>
-        <p class="hero__text">Serving the Quad Cities and Clients Globally since 2015</p>
-        <div class="hero__actions">
-          <a class="btn btn--white" href={business.consultationUrl} target="_blank" rel="noopener">Schedule A Free Consultation<Icon name="calendar" /></a>
-          <a class="btn btn--sky" href="/services/">Our Services<Icon name="arrow-right" /></a>
+        <h1 class="hero__title"><SplitTitle text="Quad Cities Affordable Website Services" accent="Website Services" /></h1>
+        <p class="hero__subtitle fade-in" style="--d: 0.4s">SEO | Design | Marketing | Hosting</p>
+        <p class="hero__text fade-in" style="--d: 0.45s">Serving the Quad Cities and clients globally since 2015 with websites that are fast, secure and built to turn visitors into customers.</p>
+        <div class="hero__actions fade-in" style="--d: 0.55s">
+          <a class="btn btn--primary" href={business.consultationUrl}>Schedule A Free Consultation<Icon name="arrow-up-right" /></a>
+          <a class="btn btn--ghost" href="/services/">Our Services</a>
         </div>
-        <GoogleRating />
       </div>
-      <div class="hero__quote">
-        <h3 class="hero__quote-title">Get A Fast Free Quote</h3>
-        <Form id="hero-quote" formName="Quick Quote" fields={quickQuoteFields} submitLabel="Get My Quote" submitClass="btn--white" compact onDark />
+
+      <div class="hero__art fade-in" style="--d: 0.15s">
+        <div class="hero__frame" data-depth="20">
+          <div class="hero__img"><Image src={heroArt} alt="" widths={[480, 800, 1200]} sizes="(max-width: 1023px) 480px, 620px" loading="eager" fetchpriority="high" /></div>
+        </div>
+        <div class="glass hero__card hero__card--quote" data-depth="-40">
+          <div class="hero__rating"><GoogleRating /></div>
+          <button class="hero__quote" type="button" data-popup="quote">
+            <span class="hero__card-title">Get a fast free quote</span>
+            <span>Tell us what you need and we'll get back to you.</span>
+            <span class="hero__card-go" aria-hidden="true"><Icon name="arrow-up-right" size={18} /></span>
+          </button>
+        </div>
+        <div class="glass hero__card hero__card--stat" data-depth="-26">
+          <p class="hero__num"><span data-count="280" data-from="180">280</span><sup>+</sup></p>
+          <p>Global projects completed</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Stats -->
-  <section class="stats" aria-label="About Spry Web Tech">
-    {stats.map(([big, small]) => (
-      <div class="stats__item">
-        <h3 class="stats__value">{big}</h3>
-        <p>{small}</p>
-      </div>
-    ))}
-  </section>
-
-  <!-- Google reviews -->
-  <GoogleReviews />
-
-  <!-- What we do -->
-  <section class="section section--surface what">
+  <!-- About / what we do -->
+  <section class="section section--keep about has-glow">
+    <span class="glow" style="--x: 4%; --y: 58%"></span>
     <div class="container">
-      <div class="what__banner" style={`--art: url("${dotsArt.src}")`}>
-        <h2 class="eyebrow eyebrow--black what__eyebrow">What We Do</h2>
-        <h3 class="what__title" data-reveal="up">Simplified Web Solutions<br />for a complex world.</h3>
+      <p class="kicker"><b>(01)</b><span>What We Do</span></p>
+      <h2 class="about__statement display" data-lit>Simplified web solutions for a <em>complex world.</em> We build websites that are fast, search engine friendly, ADA compliant and secure, and that turn <em>visitors into customers.</em></h2>
+
+      <div class="about__grid">
+        <div class="about__visual" data-reveal="up">
+          <div class="about__orb"><Image src={orbArt} alt="" widths={[600, 1100]} sizes="(max-width: 1023px) 90vw, 560px" loading="lazy" /></div>
+          <p class="about__since"><span>Serving the Quad Cities since</span><b data-count="2015" data-from="1990">2015</b></p>
+        </div>
+        <div>
+          <ul class="values">
+            {values.map((v, i) => (
+              <li data-reveal="up">
+                <span class="values__num">{pad(i + 1)}</span>
+                <div><h3>{v.title}</h3><p>{v.text}</p></div>
+              </li>
+            ))}
+          </ul>
+          <dl class="stats" data-reveal="up">
+            <div><dt>Average rating on Google</dt><dd>{googleReviews.rating.toFixed(1)}<sup>★</sup></dd></div>
+            <div><dt>Global projects completed</dt><dd><span data-count="280">280</span><sup>+</sup></dd></div>
+            <div><dt>Happy customers locally and globally</dt><dd>100s</dd></div>
+          </dl>
+          <div class="about__actions">
+            <a class="btn btn--primary" href="/about-us/">About Us<Icon name="arrow-right" /></a>
+            <a class="text-link" href="#process">Our process<Icon name="arrow-right" /></a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
-  <section class="section--surface values">
-    <div class="container grid grid--4">
-      {values.map((v) => (
-        <div class="values__item" data-reveal="up">
-          <img src={v.icon.src} alt={v.alt} height="70" width={Math.round((v.icon.width / v.icon.height) * 70)} loading="lazy" />
-          <h3 class="values__title" set:html={v.title} />
-          <p>{v.text}</p>
-        </div>
-      ))}
-    </div>
-  </section>
+
+  <!-- Crossed ribbons -->
+  <div class="ribbons">
+    <Marquee class="ribbon ribbon--back" serif reverse seconds={55} items={['Fast', 'Secure', 'ADA compliant', 'Search engine friendly', 'Affordable', 'Veteran owned']} />
+    <Marquee class="ribbon ribbon--front" seconds={45} items={['Website Design', 'SEO', 'Website Marketing', 'Managed Services', 'App Development', 'Cloud Hosting']} />
+  </div>
 
   <!-- Services -->
-  <section class="section section--lg services bg-photo" style={`--bg-image: url("${linesBg.src}"); --tint: var(--grad-lilac)`}>
+  <section class="section section--keep has-glow">
+    <span class="glow" style="--x: 96%; --y: 30%"></span>
     <div class="container">
-      <h2 class="eyebrow eyebrow--white">Our Services</h2>
-      <h3 class="section-title services__title">Proudly Proving Quality Service to the Quad Cities since 2015.</h3>
-      <div class="grid grid--3 services__grid">
-        {services.map((s) => (
-          <div class="service-card" data-reveal="up">
-            <img src={s.icon.src} alt={s.alt} width="77" height="77" loading="lazy" />
-            <h4 class="service-card__title">{s.title}</h4>
-            <p>{s.text}</p>
-            <hr />
-            <a class="text-link" href={s.href}>{s.link}</a>
+      <p class="kicker"><b>(02)</b><span>Our Services</span></p>
+      <div class="head">
+        <h2>Proudly providing <em>quality service</em> to the Quad Cities since 2015.</h2>
+        <div class="head__side" data-reveal="up">
+          <p>Design, search, marketing, hosting and upkeep from one team, so nothing falls between vendors.</p>
+          <a class="text-link" href="/services/">Explore all services<Icon name="arrow-right" /></a>
+        </div>
+      </div>
+      <div class="rows" data-rows>
+        {services.map((s, i) => (
+          <div class="row" data-reveal="up">
+            <h3>
+              <button class="row__button" type="button" data-row-button aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`service-${i}`} id={`service-${i}-title`}>
+                <span class="row__num">{pad(i + 1)}</span>
+                <span class="row__title">{s.title}</span>
+                <span class="row__tags">{s.tags.map((t) => <span class="chip">{t}</span>)}</span>
+                <span class="row__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="row__panel" id={`service-${i}`} role="region" aria-labelledby={`service-${i}-title`}>
+              <div>
+                <div class="row__content">
+                  <div class="row__art"><Image src={s.art} alt="" widths={[420, 840]} sizes="(max-width: 767px) 90vw, 420px" loading="lazy" /></div>
+                  <div class="row__copy">
+                    <p>{s.text}</p>
+                    <a class="btn btn--ghost" href={s.href}>{s.link}<Icon name="arrow-right" /></a>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Local SEO guide -->
-  <section class="section section--royal guide">
+  <!-- Process: scrolls sideways while pinned on desktop, swipes on touch screens -->
+  <section class="process" id="process" data-hscroll>
+    <div class="process__head">
+      <p class="kicker kicker--short"><b>(03)</b><span>Process</span></p>
+      <h2>How we <em>work</em></h2>
+      <p>A clear path from the first call to a website that keeps working for you.</p>
+    </div>
+    <div class="process__view">
+      <ol class="process__track" data-hscroll-track>
+        {process.map((s, i) => (
+          <li class="step">
+            <span class="step__icon"><Icon name={s.icon} size={20} /></span>
+            <span class="step__num" aria-hidden="true">{pad(i + 1)}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <p class="step__tags">{s.tags}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="process__bar" aria-hidden="true"><span><b data-hscroll-now>01</b> / {pad(process.length)}</span><i><i data-hscroll-bar></i></i></div>
+  </section>
+
+  <!-- Work -->
+  <section class="section section--keep">
     <div class="container">
-      <div class="guide__divider" style={`--star: url("${star.src}")`}><span>FREE DOWNLOAD</span></div>
-      <div class="guide__panel">
-        <div class="guide__copy">
-          <h2 class="guide__title">Beginner's Guide to Local Seo</h2>
-          <p>Learn the basic strategies that get your website and business to the top of the search results in your local area. Includes actionable steps you can take today to start getting more business and beat your competition.</p>
-          <a class="btn btn--primary" href="/contact/" data-popup="guide">Download Now<Icon name="download" /></a>
-        </div>
-        <div class="guide__book">
-          <Image src={book} alt="Beginner's Guide To Local SEO" widths={[280, 560]} sizes="280px" loading="lazy" />
-        </div>
+      <p class="kicker"><b>(04)</b><span>Our Projects</span></p>
+      <div class="head">
+        <h2>Success <em>stories</em></h2>
+        <div class="head__side" data-reveal="up"><p>We do design and development in-house and for other agencies so footer credits may vary.</p></div>
+      </div>
+      <ul class="stack" data-stack>
+        {featured.map((p, i) => (
+          <li>
+            <article class="work">
+              <div class="work__shot"><Image class="work__img" src={p.data.cardImage ?? p.data.image} alt={p.data.cardImageAlt ?? p.data.imageAlt} widths={[640, 960, 1360, 2000, 2720]} quality={82} sizes="(max-width: 1360px) 100vw, 1360px" loading="lazy" /></div>
+              <div class="work__top"><span>{pad(i + 1)} / {pad(featured.length)}</span><span class="chip">{projectType(p)}</span></div>
+              <div class="work__bottom">
+                <h3><a href={`/project-portfolio/${p.id}/`}>{clientName(p)}</a></h3>
+                <span class="btn btn--white btn--sm" aria-hidden="true">View project<Icon name="arrow-up-right" /></span>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="rail" data-drag data-reveal="up">
+      {more.map((p) => (
+        <a class="rail__item" href={`/project-portfolio/${p.id}/`}>
+          <span class="rail__img"><Image src={p.data.cardImage ?? p.data.image} alt="" widths={[400, 800, 1140]} sizes="380px" loading="lazy" /></span>
+          <span class="rail__name">{clientName(p)}</span>
+          <span class="rail__type">{projectType(p)}</span>
+        </a>
+      ))}
+    </div>
+    <div class="actions"><a class="btn btn--primary" href="/our-work/">See Full Portfolio of Our Work<Icon name="arrow-right" /></a></div>
+  </section>
+
+  <GoogleReviews />
+
+  <!-- Family -->
+  <section class="section section--keep">
+    <div class="container family">
+      <div class="family__photo" data-reveal="left">
+        <div class="frame"><Image src={family} alt="The Morris Family from Spry Web Tech" widths={[600]} sizes="(max-width: 1023px) 100vw, 640px" loading="lazy" /></div>
+        <Image class="family__badge" src={badge} alt="Veteran Owned Business Badge" width={200} densities={[1, 2]} loading="lazy" />
+      </div>
+      <div>
+        <p class="kicker"><b>(06)</b><span>Who We Are</span></p>
+        <h2 class="family__title">Veteran owned, <em>family operated.</em></h2>
+        <p>Spry Web Tech is a veteran-owned and family operated small business based in the Quad Cities. We have been serving customers locally and globally since 2015.</p>
+        <p>We emphasize user experience and visitor engagement, which in turn increases new leads and turns visitors into customers.</p>
+        <a class="text-link family__link" href="/about-us/">Our story<Icon name="arrow-right" /></a>
       </div>
     </div>
   </section>
 
-  <!-- Projects -->
-  <section class="section section--lg">
+  <!-- Local SEO guide -->
+  <section class="section section--keep">
     <div class="container">
-      <h2 class="eyebrow">Our Projects</h2>
-      <h3 class="section-title projects__title">Success Stories</h3>
-      <p class="projects__note">We do design and development in-house and for other agencies so footer credits may vary.</p>
-      <div class="grid grid--3 projects__grid">
-        {projects.map((p) => <ProjectCard project={p} />)}
+      <div class="guide">
+        <div class="guide__copy">
+          <span class="chip chip--solid">Free download</span>
+          <h2>Beginner's guide to <em>local SEO</em></h2>
+          <p>Learn the basic strategies that get your website and business to the top of the search results in your local area. Includes actionable steps you can take today to start getting more business and beat your competition.</p>
+          <a class="btn btn--white" href="/contact/" data-popup="guide">Download Now<Icon name="download-tray" /></a>
+        </div>
+        <div class="guide__book" data-parallax="34"><Image src={book} alt="Beginner's Guide To Local SEO" widths={[340, 600]} sizes="340px" loading="lazy" /></div>
       </div>
-      <div class="actions"><a class="btn btn--primary" href="/our-work/">See Full Portfolio of Our Work<Icon name="arrow-right" /></a></div>
     </div>
   </section>
 
   <!-- Articles -->
-  <section class="section section--mist articles">
+  <section class="section section--keep">
     <div class="container">
-      <h2 class="eyebrow">Articles</h2>
-      <h3 class="section-title">Latest from the Blog</h3>
-      <div class="grid grid--3 articles__grid">
-        {posts.map((p) => <PostCard post={p} />)}
+      <p class="kicker"><b>(07)</b><span>Articles</span></p>
+      <div class="head">
+        <h2>Latest from <em>the blog</em></h2>
+        <div class="head__side"><a class="text-link" href="/blog/">Visit our article archive<Icon name="arrow-right" /></a></div>
       </div>
-      <div class="actions"><a class="btn btn--primary" href="/blog/">Visit Our Article Archive<Icon name="arrow-right" /></a></div>
+      <div class="articles">
+        <article class="lead" data-reveal="up">
+          <a class="lead__media" href={`/${lead.id}/`} tabindex="-1" aria-hidden="true"><Image src={lead.data.image!} alt="" widths={[640, 960]} sizes="(max-width: 1023px) 100vw, 640px" loading="lazy" /></a>
+          <p class="lead__date">{fmtDate(lead.data.date)}</p>
+          <h3><a href={`/${lead.id}/`}>{lead.data.title}</a></h3>
+          <p>{cardExcerpt(lead)}</p>
+        </article>
+        <ol class="articles__list">
+          {rest.map((p, i) => (
+            <li data-reveal="up">
+              <a href={`/${p.id}/`}>
+                <span class="articles__num">{pad(i + 2)}</span>
+                <span>
+                  <span class="articles__cat">{p.data.categories[0]?.name}</span>
+                  <span class="articles__title">{p.data.title}</span>
+                  <span class="articles__date">{fmtDate(p.data.date)}</span>
+                </span>
+                <span class="articles__go" aria-hidden="true"><Icon name="arrow-up-right" size={16} /></span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service areas -->
+  <section class="areas">
+    <div class="areas__bg" aria-hidden="true"><div class="duo" data-parallax="50"><Image src={bridge} alt="" widths={[600]} sizes="100vw" loading="lazy" /></div></div>
+    <div class="container">
+      <p class="kicker"><b>(08)</b><span>Service Areas</span></p>
+      <h2 class="sr-only">Quad Cities communities we serve</h2>
+      <ul class="areas__list">
+        {cities.map((c) => <li data-reveal="up"><a href={`/${c.slug}/`}>{c.name}<sup>{c.state}</sup></a></li>)}
+      </ul>
+      <a class="btn btn--ghost" href="/service-areas/">All Service Areas<Icon name="arrow-right" /></a>
     </div>
   </section>
 
   <!-- Contact -->
-  <section class="home-contact">
+  <section class="section section--keep">
     <div class="container">
-      <ContactBlock id="home-consultation" variant="lilac" plainHeader ctaText="Schedule A Consultation Today" />
+      <ContactBlock id="home-consultation" ctaText="Schedule A Consultation Today" />
     </div>
   </section>
 </BaseLayout>
 
 <style>
+  sup { font-size: 0.5em; color: var(--sky); vertical-align: super; line-height: 0; }
+
   /* Hero */
-  .hero { --tint-opacity: 0.9; color: var(--white); }
-  .hero__inner { display: flex; align-items: center; gap: 30px; padding-block: 100px; }
-  .hero__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 15px; width: 65%; }
-  .hero__title { font-size: 66px; font-weight: 600; line-height: 1; color: var(--white); }
-  .hero__subtitle { font-size: 28px; font-weight: 400; color: var(--white); }
-  .hero__text { margin: 0; font-size: 18px; }
-  .hero__actions { display: flex; flex-wrap: wrap; gap: 15px; }
-  .hero__quote { flex: 1; padding: 20px; border-radius: 4px; background: rgba(56, 182, 255, 0.48); }
-  .hero__quote-title { margin: 0 0 10px; font-size: 32px; font-weight: 600; line-height: 1; color: var(--white); }
+  .hero { position: relative; isolation: isolate; overflow: clip; }
+  .hero__inner { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: clamp(60px, 7vw, 130px); align-items: center; min-height: max(700px, 100svh); padding: calc(var(--header-h) + 40px) clamp(56px, 6vw, 110px) 60px clamp(20px, 3.5vw, 64px); }
+  .hero__copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+  .hero__title { font-size: clamp(2.9rem, 1.2rem + 4.5vw, 6rem); line-height: 0.98; }
+  .hero__title :global(em) { color: var(--sky); }
+  .hero__subtitle { margin: 0; font-family: var(--font-heading); font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.45rem); font-weight: 600; letter-spacing: -0.02em; color: var(--text); }
+  .hero__text { max-width: 480px; margin: -10px 0 0; font-size: 1.12rem; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero__art { position: relative; perspective: 1100px; }
+  .hero__frame { position: relative; }
+  .hero__frame::before { content: ''; position: absolute; inset: -16px; border: 1px solid rgba(56, 182, 255, 0.35); border-radius: 40px; }
+  .hero__img { height: min(74svh, 720px); min-height: 520px; overflow: hidden; border-radius: 26px; box-shadow: 0 50px 110px -30px rgba(6, 82, 233, 0.8); }
+  .hero__img img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
+  .hero__card { position: absolute; z-index: 1; padding: 22px 24px; border-color: rgba(150, 200, 255, 0.28); background: linear-gradient(160deg, rgba(8, 22, 66, 0.74), rgba(5, 7, 15, 0.8)); color: var(--body); font-size: 0.94rem; line-height: 1.5; text-align: left; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.8); }
+  .hero__card--stat { right: -44px; bottom: 8%; }
+  .hero__card--stat p { margin: 0; }
+  .hero__card--quote { top: -28px; left: -56px; width: min(300px, 78%); transition: border-color 0.3s; }
+  .hero__quote { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .hero__quote::after { content: ''; position: absolute; inset: 0; border-radius: inherit; } /* the whole card opens the quote form */
+  .hero__quote > span:nth-child(2) { display: block; max-width: calc(100% - 50px); }
+  .hero__rating { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line-strong); }
+  .hero__rating :global(.google-rating) { position: relative; z-index: 1; gap: 4px 12px; font-size: 0.86rem; }
+  .hero__card .hero__num { margin: 0 0 6px; font-family: var(--font-heading); font-size: 3.3rem; font-weight: 700; line-height: 1; letter-spacing: -0.05em; color: var(--white); }
+  .hero__card--quote:hover { border-color: var(--sky); }
+  .hero__card-title { display: block; margin: 0 0 8px; font-family: var(--font-heading); font-size: 1.35rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; color: var(--text); }
+  .hero__card-go { position: absolute; bottom: 20px; right: 18px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--blue); color: var(--white); transition: transform 0.6s var(--ease); }
+  .hero__card--quote:hover .hero__card-go { transform: rotate(45deg); }
 
-  /* Stats */
-  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); padding-top: 30px; border-top: 1px solid #d1d1d1; }
-  .stats__item {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 20px;
-    border-left: 2px solid var(--ink);
-    background: linear-gradient(90deg, rgba(10, 13, 49, 0.1) 0%, rgba(226, 226, 226, 0) 100%);
-  }
-  .stats__value { font-size: 36px; font-weight: 500; }
-  .stats__item p { margin: 0; }
+  /* About */
+  .about__statement { max-width: 1180px; margin: 0 0 clamp(50px, 7vw, 100px); font-family: var(--font-heading); font-size: clamp(1.9rem, 1.1rem + 3.2vw, 4.1rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.04em; color: var(--text); }
+  .about__grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: var(--gap); align-items: start; }
+  .about__visual { position: sticky; top: 110px; overflow: hidden; border: 1px solid var(--line); border-radius: 999px 999px 20px 20px; background: #04060d; }
+  .about__orb { padding-top: 40px; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+  .about__orb img { width: 100%; animation: float 9s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-16px) rotate(2.5deg); } }
+  .about__since { margin: -20px 0 0; padding: 0 30px 26px; }
+  .about__since span { display: block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  .about__since b { font-family: var(--font-heading); font-size: clamp(4rem, 7vw, 6.4rem); font-weight: 800; line-height: 1; letter-spacing: -0.06em; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .values { margin: 0; padding: 0; list-style: none; }
+  .values li { display: grid; grid-template-columns: 62px 1fr; padding: 26px 0; border-top: 1px solid var(--line); }
+  .values__num { padding-top: 6px; font-size: 0.8rem; font-weight: 700; color: var(--sky); }
+  .values h3 { margin-bottom: 8px; }
+  .values p { max-width: 480px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 34px 0; border-top: 1px solid var(--line); }
+  .stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 10px; padding-right: 16px; }
+  .stats div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+  .stats dt { font-size: 0.88rem; line-height: 1.4; }
+  .stats dd { margin: 0; font-family: var(--font-heading); font-size: clamp(2rem, 1.4rem + 1.9vw, 3.3rem); font-weight: 700; line-height: 1; letter-spacing: -0.05em; color: var(--text); }
+  .about__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
 
-  /* What we do */
-  .what__banner {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    min-height: 300px;
-    padding: 20px 30px 15px;
-    border-radius: var(--radius);
-    background: var(--navy) var(--art) no-repeat 90.82% 100% / 300px 297px;
-  }
-  .what__eyebrow { margin-bottom: 110px; }
-  .what__title { font-size: 48px; color: var(--white); }
-  .values { padding-bottom: 60px; }
-  .values__item { display: flex; flex-direction: column; align-items: flex-start; padding: 30px; }
-  .values__item img { height: 70px; width: auto; }
-  .values__title { font-size: 32px; font-weight: 500; }
+  /* Ribbons */
+  .ribbons { position: relative; height: clamp(180px, 20vw, 290px); overflow: clip; font-family: var(--font-heading); }
+  .ribbons :global(.ribbon) { position: absolute; left: -3%; right: -3%; top: 50%; translate: 0 -50%; }
+  .ribbons :global(.ribbon--front) { rotate: -3deg; padding-block: 0.32em; background: var(--grad-bright); color: var(--ink); font-size: clamp(1.7rem, 1rem + 2.4vw, 3.5rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; box-shadow: 0 30px 90px -20px rgba(56, 182, 255, 0.5); }
+  .ribbons :global(.ribbon--back) { rotate: 2.6deg; padding-block: 0.3em; border-block: 1px solid var(--line); background: var(--bg-2); color: var(--ice); font-size: clamp(1.7rem, 1rem + 2.3vw, 3.3rem); line-height: 1.1; }
+
+  /* Section head with side text */
+  .head { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); gap: 28px var(--gap); align-items: end; margin-bottom: clamp(40px, 5vw, 72px); }
+  .head h2 { font-size: clamp(2.3rem, 1.3rem + 3.6vw, 5rem); line-height: 1; }
+  .head__side { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 
   /* Services */
-  .services { --tint-opacity: 0.9; }
-  .services__title { max-width: 740px; }
-  .service-card { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; height: 100%; padding: 30px; border-radius: var(--radius); background: var(--white); }
-  .service-card img { width: 77px; }
-  .service-card__title { font-size: 24px; }
-  .service-card p { margin: 0; }
-  .service-card hr { width: 100%; margin: auto 0 0; border: 0; border-top: 1px dashed #d1d1d1; }
-  .service-card .text-link { text-underline-offset: 3px; }
-  .services__grid { row-gap: 30px; }
+  .row { border-top: 1px solid var(--line); }
+  .row:last-child { border-bottom: 1px solid var(--line); }
+  .row h3 { font-size: inherit; line-height: inherit; letter-spacing: 0; }
+  .row__button { display: grid; grid-template-columns: 90px 1fr auto 54px; align-items: center; gap: 20px; width: 100%; padding: 26px 0; border: 0; background: none; font-family: var(--font-body); font-weight: 400; text-align: left; }
+  .row__num { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+  .row__title { font-family: var(--font-heading); font-size: clamp(1.75rem, 1.1rem + 2.5vw, 3.7rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.045em; color: var(--text); transition: transform 0.7s var(--ease), color 0.3s; }
+  .row__button:hover .row__title, .row__button[aria-expanded='true'] .row__title { transform: translateX(12px); color: var(--ice); }
+  .row__tags { display: flex; gap: 8px; }
+  .row__icon { position: relative; width: 52px; height: 52px; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--text); transition: background-color 0.3s; }
+  .row__icon::before, .row__icon::after { content: ''; position: absolute; left: 50%; top: 50%; width: 16px; height: 2px; margin: -1px 0 0 -8px; background: currentColor; transition: transform 0.6s var(--ease); }
+  .row__icon::after { transform: rotate(90deg); }
+  .row__button[aria-expanded='true'] .row__icon { background: var(--blue); }
+  .row__button[aria-expanded='true'] .row__icon::after { transform: none; }
+  .row__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.7s var(--ease); }
+  .row__panel > div { overflow: hidden; }
+  .row:has([aria-expanded='true']) .row__panel,
+  :global(html:not(.js)) .row__panel { grid-template-rows: 1fr; }
+  .row__content { display: grid; grid-template-columns: 420px 1fr; gap: var(--gap); align-items: center; padding: 6px 0 40px 122px; }
+  .row__art { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); }
+  .row__art img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .row__copy { max-width: 520px; }
+  .row__copy p { margin-bottom: 26px; font-size: 1.2rem; }
+
+  /* Process */
+  .process { position: relative; padding-block: var(--section-y); overflow: clip; }
+  .process__head { padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2)); margin-bottom: 40px; }
+  .process__head h2 { margin-bottom: 16px; font-size: clamp(2.6rem, 1.6rem + 3.8vw, 5.4rem); }
+  .process__head > p:last-child { max-width: 360px; }
+  .process__view { min-width: 0; }
+  .process__track { display: flex; gap: 20px; margin: 0; padding: 0 var(--gutter); list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter); scrollbar-width: none; }
+  .step { position: relative; display: flex; flex-direction: column; flex: 0 0 min(390px, 84vw); min-height: 440px; padding: 32px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(165deg, rgba(56, 182, 255, 0.13), rgba(130, 175, 255, 0.03) 55%), var(--bg-2); scroll-snap-align: start; }
+  .step__icon { display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid rgba(56, 182, 255, 0.4); border-radius: 50%; background: rgba(6, 82, 233, 0.35); color: var(--ice); }
+  .step__num { position: absolute; right: 24px; top: 74px; font-family: var(--font-heading); font-size: 7.4rem; font-weight: 800; line-height: 1; letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1px rgba(160, 195, 255, 0.28); }
+  .step h3 { margin: auto 0 12px; font-size: 2.1rem; }
+  .step p { margin: 0; }
+  .step .step__tags { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 0.87rem; font-weight: 700; color: var(--sky); }
+  .process__bar { display: none; }
+  .process:global(.is-pinned) { display: grid; grid-template-columns: 420px minmax(0, 1fr); grid-template-rows: 1fr auto; align-items: center; gap: 0 20px; height: 100vh; min-height: 640px; padding-block: 90px 40px; }
+  .process:global(.is-pinned) .process__head { padding: 0 0 0 clamp(20px, 3.5vw, 64px); margin: 0; }
+  .process:global(.is-pinned) .process__view { overflow: clip; padding-left: 28px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 60px); mask-image: linear-gradient(90deg, transparent, #000 60px); }
+  .process:global(.is-pinned) .process__track { overflow: visible; padding: 0; }
+  .process:global(.is-pinned) .process__bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 24px; margin-inline: clamp(20px, 3.5vw, 64px); font-size: 0.82rem; font-weight: 700; }
+  .process__bar b { color: var(--text); }
+  .process__bar > i { flex: 1; height: 2px; background: var(--line); }
+  .process__bar > i > i { display: block; height: 100%; background: var(--grad-bright); transform: scaleX(0); transform-origin: left; }
+
+  /* Work */
+  .stack { display: grid; gap: 26px; margin: 0; padding: 0; list-style: none; }
+  .stack > li { position: sticky; top: 100px; }
+  .work { --dim: 0; position: relative; height: min(76vh, 740px); min-height: 460px; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 30px; background: var(--bg-2); isolation: isolate; }
+  .work :global(.work__img) { width: 100%; height: 100%; object-fit: cover; object-position: top; filter: saturate(0.92); transition: filter 0.9s, transform 1.6s var(--ease); }
+  .work__shot { position: absolute; inset: 72px 0 0; overflow: hidden; }
+  .work::before { content: ''; position: absolute; inset: 72px 0 0; z-index: 1; background: linear-gradient(200deg, #6db4ff, #1c5cf0); mix-blend-mode: multiply; opacity: 0.22; transition: opacity 0.9s; }
+  .work::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(transparent 45%, rgba(5, 7, 15, 0.95) 92%); box-shadow: inset 0 0 0 100vmax rgba(5, 7, 15, var(--dim)); }
+  .work:hover :global(.work__img), .work:focus-within :global(.work__img) { filter: none; transform: scale(1.03); }
+  .work:hover::before, .work:focus-within::before { opacity: 0; }
+  .work__top, .work__bottom { position: absolute; left: clamp(20px, 3vw, 40px); right: clamp(20px, 3vw, 40px); z-index: 2; display: flex; justify-content: space-between; gap: 20px; }
+  .work__top { top: 0; height: 72px; align-items: center; font-weight: 700; color: var(--text); }
+  .work__bottom { bottom: clamp(22px, 3vw, 40px); align-items: end; }
+  .work h3 { font-size: clamp(2.1rem, 1.1rem + 4vw, 5rem); line-height: 1; letter-spacing: -0.045em; }
+  .work h3 a { color: inherit; text-decoration: none; }
+  .work h3 a::after { content: ''; position: absolute; inset: -100vh -100vw; }
+  .work__bottom .btn { flex: none; }
+
+  .rail { display: flex; gap: 20px; margin-top: 70px; padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2)); overflow-x: auto; scrollbar-width: none; }
+  .rail:global(.is-dragging) { user-select: none; }
+  .rail__item { flex: 0 0 min(380px, 78vw); color: var(--body); text-decoration: none; -webkit-user-drag: none; }
+  .rail__img { display: block; overflow: hidden; margin-bottom: 16px; border: 1px solid var(--line); border-radius: var(--radius-md); }
+  .rail__img img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform 1.1s var(--ease); }
+  .rail__item:hover img { transform: scale(1.05); }
+  .rail__name { display: block; font-family: var(--font-heading); font-size: 1.35rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; color: var(--text); }
+  .rail__type { font-size: 0.9rem; color: var(--muted); }
+  .actions { display: flex; justify-content: center; margin-top: 54px; padding-inline: var(--gutter); }
+
+  /* Family */
+  .family { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); align-items: center; }
+  .family__photo { position: relative; }
+  .family__photo :global(.family__badge) { position: absolute; right: -18px; bottom: 28px; width: 220px; padding: 12px; border: 1px solid var(--line-strong); border-radius: 18px; background: rgba(5, 7, 15, 0.85); }
+  .family__title { margin-bottom: 26px; }
+  .family__link { margin-top: 14px; }
 
   /* Guide */
-  .guide__divider { position: relative; display: flex; justify-content: center; align-items: center; padding: 5px; background: #e4e4e4; overflow: hidden; }
-  .guide__divider::before,
-  .guide__divider::after {
-    content: '';
-    flex: 1;
-    height: 16px;
-    background: #242627;
-    -webkit-mask: var(--star) repeat-x center / 33px 16px;
-    mask: var(--star) repeat-x center / 33px 16px;
-  }
-  .guide__divider span { margin-inline: 15px; font-family: var(--font-accent); font-size: 20px; font-weight: 500; color: var(--ink); line-height: 1.3; }
-  .guide__panel { display: grid; grid-template-columns: 60% 40%; background: linear-gradient(0deg, #c2c2c2 0%, #fff 11%, #fff 100%); }
-  .guide__copy { display: flex; flex-direction: column; align-items: flex-start; padding: 50px; }
-  .guide__title { margin-bottom: 15px; font-size: 73px; font-weight: 500; line-height: 1; color: #36373a; }
-  .guide__copy p { margin-bottom: 15px; }
-  .guide__copy .btn { align-self: center; }
-  .guide__book { display: flex; justify-content: center; padding: 50px; }
-  .guide__book img { width: 280px; }
-
-  /* Projects */
-  .projects__title { margin-bottom: 0; }
-  .projects__note { margin: 0 0 50px; }
-  .projects__grid { gap: 20px; margin-bottom: 30px; }
+  .guide { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 30px; align-items: center; padding: clamp(28px, 5vw, 80px); border: 1px solid rgba(56, 182, 255, 0.4); border-radius: 34px; background: radial-gradient(70% 120% at 88% 20%, rgba(56, 182, 255, 0.7), transparent 65%), linear-gradient(120deg, #06153c, #0652e9); overflow: clip; }
+  .guide__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+  .guide__copy h2 { font-size: clamp(2.3rem, 1.4rem + 3.2vw, 4.6rem); line-height: 1; }
+  .guide__copy p { max-width: 560px; margin: 0; font-size: 1.1rem; color: rgba(241, 246, 255, 0.92); }
+  .guide__book { justify-self: center; }
+  .guide__book img { width: 340px; filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.45)); }
 
   /* Articles */
-  .articles { padding-bottom: 80px; }
-  .articles__grid { gap: 15px; margin-bottom: 40px; }
-  .articles__grid > :global(*) { margin-block: 20px; }
+  .articles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); align-items: start; }
+  .lead { position: relative; }
+  .lead__media { display: block; overflow: hidden; margin-bottom: 22px; border: 1px solid var(--line); border-radius: var(--radius); }
+  .lead__media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .lead:hover .lead__media img { transform: scale(1.04); }
+  .lead__date { margin-bottom: 10px; font-size: 0.87rem; color: var(--muted); }
+  .lead h3 { margin-bottom: 14px; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.5rem); }
+  .lead h3 a { color: inherit; text-decoration: none; }
+  .lead h3 a::after { content: ''; position: absolute; inset: 0; }
+  .articles__list { margin: 0; padding: 0; list-style: none; }
+  .articles__list a { display: grid; grid-template-columns: 34px 1fr 46px; gap: 18px; align-items: center; padding: 25px 0; border-bottom: 1px solid var(--line); color: var(--body); text-decoration: none; }
+  .articles__list li:first-child a { padding-top: 0; }
+  .articles__num { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+  .articles__cat { display: block; margin-bottom: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--sky); }
+  .articles__title { display: block; font-family: var(--font-heading); font-size: 1.32rem; font-weight: 600; line-height: 1.22; letter-spacing: -0.025em; color: var(--text); transition: color 0.3s; }
+  .articles__date { display: block; margin-top: 7px; font-size: 0.85rem; color: var(--muted); }
+  .articles__go { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--text); transition: background-color 0.3s, transform 0.6s var(--ease); }
+  .articles__list a:hover .articles__title { color: var(--ice); }
+  .articles__list a:hover .articles__go { background: var(--blue); transform: rotate(45deg); }
 
-  .home-contact { padding-top: 80px; }
-  .actions { display: flex; justify-content: center; }
+  /* Service areas */
+  .areas { position: relative; isolation: isolate; overflow: clip; padding-block: calc(var(--section-y) * 1.2); }
+  .areas__bg { position: absolute; inset: 0; z-index: -1; }
+  .areas__bg .duo { position: absolute; inset: -60px 0; border: 0; border-radius: 0; opacity: 0.75; }
+  .areas__bg::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(var(--bg), rgba(5, 7, 15, 0.55) 30%, rgba(5, 7, 15, 0.55) 70%, var(--bg)); }
+  .areas__list { display: flex; flex-wrap: wrap; gap: 0 0.55em; margin: 0 0 44px; padding: 0; list-style: none; font-family: var(--font-heading); font-size: clamp(2.3rem, 1.2rem + 4.7vw, 6.2rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.05em; }
+  .areas__list a { color: var(--text); text-decoration: none; transition: color 0.3s; }
+  .areas__list:hover a { color: rgba(241, 246, 255, 0.45); }
+  .areas__list a:hover, .areas__list a:focus-visible { color: var(--sky); }
+  .areas__list sup { margin-left: 0.2em; font-size: 0.26em; letter-spacing: 0; }
 
-  @media (max-width: 1119px) {
-    .hero__title { font-size: 50px; }
+  @media (max-width: 1279px) {
+    .hero__card--stat { right: -30px; }
+    .hero__card--quote { left: -36px; }
+    .row__tags { display: none; }
+    .row__button { grid-template-columns: 60px 1fr 54px; }
+    .row__content { padding-left: 80px; }
   }
   @media (max-width: 1023px) {
-    .hero__inner { flex-direction: column; align-items: stretch; }
-    .hero__copy { width: 100%; }
-    .hero__title { font-size: 40px; }
-    .hero__subtitle { font-size: 17px; }
-    .stats__value { font-size: 24px; }
-    .values__item { align-items: center; text-align: center; }
-    .guide__panel { grid-template-columns: minmax(0, 1fr); }
-    .guide__title { font-size: 50px; }
+    .hero__inner { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-inline: clamp(20px, 3.5vw, 64px); }
+    .hero__art { width: min(100% - 32px, 560px); margin-inline: auto; }
+    .hero__img { height: 600px; }
+    .about__grid, .family, .articles, .head { grid-template-columns: minmax(0, 1fr); }
+    .about__visual { position: static; }
+    .guide { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 767px) {
-    .hero__copy { align-items: center; text-align: center; }
-    .hero__title { font-size: 30px; }
-    .hero__subtitle { font-size: 18px; }
-    .hero__actions { justify-content: center; }
-    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
-    .stats__item { align-items: center; text-align: center; padding: 10px; }
-    .what__title { font-size: 30px; }
-    .services { padding-block: 20px; }
-    .guide__copy, .guide__book { padding: 30px 20px; }
-    .guide__title { font-size: 40px; }
-  }
-  @media (max-width: 479px) {
-    .hero__inner { padding-block: 40px; }
-    .hero__subtitle { font-size: 16px; }
+    .hero__inner { padding-top: calc(var(--header-h) + 20px); }
+    .hero__copy { gap: 18px; }
+    .hero__text { margin-top: 0; }
+    .hero__actions { width: 100%; }
+    .hero__actions .btn { width: 100%; }
+    .hero__img { height: 480px; min-height: 0; }
+    .hero__art { margin-top: 44px; }
+    .hero__card { padding: 16px 18px; }
+    .hero__card--stat { right: -12px; bottom: 22px; }
+    .hero__card .hero__num { font-size: 2.5rem; }
+    .hero__card--quote { top: -34px; left: -12px; width: 268px; }
+    .values li { grid-template-columns: 44px 1fr; }
+    .stats { gap: 0; }
+    .stats div + div { padding-left: 14px; }
+    .stats dt { font-size: 0.8rem; }
+    .row__button { grid-template-columns: 30px 1fr 44px; gap: 12px; padding: 20px 0; }
+    .row__icon { width: 44px; height: 44px; }
+    .row__content { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 0 0 32px; }
+    .step { min-height: 380px; padding: 26px; }
+    .stack > li { position: static; }
+    .work { height: auto; min-height: 0; aspect-ratio: 4 / 4.4; }
+    .work__bottom { flex-direction: column; align-items: flex-start; }
+    .family__photo :global(.family__badge) { right: 12px; bottom: 14px; width: 160px; }
+    .guide__book img { width: 240px; }
   }
 </style>

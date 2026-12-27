@@ -15,6 +15,7 @@ const redirects = {
   '/blog/page/2/': '/blog/', // the blog page lists every post
   '/project-portfolio/page/2/': '/project-portfolio/',
   '/support-portal/': '/contact/', // support portal removed
+  '/project-portfolio/non-profit-organization-web-design-breathe-ez/': '/our-work/', // client site no longer exists
   // WordPress plugin pages that no longer exist
   '/smartpay-customer-dashboard/': '/',
   '/smartpay-payment-confirmation/': '/',
@@ -66,7 +67,7 @@ export default defineConfig({
   compressHTML: false,
   redirects,
   markdown: {
-    shikiConfig: { theme: 'github-light', wrap: true },
+    shikiConfig: { theme: 'github-dark', wrap: true },
   },
   integrations: [
     mdx(),

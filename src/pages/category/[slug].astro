@@ -2,10 +2,11 @@
 // Category archive.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArchiveHero from '../../components/posts/ArchiveHero.astro';
+import Categories from '../../components/posts/Categories.astro';
+import SplitTitle from '../../components/ui/SplitTitle.astro';
 import PostListItem from '../../components/posts/PostListItem.astro';
 import { getPosts } from '../../lib/content';
 import { breadcrumbSchema } from '../../lib/schema';
-import heroBg from '../../assets/images/backgrounds/background-screen-shot.webp';
 
 export async function getStaticPaths() {
   const all = await getPosts();
@@ -23,9 +24,9 @@ const { cat, posts } = Astro.props;
   description={`Articles about ${cat.name} from Spry Web Tech, a Quad Cities web design and SEO company in LeClaire, Iowa.`}
   schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog/' }, { name: cat.name, path: `/category/${cat.slug}/` }])]}
 >
-  <!-- Same title band as single posts (src/pages/[slug].astro). -->
-  <ArchiveHero bg={heroBg} bgPosition="center">
-    <h1 class="category-title">{cat.name}</h1>
+  <ArchiveHero>
+    <h1><SplitTitle text={cat.name} /></h1>
+    <Categories current={cat.slug} />
   </ArchiveHero>
 
   <section class="section archive">
@@ -38,16 +39,7 @@ const { cat, posts } = Astro.props;
 </BaseLayout>
 
 <style>
-  .category-title { font-size: 1.6em; }
-  .archive__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  @media (max-width: 1119px) {
-    .archive__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 1023px) {
-    .archive { padding-top: 25px; }
-    .archive__grid { grid-template-columns: minmax(0, 1fr); }
-  }
-  @media (max-width: 479px) {
-    .category-title { font-size: 1.5em; }
-  }
+  .archive__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  @media (max-width: 1119px) { .archive__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 767px) { .archive__grid { grid-template-columns: minmax(0, 1fr); } }
 </style>

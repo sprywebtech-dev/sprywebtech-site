@@ -1,10 +1,10 @@
 ---
+/** Footer: closing call to action, contact form, links, service areas, hours and the large wordmark. */
 import { Image } from 'astro:assets';
 import Icon from '../ui/Icon.astro';
 import Form from '../ui/Form.astro';
 import badge from '../../assets/images/site/vob_rsz.webp';
-import bg from '../../assets/images/backgrounds/background-screen-shot.webp';
-import { business, cities } from '../../data/site';
+import { business, cities, services } from '../../data/site';
 import { footerFields } from '../../data/forms';
 
 interface Props {
@@ -16,97 +16,117 @@ const { short = false } = Astro.props;
 const quickLinks = [
   { href: '/about-us/', label: 'About' },
   { href: '/services/', label: 'Services' },
-  { href: '/contact/', label: 'Contact' },
   { href: '/our-work/', label: 'Our Work' },
   { href: '/blog/', label: 'Blog' },
   { href: '/service-areas/', label: 'Service Areas' },
+  { href: '/contact/', label: 'Contact' },
   { href: business.paymentPortalUrl, label: 'Client Payment Portal' },
+  { href: business.reviewUrl, label: 'Leave A Review' },
+];
+const legal = [
+  { href: '/privacy-policy/', label: 'Privacy Policy' },
   { href: '/website-hosting-maintenance-and-business-email-service/', label: 'Website Hosting & Management TOS' },
   { href: '/business-email-terms-of-service/', label: 'Business Email TOS' },
   { href: '/sitemap/', label: 'Sitemap' },
 ];
-const year = new Date().getFullYear();
+const time = (t: string) => `${Number(t.slice(0, 2)) % 12 || 12} ${Number(t.slice(0, 2)) < 12 ? 'AM' : 'PM'}`;
+const hours = business.openingHours.map((h) => [
+  h.days.length > 1 ? `${h.days[0].slice(0, 3)}–${h.days.at(-1)!.slice(0, 3)}` : h.days[0].slice(0, 3),
+  `${time(h.opens)} – ${time(h.closes)}`,
+]);
 ---
-<footer class="site-footer">
-  <div class="site-footer__main bg-photo" style={`--bg-image: url("${bg.src}")`}>
-    <div class="container site-footer__grid">
-      <div class="site-footer__col">
-        <h2 class="site-footer__title">Company</h2>
+<footer class="site-footer has-glow">
+  <span class="glow" style="--x: 50%; --y: 88%"></span>
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__talk">
+        <h2 class="site-footer__title">Got a project? <em>Let's talk.</em></h2>
+        <a class="site-footer__email" href={`mailto:${business.email}`}>{business.email}</a>
+        <a class="site-footer__phone" href={`tel:${business.telephone}`}>{business.telephoneDisplay}</a>
         <Image src={badge} alt="Veteran Owned Business Badge" width={200} loading={short ? 'eager' : 'lazy'} class="site-footer__badge" />
-        <p class="site-footer__tagline">Proudly Serving the Quad Cities</p>
-        <nav class="site-footer__areas" aria-label="Service areas">
-          {cities.map((c, i) => (
-            <>
-              <a href={`/${c.slug}/`}>{c.name}, {c.state}</a>
-              {i < cities.length - 1 && <span aria-hidden="true"> · </span>}
-            </>
-          ))}
-        </nav>
-        <address class="site-footer__contact">
-          <a href={`mailto:${business.email}`}>{business.email}</a><br />
-          <a href={`tel:${business.telephone}`}>{business.telephoneDisplay}</a><br />
+      </div>
+      <div class="glass site-footer__form">
+        <h3 class="site-footer__form-title">Reach Out</h3>
+        <Form id="footer-contact" formName="Footer Contact Form" fields={footerFields} submitLabel="Submit" submitIcon="send" submitBlock compact />
+      </div>
+    </div>
+
+    <div class="site-footer__cols">
+      <nav aria-label="Quick links">
+        <h3 class="site-footer__label">Quick Links</h3>
+        <ul>{quickLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </nav>
+      <nav aria-label="Services">
+        <h3 class="site-footer__label">Services</h3>
+        <ul>{services.map((s) => <li><a href={s.path}>{s.name}</a></li>)}</ul>
+      </nav>
+      <nav aria-label="Service areas">
+        <h3 class="site-footer__label">Proudly Serving the Quad Cities</h3>
+        <ul>{cities.map((c) => <li><a href={`/${c.slug}/`}>{c.name}, {c.state}</a></li>)}</ul>
+      </nav>
+      <div>
+        <h3 class="site-footer__label">Company</h3>
+        <address>
           {business.address.streetAddress}<br />
           {business.address.addressLocality}, {business.address.addressRegion} {business.address.postalCode}
         </address>
-        <a class="btn btn--white" href={business.reviewUrl}>Leave A Review</a>
-        <p class="site-footer__fine">This website uses cookies to enhance user experience and monitor website performance.</p>
-        <p class="site-footer__fine">Read our <a href="/privacy-policy/">Privacy Policy</a></p>
-      </div>
-
-      <div class="site-footer__col">
-        <h2 class="site-footer__title">Quick Links</h2>
-        <ul class="site-footer__links">
-          {quickLinks.map((l) => (
-            <li><a href={l.href}><Icon name="dot-circle" size={16} />{l.label}</a></li>
-          ))}
-        </ul>
-      </div>
-
-      <div class="site-footer__col">
-        <h2 class="site-footer__title">Reach Out</h2>
-        <Form id="footer-contact" formName="Footer Contact Form" fields={footerFields} submitLabel="Submit" submitIcon="send" submitBlock compact class="site-footer__form" />
+        <dl class="site-footer__hours">
+          {hours.map(([d, t]) => <div><dt>{d}</dt><dd>{t}</dd></div>)}
+        </dl>
       </div>
     </div>
-  </div>
-  <div class="site-footer__bar">
-    <div class="container">© {year} sprywebtech.com, all rights reserved</div>
+
+    <p class="site-footer__mark" aria-hidden="true">Spry Web Tech</p>
+
+    <div class="site-footer__bar">
+      <p>© <span data-current-year>{new Date().getFullYear()}</span> sprywebtech.com, all rights reserved</p>
+      <ul>{legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      <a class="site-footer__up" href="#main" aria-label="Back to top"><Icon name="chevron-down" size={22} /></a>
+    </div>
+    <p class="site-footer__fine">This website uses cookies to enhance user experience and monitor website performance.</p>
   </div>
 </footer>
+<script is:inline>
+  // The year is set at build time; this keeps it current between rebuilds.
+  document.querySelectorAll('[data-current-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
+</script>
 
 <style>
-  .site-footer { margin-top: 100px; }
-  .site-footer__main { --tint-opacity: 0.9; color: var(--white); }
-  .site-footer__grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--gap);
-    padding-block: 60px;
-  }
-  .site-footer__col { display: flex; flex-direction: column; align-items: flex-start; }
-  .site-footer__title { margin: 0 0 20px; font-size: 50px; color: var(--white); }
-  .site-footer__badge { width: 200px; }
-  .site-footer__tagline { margin: 0 0 20px; color: var(--white); }
-  .site-footer__areas { max-width: 320px; margin: -14px 0 14px; font-size: 14px; line-height: 1.7; }
-  .site-footer__areas a,
-  .site-footer__contact a,
-  .site-footer__links a { color: var(--white); text-decoration: none; }
-  .site-footer__areas a:hover,
-  .site-footer__contact a:hover,
-  .site-footer__links a:hover { text-decoration: underline; }
-  .site-footer__contact { margin: 0 0 30px; font-style: normal; color: var(--white); }
-  .site-footer__col > .btn { margin-bottom: 19px; }
-  .site-footer__fine { margin: 0; font-size: 0.8rem; color: var(--muted); }
-  .site-footer__fine a { color: #dbdbdb; }
-  .site-footer__links { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .site-footer__links a { display: flex; align-items: center; gap: 8px; }
-  .site-footer__col > :global(.site-footer__form) { width: 100%; }
-  .site-footer__bar { background: var(--ink); color: #e0e0e0; text-align: right; padding-block: 4px; }
+  .site-footer { margin-top: 40px; padding-top: var(--section-y); border-top: 1px solid var(--line); overflow: clip; }
+  .site-footer__top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--gap); align-items: start; }
+  .site-footer__talk { display: flex; flex-direction: column; align-items: flex-start; }
+  .site-footer__title { margin-bottom: 34px; font-size: clamp(2.8rem, 1.5rem + 4.8vw, 6rem); }
+  .site-footer__title em { display: block; color: var(--sky); }
+  .site-footer__email { color: var(--text); font-family: var(--font-heading); font-size: clamp(1.35rem, 1rem + 1.4vw, 2.1rem); font-weight: 600; letter-spacing: -0.03em; text-decoration: none; }
+  .site-footer__email:hover { color: var(--sky); }
+  .site-footer__phone { margin: 6px 0 34px; color: var(--muted); font-size: 1.1rem; text-decoration: none; }
+  .site-footer__phone:hover { color: var(--text); }
+  .site-footer__talk :global(.site-footer__badge) { width: 200px; }
+  .site-footer__form { padding: clamp(22px, 3vw, 38px); }
+  .site-footer__form-title { margin-bottom: 20px; }
+
+  .site-footer__cols { display: grid; grid-template-columns: 1fr 1.25fr 1.25fr 1fr; gap: 36px; margin-top: var(--section-y); }
+  .site-footer__label { margin-bottom: 18px; font-family: var(--font-body); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; line-height: 1.4; text-transform: uppercase; color: var(--muted); }
+  .site-footer ul { margin: 0; padding: 0; list-style: none; }
+  .site-footer__cols li a { display: inline-block; padding-block: 5px; color: var(--body); font-weight: 600; font-size: 0.98rem; line-height: 1.4; text-decoration: none; transition: color 0.3s, transform 0.5s var(--ease); }
+  .site-footer__cols li a:hover { color: var(--sky); transform: translateX(5px); }
+  .site-footer address { margin-bottom: 18px; font-style: normal; }
+  .site-footer__hours { margin: 0; font-size: 0.95rem; }
+  .site-footer__hours div { display: flex; gap: 12px; }
+  .site-footer__hours dt { width: 78px; color: var(--text); font-weight: 600; }
+  .site-footer__hours dd { margin: 0; }
+
+  .site-footer__mark { margin: clamp(30px, 5vw, 70px) 0 0; font-family: var(--font-heading); font-size: clamp(3.4rem, 14.2vw, 14.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.065em; text-align: center; white-space: nowrap; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.12em; }
+  .site-footer__bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 28px; padding-block: 24px; border-top: 1px solid var(--line); font-size: 0.86rem; }
+  .site-footer__bar p { margin: 0; }
+  .site-footer__bar ul { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+  .site-footer__bar li a { color: var(--muted); text-decoration: none; }
+  .site-footer__bar li a:hover { color: var(--text); }
+  .site-footer__up { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--sky); border-radius: 50%; color: var(--ice); transform: rotate(180deg); }
+  .site-footer__fine { margin: 0; padding-bottom: 28px; font-size: 0.8rem; color: var(--muted); }
 
   @media (max-width: 1023px) {
-    .site-footer__grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-  }
-  @media (max-width: 767px) {
-    .site-footer__title { font-size: 40px; }
-    .site-footer__bar { text-align: center; font-size: 14px; }
+    .site-footer__top { grid-template-columns: minmax(0, 1fr); }
+    .site-footer__cols { grid-template-columns: 1fr 1fr; }
   }
 </style>

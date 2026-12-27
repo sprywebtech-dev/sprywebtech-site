@@ -3,52 +3,49 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/ui/Icon.astro';
 import ProjectCard from '../../components/cards/ProjectCard.astro';
 import { getProjects } from '../../lib/content';
-import bg from '../../assets/images/backgrounds/services-pages-background_rclr_v3.jpg';
+import { breadcrumbSchema, projectCollectionSchema } from '../../lib/schema';
+import PageHeader from '../../components/sections/PageHeader.astro';
+import art from '../../assets/images/art/webdesign.webp';
 
-const projects = await getProjects(1);
+const all = await getProjects();
+const projects = all.slice(0, 1);
+const description = 'Website design projects completed by Spry Web Tech, a Quad Cities web design company.';
+const schema = [
+  projectCollectionSchema({ name: 'Projects Portfolio', description, path: '/project-portfolio/', projects: all.map((p) => ({ name: p.data.title, path: `/project-portfolio/${p.id}/` })) }),
+  breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Projects Portfolio', path: '/project-portfolio/' }]),
+];
 ---
 <BaseLayout
   title="Projects Portfolio | Spry Web Tech"
-  description="Website design projects completed by Spry Web Tech, a Quad Cities web design company."
+  description={description}
+  schema={schema}
 >
-  <section class="portfolio-hero" style={`--bg-image: url("${bg.src}")`}>
-    <div class="container portfolio-hero__inner">
-      <span class="tag" data-reveal="up">Projects</span>
-      <h1 class="portfolio-hero__title" data-reveal="up">Projects Portfolio</h1>
-      <a class="btn btn--light" href="https://calendly.com/doug-sprywebtech/discovery-and-requirements-consultation" target="_blank" rel="noopener" data-reveal="up">Lest Start Your Project<Icon name="arrow-right" /></a>
-    </div>
-  </section>
+  <PageHeader
+    title="Projects Portfolio"
+    buttonText="Let's Start Your Project"
+    crumbs={[{ name: 'Projects Portfolio', path: '/project-portfolio/' }]}
+    image={art}
+  />
 
   <section class="section">
     <div class="container portfolio-list">
-      {projects.map((p) => <ProjectCard project={p} eager sizes="(max-width: 800px) 100vw, 800px" />)}
+      {projects.map((p) => <ProjectCard project={p} eager headingLevel="h2" sizes="(max-width: 1100px) 100vw, 1100px" />)}
+      <div class="portfolio-list__all">
+        <h2>All <em>projects</em></h2>
+        <ul>
+          {all.slice(1).map((p) => <li><a href={`/project-portfolio/${p.id}/`}>{p.data.title}<Icon name="arrow-up-right" /></a></li>)}
+        </ul>
+      </div>
+      <a class="btn btn--ghost" href="/our-work/">See Full Portfolio of Our Work<Icon name="arrow-right" /></a>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .portfolio-hero {
-    background: #0e5fef var(--bg-image) no-repeat right center / contain;
-    color: var(--white);
-  }
-  .portfolio-hero__inner {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: flex-start;
-    gap: 15px;
-    min-height: 500px;
-    padding-block: 60px;
-  }
-  .portfolio-hero__title { color: var(--white); }
-  .portfolio-hero .btn--light:hover { background: var(--white); }
-
-  .portfolio-list { display: grid; gap: 20px; }
-  .portfolio-list :global(.project-card) { border: 0; box-shadow: none; }
-  .portfolio-list :global(.card__media) { align-self: flex-start; max-width: 800px; width: 100%; }
-
-  @media (max-width: 479px) {
-    .portfolio-hero__inner { min-height: 300px; }
-    .portfolio-hero__title { font-size: 32px; }
-  }
+  .portfolio-list { display: flex; flex-direction: column; align-items: center; gap: 36px; max-width: 1100px; }
+  .portfolio-list__all { width: 100%; margin-top: 40px; }
+  .portfolio-list__all h2 { margin-bottom: 26px; }
+  .portfolio-list__all ul { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+  .portfolio-list__all a { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; border-top: 1px solid var(--line); font-family: var(--font-heading); font-size: clamp(1.1rem, 1rem + 0.6vw, 1.5rem); font-weight: 600; color: var(--text); text-decoration: none; transition: color 0.3s; }
+  .portfolio-list__all a:hover { color: var(--ice); }
 </style>

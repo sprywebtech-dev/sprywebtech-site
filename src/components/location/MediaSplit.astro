@@ -1,5 +1,5 @@
 ---
-/** Section with a heading above a two-column row: rich text beside an image. Stacks below 1120px. */
+/** Section with a heading above a two-column row: rich text beside an image. Stacks below 1024px. */
 import { Image } from 'astro:assets';
 import RichText from './RichText.astro';
 import type { Img } from '../../data/locations';
@@ -23,11 +23,11 @@ const order = imageFirst ? ['media', 'text'] : ['text', 'media'];
 <section class="section media-split">
   <div class="container">
     <h2 class="media-split__title">{heading}</h2>
-    <div class="media-split__row">
+    <div class:list={['media-split__row', { 'media-split__row--first': imageFirst }]}>
       {order.map((part) => part === 'text' ? (
-        <div class="media-split__text" style={`--text-width: ${textWidth}%`}><RichText html={html} /></div>
+        <div class="media-split__text"><RichText html={html} /></div>
       ) : (
-        <div class="media-split__media">
+        <div class="media-split__media frame">
           <Image
             src={image.src}
             alt={image.alt}
@@ -43,14 +43,13 @@ const order = imageFirst ? ['media', 'text'] : ['text', 'media'];
 </section>
 
 <style>
-  .media-split__title { margin-bottom: 30px; font-size: var(--fs-h2); }
-  .media-split__row { display: flex; gap: var(--gap); }
-  .media-split__text { flex: 0 0 calc(var(--text-width) - var(--gap) / 2); min-width: 0; }
-  .media-split__media { flex: 1 1 0; min-width: 0; }
+  .media-split__title { max-width: 1000px; margin-bottom: 40px; }
+  .media-split__row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--gap); align-items: start; }
+  .media-split__row--first { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .media-split__media { position: sticky; top: 130px; }
   .media-split__media :global(img) { width: 100%; height: auto; }
-
-  @media (max-width: 1119px) {
-    .media-split__row { flex-direction: column; }
-    .media-split__text { flex: none; }
+  @media (max-width: 1023px) {
+    .media-split__row, .media-split__row--first { grid-template-columns: minmax(0, 1fr); }
+    .media-split__media { position: static; }
   }
 </style>

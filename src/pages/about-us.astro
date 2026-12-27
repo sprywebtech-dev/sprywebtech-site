@@ -7,6 +7,8 @@ import ProjectCard from '../components/cards/ProjectCard.astro';
 import { getProjects } from '../lib/content';
 
 import family from '../assets/images/pages/morris-family-hawaii.jpg';
+import badge from '../assets/images/site/vob_rsz.webp';
+import hero from '../assets/images/art/hero.webp';
 import team from '../assets/images/pages/website-team-working_cropped_rsz.jpg';
 
 const projects = await getProjects(6);
@@ -16,54 +18,56 @@ const projects = await getProjects(6);
   description="Spry Web Tech is a veteran-owned web design and SEO company in LeClaire, Iowa, helping Quad Cities businesses grow online with fast, affordable websites."
 >
   <PageHeader
-    label="Our Story"
     title="About Us"
     subtitle="We are a dynamic full-service web solutions company proudly serving the Quad Cities since 2015"
-    buttonText="Schedulat A Free Consultation"
     crumbs={[{ name: 'About Us', path: '/about-us/' }]}
+    image={hero}
   />
 
   <!-- What we do -->
   <section class="section">
     <div class="container about-row">
-      <div class="about-row__copy about-row__copy--wide">
-        <h2 class="eyebrow about-eyebrow">What We Do</h2>
-        <h2 class="about-row__title">Proven Results since 2015</h2>
-        <p>At our core, we are a dedicated full-service web development company, driven by a passion for creating exceptional digital experiences. With an unwavering commitment to innovation, design excellence, and client satisfaction, we meticulously craft websites that elevate brands and resonate with audiences. Through a harmonious blend of creativity and technical prowess, we empower businesses to thrive in the ever-evolving digital landscape.<br /><br /><strong>Spry Web Tech</strong> is a veteran-owned and family operated small business based in the Quad Cities. We have been serving customers locally and globally since 2015. Spry Web Tech focuses on building websites for our clients that are fast, search engine friendly, fully ADA compliant, and secure. We emphasize user experience and visitor engagement which in turn increases new leads and turns visitors into customers.</p>
+      <div>
+        <p class="kicker kicker--short"><b>What We Do</b></p>
+        <h2 class="about-row__title">Proven results <em>since 2015</em></h2>
+        <p>At our core, we are a dedicated full-service web development company, driven by a passion for creating exceptional digital experiences. With an unwavering commitment to innovation, design excellence, and client satisfaction, we meticulously craft websites that elevate brands and resonate with audiences. Through a harmonious blend of creativity and technical prowess, we empower businesses to thrive in the ever-evolving digital landscape.</p>
+        <p><strong>Spry Web Tech</strong> is a veteran-owned and family operated small business based in the Quad Cities. We have been serving customers locally and globally since 2015. Spry Web Tech focuses on building websites for our clients that are fast, search engine friendly, fully ADA compliant, and secure. We emphasize user experience and visitor engagement which in turn increases new leads and turns visitors into customers.</p>
       </div>
-      <div class="about-row__media about-row__media--center">
-        <Image src={family} alt="The Morris Family from Spry Web Tech" widths={[600, 1200]} sizes="(max-width: 1119px) 100vw, 600px" loading="eager" />
+      <div class="about-photo" data-reveal="right">
+        <div class="frame"><Image src={family} alt="The Morris Family from Spry Web Tech" widths={[600]} sizes="(max-width: 1023px) 100vw, 620px" loading="lazy" /></div>
+        <Image src={badge} alt="Veteran Owned Business Badge" width={200} densities={[1, 2]} loading="lazy" class="about-badge" />
       </div>
     </div>
   </section>
 
   <!-- Our approach -->
   <section class="section">
-    <div class="container about-row">
-      <div class="about-row__media">
-        <Image src={team} alt="Team of people working at computers in an office." widths={[640, 800, 1280]} sizes="(max-width: 1119px) 100vw, 640px" loading="lazy" />
+    <div class="container about-row about-row--flip">
+      <div class="duo" data-reveal="left">
+        <Image src={team} alt="Team of people working at computers in an office." widths={[640, 800]} sizes="(max-width: 1023px) 100vw, 640px" loading="lazy" />
       </div>
-      <div class="about-row__copy">
-        <h2 class="eyebrow about-eyebrow">Our Approach</h2>
-        <h2 class="about-row__title">We know that your visitors are the key to your success.<br /></h2>
-        <p>You want to turn your website visitors into paying customers, so we design websites that do exactly that.<br /><br />We take a comprehensive approach that incorporates the latest technology and integrations to keep your business in front of potential customers. We develop customized solutions that fit your business and budget. Whether it be social media integrations, email marketing, or just a simple information website, we have you covered.</p>
+      <div>
+        <p class="kicker kicker--short"><b>Our Approach</b></p>
+        <h2 class="about-row__title">We know that your visitors are <em>the key to your success.</em></h2>
+        <p>You want to turn your website visitors into paying customers, so we design websites that do exactly that.</p>
+        <p>We take a comprehensive approach that incorporates the latest technology and integrations to keep your business in front of potential customers. We develop customized solutions that fit your business and budget. Whether it be social media integrations, email marketing, or just a simple information website, we have you covered.</p>
       </div>
     </div>
   </section>
 
   <!-- Projects -->
-  <section class="about-projects">
+  <section class="section">
     <div class="container">
-      <h2 class="eyebrow">Our Projects</h2>
-      <h3 class="section-title">Success Stories</h3>
-      <div class="grid grid--3 about-projects__grid">
+      <p class="kicker"><b>Our Projects</b></p>
+      <h2 class="about-projects__title">Success <em>stories</em></h2>
+      <div class="grid grid--3">
         {projects.map((p) => <ProjectCard project={p} />)}
       </div>
     </div>
   </section>
 
   <!-- Contact -->
-  <section>
+  <section class="section">
     <div class="container">
       <ContactBlock id="about-consultation" />
     </div>
@@ -71,24 +75,14 @@ const projects = await getProjects(6);
 </BaseLayout>
 
 <style>
-  .about-row { display: flex; gap: var(--gap); }
-  .about-row__copy { display: flex; flex-direction: column; align-items: flex-start; flex: 0 0 calc(50% - var(--gap) / 2); min-width: 0; }
-  .about-row__copy--wide { flex-basis: calc(56.96% - var(--gap) / 2); }
-  .about-row__media { display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; }
-  .about-row__media--center { justify-content: center; }
-  .about-row__media img { width: 100%; }
-  .about-row__title { margin-bottom: 30px; }
-  .about-row__copy p { margin: 0; }
-  .about-eyebrow { margin-bottom: 15px; background: var(--blue); color: var(--white); }
-
-  .about-projects { padding: 50px 0 100px; }
-  .about-projects__grid { gap: 20px; }
-
-  @media (max-width: 1119px) {
-    .about-row { flex-direction: column; }
-    .about-row__copy, .about-row__copy--wide { flex-basis: auto; }
-  }
-  @media (max-width: 479px) {
-    .about-projects { padding-block: 20px; }
+  .about-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--gap); align-items: center; }
+  .about-row--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  .about-row__title { margin-bottom: 28px; }
+  .about-photo { position: relative; }
+  .about-photo :global(.about-badge) { position: absolute; left: -18px; bottom: 26px; width: 210px; padding: 12px; border: 1px solid var(--line-strong); border-radius: 18px; background: rgba(5, 7, 15, 0.85); }
+  .about-projects__title { margin-bottom: 44px; }
+  @media (max-width: 1023px) {
+    .about-row, .about-row--flip { grid-template-columns: minmax(0, 1fr); }
+    .about-photo :global(.about-badge) { left: 14px; }
   }
 </style>

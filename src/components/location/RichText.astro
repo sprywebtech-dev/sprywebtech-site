@@ -3,17 +3,4 @@
 interface Props { html?: string; class?: string }
 const { html, class: className } = Astro.props;
 ---
-{html ? <div class:list={['rich-text', className]} set:html={html} /> : <div class:list={['rich-text', className]}><slot /></div>}
-
-<style>
-  .rich-text { width: 100%; }
-  .rich-text :global(p),
-  .rich-text :global(ul),
-  .rich-text :global(ol) { margin: 16px 0; }
-  .rich-text :global(ul),
-  .rich-text :global(ol) { padding-left: 40px; }
-  .rich-text :global(h3) { margin: 1em 0; font-size: var(--fs-h3); }
-  .rich-text :global(a) { color: var(--blue); text-decoration: underline; }
-  .rich-text > :global(:first-child) { margin-top: 0; }
-  .rich-text > :global(:last-child) { margin-bottom: 0; }
-</style>
+{html ? <div class:list={['prose', className]} set:html={html} /> : <div class:list={['prose', className]}><slot /></div>}
