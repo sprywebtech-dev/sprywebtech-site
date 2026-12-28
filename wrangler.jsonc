@@ -17,9 +17,11 @@
   "vars": {
     "FROM_EMAIL": "noreply@sprywebtech.com",
     "FROM_NAME": "Spry Web Tech Website",
-    "SUBJECT": "New Lead - Spry Web Tech"
+    "SUBJECT": "New Lead - Spry Web Tech",
+    // Cloudflare Turnstile is on for these hostnames (widget site key: src/data/site.ts). Empty turns it off.
+    "TURNSTILE_HOSTNAMES": "sprywebtech.com,www.sprywebtech.com"
   },
-  // Secrets (set with `npx wrangler secret put NAME`, never in this file): BREVO_API_KEY, FORM_RECIPIENTS
+  // Secrets (set with `npx wrangler secret put NAME`, never in this file): BREVO_API_KEY, FORM_RECIPIENTS, TURNSTILE_SECRET
   "d1_databases": [
     {
       "binding": "DB",

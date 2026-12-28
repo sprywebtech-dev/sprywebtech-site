@@ -15,7 +15,7 @@ npm run preview    # serve dist/ locally
 
 Forms work the same way as on the ACR site. Every form posts to `/forms/submit/`, which is handled by the Cloudflare Worker in `worker/index.js`. The Worker:
 
-1. Checks for spam: a honeypot field (`swt_hp`), a minimum fill time, and at most 5 leads per IP every 10 minutes.
+1. Checks for spam: a honeypot field (`swt_hp`), a minimum fill time, Cloudflare Turnstile (`TURNSTILE_SITEKEY` in `src/data/site.ts`, `TURNSTILE_HOSTNAMES` in `wrangler.jsonc`), only the site's own form names, and at most 5 leads per IP every 10 minutes.
 2. Validates the email address and each form's required fields.
 3. Emails the lead through **Brevo's** transactional API, with Reply-To set to the visitor.
 4. Saves every lead to the D1 database `sprywebtech-leads`, so a lead is never lost even if the email fails.
@@ -24,7 +24,7 @@ The browser sends forms in the background and shows the result inline (`src/scri
 
 | Setting | Where |
 |---|---|
-| `BREVO_API_KEY`, `FORM_RECIPIENTS` (comma-separated) | Worker secrets: `npx wrangler secret put NAME` |
+| `BREVO_API_KEY`, `FORM_RECIPIENTS` (comma-separated), `TURNSTILE_SECRET` | Worker secrets: `npx wrangler secret put NAME` |
 | Sender address and name, subject | `wrangler.jsonc` → `vars` (the sender domain must be authenticated in Brevo) |
 | Form fields | `src/data/forms.ts`, rendered by `src/components/ui/Form.astro` |
 | Required fields per form | `REQUIRED` in `worker/index.js` |
@@ -74,7 +74,7 @@ Static pages are served from `dist/`; the Worker only runs for `/forms/*`. One-t
 
 1. `npx wrangler d1 create sprywebtech-leads`, put the printed ID into `wrangler.jsonc`, then `npm run db:migrate`.
 2. In the Cloudflare dashboard, go to Workers & Pages → Create → Import a repository. Name the project `sprywebtech` (it must match `wrangler.jsonc`). Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
-3. `npx wrangler secret put BREVO_API_KEY` and `npx wrangler secret put FORM_RECIPIENTS`.
+3. `npx wrangler secret put BREVO_API_KEY`, `npx wrangler secret put FORM_RECIPIENTS` and `npx wrangler secret put TURNSTILE_SECRET` (without it every form is rejected).
 4. In Brevo, authenticate `sprywebtech.com` as a sending domain, because `noreply@sprywebtech.com` is the sender.
 5. On the `*.workers.dev` URL, submit every form, then check the email and `npm run leads`.
 

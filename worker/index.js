@@ -10,7 +10,8 @@
  *   /forms/*  →  the form handler
  *
  * FORM HANDLER (POST /forms/submit/)
- *   1. Spam checks: honeypot field, minimum fill time, per-IP rate limit.
+ *   1. Spam checks: honeypot field, minimum fill time, Cloudflare Turnstile, known form name,
+ *      per-IP rate limit.
  *   2. Validates the email address and the form's required fields.
  *   3. Emails the lead through Brevo's API (FORM_RECIPIENTS secret).
  *   4. Saves every lead to the D1 database "sprywebtech-leads" (table `leads`),
@@ -23,7 +24,10 @@
  *   Settings → Variables and Secrets):
  *     BREVO_API_KEY     Brevo API key (xkeysib-...)
  *     FORM_RECIPIENTS   comma-separated addresses that receive leads
- *   Plain variables (wrangler.jsonc → vars): FROM_EMAIL, FROM_NAME, SUBJECT
+ *     TURNSTILE_SECRET  secret key of the Turnstile widget
+ *   Plain variables (wrangler.jsonc → vars): FROM_EMAIL, FROM_NAME, SUBJECT,
+ *     TURNSTILE_HOSTNAMES  comma-separated hostnames the forms may be sent from. Empty = Turnstile off.
+ *       Set = on, and it fails closed: a missing/empty TURNSTILE_SECRET rejects every lead.
  * ---------------------------------------------------------------------------
  */
 
@@ -56,6 +60,7 @@ const MIN_SECONDS = 3; // reject forms completed faster than this
 const RATE_LIMIT = 5; // max leads per IP...
 const RATE_WINDOW = 600; // ...within this many seconds (10 minutes)
 const THANK_YOU = '/thank-you/';
+const TURNSTILE_ACTION = 'contact'; // data-action on every Form.astro widget
 const SITE = 'sprywebtech.com';
 
 export default {
@@ -119,8 +124,17 @@ async function handleForm(request, env) {
   const started = parseInt(field('started_at'), 10) || 0;
   if (started > 0 && now - started < MIN_SECONDS) return respond(true, 'Thank you!');
 
-  // 3. Rate limit per IP, counted from the leads already saved in D1.
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+
+  // 3. Cloudflare Turnstile. The site's script always sends the start time, so a post without it is not from a form.
+  if ((env.TURNSTILE_HOSTNAMES || '').trim() && (!started || !(await verifyTurnstile(env, field('cf-turnstile-response'), ip)))) {
+    return respond(false, 'We could not confirm you are not a robot. Please reload the page and try again.', 403);
+  }
+
+  // 4. Only the site's own forms.
+  if (!Object.hasOwn(REQUIRED, clean(field('form_name')))) return respond(false, 'Invalid form submission.', 400);
+
+  // 5. Rate limit per IP, counted from the leads already saved in D1.
   if (env.DB) {
     try {
       const row = await env.DB.prepare('SELECT COUNT(*) AS n FROM leads WHERE ip = ? AND created_at > ?')
@@ -142,8 +156,8 @@ async function handleForm(request, env) {
     if (values.length) data[key] = values.join(', ');
   }
 
-  const formName = data.form_name || 'Website Form';
-  for (const req of REQUIRED[formName] || ['email']) {
+  const formName = data.form_name;
+  for (const req of REQUIRED[formName]) {
     if (!data[req]) return respond(false, 'Please fill in all required fields.', 422);
   }
   if (!isEmail(data.email || '')) {
@@ -247,6 +261,47 @@ async function sendViaBrevo(env, { recipients, subject, body, replyTo, replyName
   } catch (err) {
     console.error('[SWT forms] Brevo request error:', err);
   }
+  return false;
+}
+
+/**
+ * Check a Turnstile token with Cloudflare's siteverify API. True only when the token is valid, came from a
+ * Form.astro widget (action) and from one of TURNSTILE_HOSTNAMES. Any error counts as a failure.
+ */
+async function verifyTurnstile(env, token, ip) {
+  const hostnames = new Set(
+    (env.TURNSTILE_HOSTNAMES || '')
+      .split(',')
+      .map((h) => h.trim())
+      .filter(Boolean),
+  );
+  if (!env.TURNSTILE_SECRET) {
+    console.error('[SWT forms] TURNSTILE_HOSTNAMES is set but TURNSTILE_SECRET is missing or empty; rejecting submission.');
+    return false;
+  }
+  if (!token || token.length > 2048) return false;
+
+  let result;
+  try {
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      signal: AbortSignal.timeout(10_000),
+      body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token, remoteip: ip }),
+    });
+    if (!res.ok) throw new Error(`siteverify HTTP ${res.status}`);
+    result = await res.json();
+  } catch (err) {
+    console.error('[SWT forms] Turnstile siteverify failed:', err);
+    return false;
+  }
+  // Cloudflare's always-pass test keys (local testing only) return no action and hostname "example.com".
+  const actionOk = result.action === TURNSTILE_ACTION || result.metadata?.result_with_testing_key === true;
+  if (result.success === true && actionOk && hostnames.has(result.hostname)) return true;
+  console.warn(
+    '[SWT forms] Turnstile rejected:',
+    JSON.stringify({ success: result.success, errors: result['error-codes'], action: result.action, hostname: result.hostname }),
+  );
   return false;
 }
 

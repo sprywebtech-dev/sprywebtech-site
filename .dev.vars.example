@@ -1,4 +1,7 @@
 # Copy to .dev.vars (git-ignored) to test the form Worker locally with `npm run preview:worker`.
-# In production these are Worker secrets: `npx wrangler secret put BREVO_API_KEY` / `FORM_RECIPIENTS`.
+# In production these are Worker secrets: `npx wrangler secret put BREVO_API_KEY` / `FORM_RECIPIENTS` / `TURNSTILE_SECRET`.
 BREVO_API_KEY=
 FORM_RECIPIENTS=
+# Turnstile locally: Cloudflare's public always-pass test secret, with PUBLIC_TURNSTILE_SITEKEY=1x00000000000000000000AA in .env.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+TURNSTILE_HOSTNAMES=example.com

@@ -75,3 +75,6 @@ export const services = [
   { name: 'Fast Cloud Hosting', path: '/fast-cloud-hosting/' },
   { name: 'Application Development', path: '/application-development/' },
 ];
+
+/** Cloudflare Turnstile site key (public). The matching secret is the Worker's TURNSTILE_SECRET. Empty turns the widget off. */
+export const TURNSTILE_SITEKEY = '0x4AAAAAAAkOOQwo8YZ2TCNy';
