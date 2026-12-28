@@ -1,5 +1,5 @@
 ---
-/** Hero for inner pages: moving smoke background, large title, subtitle, buttons, breadcrumbs and an optional arch image. */
+/** Hero for inner pages: moving smoke background, large title, subtitle, buttons, breadcrumbs and an optional framed image. */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Icon from '../ui/Icon.astro';
@@ -16,7 +16,7 @@ interface Props {
   crumbs: { name: string; path: string }[];
   buttonText?: string;
   showButtons?: boolean;
-  /** Decorative image in the arch on the right. */
+  /** Decorative image in the frame on the right. */
   image?: ImageMetadata;
   /** Blue duotone for ordinary photos. */
   duotone?: boolean;
@@ -46,8 +46,8 @@ const { title, accent, subtitle, crumbs, buttonText = 'Schedule A Free Consultat
     </div>
     {image && (
       <div class="page-header__art fade-in" style="--d: 0.25s">
-        <div class="arch" data-depth="26">
-          <div class:list={['arch__img', { duo: duotone }]}><Image src={image} alt="" widths={[420, 640, 1000]} sizes="(max-width: 1023px) 300px, 460px" loading="eager" fetchpriority="high" /></div>
+        <div class="frame" data-depth="26">
+          <div class:list={['frame__img', { duo: duotone }]}><Image src={image} alt="" widths={[420, 640, 1000]} sizes="(max-width: 1023px) 300px, 460px" loading="eager" fetchpriority="high" /></div>
         </div>
       </div>
     )}
@@ -70,15 +70,15 @@ const { title, accent, subtitle, crumbs, buttonText = 'Schedule A Free Consultat
   .breadcrumbs [aria-current] { color: var(--ice); }
 
   .page-header__art { perspective: 1000px; }
-  .arch { position: relative; max-width: 430px; margin-left: auto; }
-  .arch::before { content: ''; position: absolute; inset: -14px; border: 1px solid rgba(56, 182, 255, 0.35); border-radius: 999px 999px 34px 34px; }
-  .arch__img { aspect-ratio: 4 / 5; overflow: hidden; border: 0; border-radius: 999px 999px 24px 24px; box-shadow: 0 50px 110px -30px rgba(6, 82, 233, 0.8); }
-  .arch__img img { width: 100%; height: 100%; object-fit: cover; }
+  .frame { position: relative; max-width: 430px; margin-left: auto; }
+  .frame::before { content: ''; position: absolute; inset: -16px; border: 1px solid rgba(56, 182, 255, 0.35); border-radius: 40px; }
+  .frame__img { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 26px; box-shadow: 0 50px 110px -30px rgba(6, 82, 233, 0.8); }
+  .frame__img img { width: 100%; height: 100%; object-fit: cover; }
 
   @media (max-width: 1023px) {
     .page-header__inner { min-height: 0; padding-block: calc(var(--header-h) + 34px) 56px; }
     .page-header__inner--art { grid-template-columns: minmax(0, 1fr); }
-    .arch { max-width: 300px; margin-inline: auto; }
+    .frame { max-width: 300px; margin-inline: auto; }
   }
   @media (max-width: 767px) {
     .page-header__copy { gap: 18px; }

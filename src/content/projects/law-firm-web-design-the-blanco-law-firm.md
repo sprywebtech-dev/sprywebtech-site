@@ -15,7 +15,7 @@ features: ["Custom Law Firm Design", "Practice Area Pages", "Attorney Team Profi
 facts: [{ label: "Industry", value: "Personal injury law" }, { label: "Focus", value: "Brain, spinal cord and catastrophic injury" }, { label: "Main goal", value: "Qualified case inquiries" }, { label: "Our role", value: "Design, content, landing page, hosting" }]
 phonesHeading: "Calm, clear and one tap away"
 phonesText: "After an accident, a spouse or parent often searches from a hospital waiting room. The phone layout keeps the number and email at the top, uses large serif headings and avoids clutter."
-related: ["video-production-company-web-design-acr-video-productions", "speaker-and-consultant-web-design", "medical-web-design-california-post-acute"]
+related: ["video-production-company-web-design-acr-video-productions", "speaker-and-consultant-web-design", "medical-web-design-camden-post-acute"]
 faqs:
   - q: "How long does a law firm website take to build?"
     a: "It depends mostly on content. Practice area pages, attorney biographies and photos take the most time. We give you a schedule with the proposal and can write first drafts so your attorneys only need to review them."

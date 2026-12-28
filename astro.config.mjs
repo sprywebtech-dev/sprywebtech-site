@@ -16,6 +16,7 @@ const redirects = {
   '/project-portfolio/page/2/': '/project-portfolio/',
   '/support-portal/': '/contact/', // support portal removed
   '/project-portfolio/non-profit-organization-web-design-breathe-ez/': '/our-work/', // client site no longer exists
+  '/project-portfolio/medical-web-design-california-post-acute/': '/project-portfolio/medical-web-design-camden-post-acute/', // replaced by its sister site
   // WordPress plugin pages that no longer exist
   '/smartpay-customer-dashboard/': '/',
   '/smartpay-payment-confirmation/': '/',

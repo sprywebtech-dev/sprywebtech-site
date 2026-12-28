@@ -15,7 +15,7 @@ features: ["Custom Medical Research Design", "Bilingual English and Spanish", "P
 facts: [{ label: "Field", value: "Women's health research" }, { label: "Location", value: "University of Iowa College of Nursing" }, { label: "Main goal", value: "Share research with the public" }, { label: "Our role", value: "Design, development, hosting, management" }]
 phonesHeading: "Two languages, one small screen"
 phonesText: "The language selector stays in the header on phones, next to the menu and search. Anyone who prefers Spanish can switch at once without looking for a link in the footer."
-related: ["medical-web-design-california-post-acute", "speaker-and-consultant-web-design", "christian-church-web-design-soteria-life-center"]
+related: ["medical-web-design-camden-post-acute", "speaker-and-consultant-web-design", "christian-church-web-design-soteria-life-center"]
 faqs:
   - q: "Can you build a website in English and Spanish?"
     a: "Yes. We can use automatic translation with a language selector, professionally translated pages, or a mix of both. For medical information we suggest having a fluent reviewer check the most important pages."
