@@ -1,6 +1,6 @@
 /**
  * Scroll motion: smooth scrolling (Lenis), heading word reveals, scroll-lit text, counters, parallax,
- * the pinned process rail, stacked work cards, drag rails, magnetic buttons and the
+ * the pinned process rail, stacked work cards, drag rails and the
  * WebGL smoke background. All of it is progressive: without JavaScript, or with "reduce motion"
  * turned on, the page is complete and static.
  *
@@ -125,15 +125,6 @@ function initDrag() {
 
 function initPointer() {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-
-  // Buttons lean slightly toward the pointer.
-  all('.btn--primary').forEach((btn) => {
-    btn.addEventListener('pointermove', (e) => {
-      const r = btn.getBoundingClientRect();
-      gsap.to(btn, { x: (e.clientX - r.left - r.width / 2) * 0.16, y: (e.clientY - r.top - r.height / 2) * 0.28, duration: 0.5, ease: 'power3.out' });
-    });
-    btn.addEventListener('pointerleave', () => gsap.to(btn, { x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, 0.4)' }));
-  });
 
   // Layers in the hero drift with the pointer.
   const hero = document.querySelector<HTMLElement>('[data-hero]');

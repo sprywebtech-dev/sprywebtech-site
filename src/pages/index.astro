@@ -351,8 +351,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .hero__card .hero__num { margin: 0 0 6px; font-family: var(--font-heading); font-size: 3.3rem; font-weight: 700; line-height: 1; letter-spacing: -0.05em; color: var(--white); }
   .hero__card--quote:hover { border-color: var(--sky); }
   .hero__card-title { display: block; margin: 0 0 8px; font-family: var(--font-heading); font-size: 1.35rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; color: var(--text); }
-  .hero__card-go { position: absolute; bottom: 20px; right: 18px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--blue); color: var(--white); transition: transform 0.6s var(--ease); }
-  .hero__card--quote:hover .hero__card-go { transform: rotate(45deg); }
+  .hero__card-go { position: absolute; bottom: 20px; right: 18px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--blue); color: var(--white); transition: box-shadow 0.4s; }
+  .hero__card--quote:hover .hero__card-go { box-shadow: 0 0 20px rgba(56, 182, 255, 0.55); }
 
   /* About */
   .about__statement { max-width: 1180px; margin: 0 0 clamp(50px, 7vw, 100px); font-family: var(--font-heading); font-size: clamp(1.9rem, 1.1rem + 3.2vw, 4.1rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.04em; color: var(--text); }
