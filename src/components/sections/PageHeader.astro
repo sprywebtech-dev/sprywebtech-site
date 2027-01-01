@@ -1,5 +1,5 @@
 ---
-/** Hero for inner pages: moving smoke background, large title, subtitle, buttons, breadcrumbs and an optional framed image. */
+/** Hero for inner pages: moving smoke background, large title, subtitle, buttons, breadcrumbs and an optional framed image (or slot="art", shown from 960px). */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Icon from '../ui/Icon.astro';
@@ -22,10 +22,11 @@ interface Props {
   duotone?: boolean;
 }
 const { title, accent, subtitle, crumbs, buttonText = 'Schedule A Free Consultation', showButtons = true, image, duotone = false } = Astro.props;
+const hasArt = Astro.slots.has('art');
 ---
 <section class="page-header" data-hero>
   <Smoke />
-  <div class:list={['container page-header__inner', { 'page-header__inner--art': image }]}>
+  <div class:list={['container page-header__inner', { 'page-header__inner--art': image, 'page-header__inner--slot': hasArt }]}>
     <div class="page-header__copy">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
@@ -51,6 +52,7 @@ const { title, accent, subtitle, crumbs, buttonText = 'Schedule A Free Consultat
         </div>
       </div>
     )}
+    {hasArt && <div class="page-header__slot fade-in" style="--d: 0.25s"><slot name="art" /></div>}
   </div>
 </section>
 
@@ -58,6 +60,11 @@ const { title, accent, subtitle, crumbs, buttonText = 'Schedule A Free Consultat
   .page-header { position: relative; isolation: isolate; overflow: clip; }
   .page-header__inner { display: grid; align-items: center; gap: var(--gap); min-height: min(720px, 86vh); padding-block: calc(var(--header-h) + 44px) 70px; }
   .page-header__inner--art { grid-template-columns: minmax(0, 1fr) minmax(280px, 0.52fr); }
+  .page-header__slot { display: none; min-width: 0; }
+  @media (min-width: 960px) {
+    .page-header__inner--slot { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); }
+    .page-header__slot { display: block; }
+  }
   .page-header__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; max-width: 900px; min-width: 0; }
   .page-header__title--long { font-size: clamp(2.3rem, 1.4rem + 3.2vw, 4.3rem); }
   .page-header__title :global(em) { color: var(--sky); }

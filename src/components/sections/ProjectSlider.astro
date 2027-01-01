@@ -1,0 +1,108 @@
+---
+/**
+ * Small slider of recent projects for the right side of a PageHeader (slot="art"): desktop screenshot with the
+ * project's first phone screenshot overlapping its lower right corner.
+ * Changes by itself every 5 seconds; stops on hover, keyboard focus, the Pause button and for visitors who prefer less motion.
+ * Hidden below 960px (phones and upright tablets), where the lazy images are never downloaded.
+ */
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import { clientName, projectType, type Project } from '../../lib/content';
+
+interface Props { projects: Project[] }
+const { projects } = Astro.props;
+---
+<div class="slider" role="group" aria-roledescription="carousel" aria-label="Recent projects" data-slider>
+  <div class="slider__window">
+    {projects.map((p, i) => (
+      <a class:list={['slider__slide', { 'is-active': i === 0 }]} href={`/project-portfolio/${p.id}/`} data-slide draggable="false">
+        <span class="slider__screen">
+          <Image class="slider__img" src={p.data.cardImage ?? p.data.image} alt={p.data.cardImageAlt ?? p.data.imageAlt} widths={[480, 720, 1000, 1360]} sizes="(min-width: 1360px) 660px, 50vw" quality={82} loading="lazy" draggable="false" />
+          <span class="slider__caption">
+            <strong>{clientName(p)}<Icon name="arrow-up-right" size={18} /></strong>
+            <small>{projectType(p)}</small>
+          </span>
+        </span>
+        {p.data.phones[0] && (
+          <span class="slider__phone"><Image src={p.data.phones[0].src} alt="" widths={[160, 240, 320, 480]} sizes="150px" quality={82} loading="lazy" draggable="false" /></span>
+        )}
+      </a>
+    ))}
+  </div>
+  <div class="slider__controls">
+    {projects.map((p, i) => (
+      <button class="slider__dot" type="button" aria-label={`Show ${clientName(p)}`} aria-current={i === 0 ? 'true' : undefined} data-dot></button>
+    ))}
+    <button class="slider__pause" type="button" aria-label="Pause slider" data-pause>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" /><path class="i-play" d="M8 5v14l11-7z" /></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  const DELAY = 5000;
+  document.querySelectorAll<HTMLElement>('[data-slider]').forEach((root) => {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const pause = root.querySelector<HTMLButtonElement>('[data-pause]')!;
+    const view = root.querySelector<HTMLElement>('.slider__window')!;
+    let now = 0;
+    let timer: number | undefined;
+    let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let held = false;
+
+    const show = (i: number) => {
+      now = (i + slides.length) % slides.length;
+      slides.forEach((s, n) => s.classList.toggle('is-active', n === now));
+      dots.forEach((d, n) => (n === now ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+    };
+    const run = () => {
+      clearInterval(timer);
+      root.classList.toggle('is-paused', paused);
+      pause.setAttribute('aria-label', paused ? 'Play slider' : 'Pause slider');
+      if (!paused && !held && !document.hidden) timer = window.setInterval(() => show(now + 1), DELAY);
+    };
+    const hold = (on: boolean) => { held = on; run(); };
+
+    dots.forEach((d, n) => d.addEventListener('click', () => { show(n); run(); }));
+    pause.addEventListener('click', () => { paused = !paused; if (!paused) held = false; run(); });
+    root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold(true); });
+    root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hold(false); });
+    root.addEventListener('focusin', (e) => { if ((e.target as Element).matches(':focus-visible')) hold(true); });
+    root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget as Node)) hold(false); });
+    document.addEventListener('visibilitychange', run);
+
+    // Swipe on tablets
+    let x = 0;
+    view.addEventListener('touchstart', (e) => { x = e.touches[0].clientX; }, { passive: true });
+    view.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - x;
+      if (Math.abs(dx) > 40) { show(now + (dx < 0 ? 1 : -1)); run(); }
+    }, { passive: true });
+    run();
+  });
+</script>
+
+<style>
+  .slider { display: none; }
+  @media (min-width: 960px) { .slider { display: block; } }
+  .slider__window { position: relative; aspect-ratio: 16 / 11; touch-action: pan-y; }
+  .slider__slide { position: absolute; inset: 0; border-radius: var(--radius); color: var(--text); text-decoration: none; opacity: 0; visibility: hidden; transition: opacity 0.8s ease, visibility 0s 0.8s; }
+  .slider__slide.is-active { opacity: 1; visibility: visible; transition: opacity 0.8s ease, visibility 0s; }
+  .slider__slide:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+  .slider__screen { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--line-strong); border-radius: inherit; background: var(--bg-2); box-shadow: 0 50px 110px -30px rgba(6, 82, 233, 0.8); }
+  .slider__phone { position: absolute; right: -18px; bottom: -22px; width: 22%; padding: 5px; border: 1px solid var(--line-strong); border-radius: 22px; background: #0b1226; box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.75); }
+  .slider__phone img { display: block; width: 100%; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 17px; }
+  .slider__img { flex: 1; width: 100%; min-height: 0; object-fit: cover; object-position: top; }
+  .slider__caption { padding: 14px 26% 14px 20px; border-top: 1px solid var(--line); background: var(--bg-2); }
+  .slider__caption strong { display: flex; align-items: center; gap: 8px; font-family: var(--font-heading); font-size: 1.15rem; line-height: 1.3; }
+  .slider__caption small { display: block; font-size: 0.85rem; color: var(--sky); }
+  .slider__controls { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 16px; }
+  .slider__controls button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
+  .slider__controls button:hover { color: var(--text); }
+  .slider__dot::before { content: ''; width: 10px; height: 10px; border-radius: 5px; background: currentColor; transition: width 0.3s, background 0.3s; }
+  .slider__dot[aria-current]::before { width: 26px; background: var(--sky); }
+  .i-play, .is-paused .i-pause { display: none; }
+  .is-paused .i-play { display: inline; }
+  @media (prefers-reduced-motion: reduce) { .slider__slide, .slider__slide.is-active, .slider__dot::before { transition: none; } }
+</style>

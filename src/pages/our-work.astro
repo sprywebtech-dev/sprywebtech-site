@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/sections/PageHeader.astro';
+import ProjectSlider from '../components/sections/ProjectSlider.astro';
 import ProjectCard from '../components/cards/ProjectCard.astro';
 import { getProjects } from '../lib/content';
 import { breadcrumbSchema, projectCollectionSchema } from '../lib/schema';
@@ -22,14 +23,16 @@ const schema = [
     title="Our Work"
     subtitle="We develop professional websites that are fast, accessible, and secure. Your business deserves the best."
     crumbs={[{ name: 'Our Work', path: '/our-work/' }]}
-  />
+  >
+    <ProjectSlider slot="art" projects={projects.slice(0, 5)} />
+  </PageHeader>
 
   <section class="section">
     <div class="container">
       <h2 class="work__title">Our Recent Projects</h2>
       <p class="work__note">We do design and development in-house and for other agencies so footer credits may vary.</p>
       <div class="grid grid--3 work__grid">
-        {projects.map((p, i) => <ProjectCard project={p} eager={i < 3} sizes={i % 5 === 0 ? '(max-width: 767px) 100vw, 900px' : undefined} />)}
+        {projects.map((p, i) => <ProjectCard project={p} eager={i < 3} />)}
       </div>
     </div>
   </section>
@@ -38,7 +41,5 @@ const schema = [
 <style>
   .work__title { margin-bottom: 18px; }
   .work__note { max-width: 620px; margin: 0 0 50px; }
-  .work__grid :global(.project-card:nth-child(5n + 1)) { grid-column: span 2; }
-  .work__grid :global(.project-card:nth-child(5n + 1) img) { aspect-ratio: 2 / 1; object-position: top; }
-  @media (max-width: 767px) { .work__grid :global(.project-card:nth-child(5n + 1)) { grid-column: auto; } .work__grid :global(.project-card img) { aspect-ratio: 16 / 9; } }
+  .work__grid :global(.project-card img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
 </style>
